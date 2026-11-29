@@ -91,6 +91,13 @@
         valueLabels: ["出さない", "出す"],
         description: "初めての場面で出る説明。「出す」に戻すと、まだ見ていない説明がまた出る。" },
 
+      // ダンジョンを選んだあと、潜る前に「〇〇に潜りますか？」と聞くか（v1.8.1。作者の指定）。
+      //   聞いたときに「はい（これ以降は表示しない）」を選ぶと、ここが「出さない」に変わる
+      { id: "diveConfirm", label: "潜る前の確認", type: "range",
+        min: 0, max: 1, step: 1, default: 1,
+        valueLabels: ["出さない", "出す"],
+        description: "ダンジョンを選んだあと、潜る前に「潜りますか？」と聞くか。" },
+
       { id: "masterVolume", label: "全体音量", type: "range",
         min: 0, max: 100, step: 10, default: 70, unit: "%",
         description: "全ての音の大きさ。BGM・効果音の元の音量を変える。" },   // 説明は v1.6.1 作者の指定

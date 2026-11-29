@@ -1722,6 +1722,8 @@
   //
   //   左 … 連れていく仲間（決定で預ける）
   //   中 … 箱（6×5 のマス。決定でパーティに加える。いっぱいなら入れ替える相手を選ぶ）
+  //   マウス・指で押したときは、1回目は選ぶだけ（右に詳細が出る）。同じ仲間をもう一度押すと預ける・加える
+  //   （v1.8.1 作者の指定「仲間を確認したいのにクリックすると預かり所に入れてしまう」。キーの決定は今までどおり1回）
   //   右 … 選んでいる仲間の詳細。下 … 並べ方・絞り込み・この仲間への操作の札
   //
   // 預かり所の中身は1本の並び（MonsterStorage.members。セーブの形は前と同じ）。
@@ -1744,6 +1746,7 @@
     this.marking = false;
     this.marks = [];
     this._notice = null;
+    this._disarmBox();
     this._syncBoxSelection();
   };
 
@@ -1871,8 +1874,9 @@
 
     this._moveBoxCursor(input);
     this._syncBoxSelection();
+    this._checkBoxArmed();
 
-    if (input.isPressed("confirm")) { this._boxConfirm(); return; }
+    if (input.isPressed("confirm")) { this._disarmBox(); this._boxConfirm(); return; }
     if (input.isPressed("menu")) {
       if (this.marking) this._beginReleaseMarked();
       else this._beginAction();
@@ -1960,6 +1964,7 @@
   PartyScene.prototype._cancelBoxSwap = function () {
     this.mode = "list";
     this.swapMonster = null;
+    this._disarmBox();
     this.boxFocus = "box";
     if (this.swapReturn) { this.boxPage = this.swapReturn.page; this.boxCell = this.swapReturn.cell; }
     this._notice = null;
@@ -1983,9 +1988,13 @@
       if (input.isPressed("down")) this.boxPartyIndex = (this.boxPartyIndex + 1) % size;
     }
     this._syncBoxSelection();
+    this._checkBoxArmed();
 
     if (input.isPressed("cancel")) { this._cancelBoxSwap(); return; }
+    // マウス・指：1回目は選ぶだけ。同じ仲間をもう一度押すと入れ替える（v1.8.1）
+    if (clicked && !this._armBoxPick(this.texts.boxTapAgainSwap)) return;
     if (!input.isPressed("confirm") && !clicked) return;
+    this._disarmBox();
 
     var storageIndex = this.game.storage.getMembers().indexOf(this.swapMonster);
     var done = this.game.swapWithStorage(this.boxPartyIndex, storageIndex);
@@ -2161,7 +2170,8 @@
       this.boxFocus = "party";
       this.boxPartyIndex = i;
       this._syncBoxSelection();
-      if (pointer.clicked) this._boxConfirm();
+      this._checkBoxArmed();
+      if (pointer.clicked) this._boxPointerPick();
       return pointer.clicked;
     }
     var cells = hit.cells || [];
@@ -2170,10 +2180,57 @@
       this.boxFocus = "box";
       this.boxCell = i;
       this._syncBoxSelection();
-      if (pointer.clicked) this._boxConfirm();
+      this._checkBoxArmed();
+      if (pointer.clicked) this._boxPointerPick();
       return pointer.clicked;
     }
     return false;
+  };
+
+  // --- 押して2回で決める（v1.8.1） ---
+  //
+  // マウス・指で仲間を押すと、1回目は選ぶだけ（右に詳細が出て、下に「もう一度押すと〇〇」）。
+  // 同じ仲間をもう一度押すと決まる。別の仲間へ移る・キーで動かすと、1回目からやり直す。
+  // 印をつけている間は、押すたびに印を付け外しする（1回で）。
+
+  /** 箱・左の列の仲間を押した */
+  PartyScene.prototype._boxPointerPick = function () {
+    if (this.marking) { this._boxConfirm(); return; }
+    var monster = this._selected();
+    if (!monster) { this._disarmBox(); return; }
+    var text = this.boxFocus === "party" ? this.texts.boxTapAgainStore
+             : (this.game.party.isFull() ? this.texts.boxTapAgainSwapPick : this.texts.boxTapAgainTake);
+    if (!this._armBoxPick(text)) return;
+    this._disarmBox();
+    this._boxConfirm();
+  };
+
+  /**
+   * 押した仲間が、前に押した仲間と同じなら true（決めてよい）。
+   * 違えば、その仲間を「1回押した」にして案内を出し、false
+   */
+  PartyScene.prototype._armBoxPick = function (text) {
+    var monster = this._selected();
+    if (monster && this._boxArmed === monster) return true;
+    this._boxArmed = monster || null;
+    this._boxArmedNotice = monster ? fill(text || "", { name: monster.getName() }) : null;
+    if (this._boxArmedNotice) this._notice = this._boxArmedNotice;
+    return false;
+  };
+
+  /** 選びが別の仲間へ移ったら、1回押した印を消す */
+  PartyScene.prototype._checkBoxArmed = function () {
+    if (this._boxArmed && this._selected() !== this._boxArmed) this._disarmBox();
+  };
+
+  PartyScene.prototype._disarmBox = function () {
+    if (this._boxArmedNotice && this._notice === this._boxArmedNotice) {
+      // 入れ替えの途中なら、案内を「入れ替える仲間を選ぶ」に戻す
+      this._notice = (this.mode === "boxSwap" && this.swapMonster)
+        ? fill(this.texts.boxSwapPrompt, { name: this.swapMonster.getName() }) : null;
+    }
+    this._boxArmed = null;
+    this._boxArmedNotice = null;
   };
 
   // --- 出し入れ ---

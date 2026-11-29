@@ -12,6 +12,10 @@
  * ▼ 答えが長いときは右側を送れる（↑↓ではなく Q/E とホイール・右のバー）。
  *   ↑↓ は一覧の移動に使うので、そこを奪わない。
  *
+ * ▼ まだ読めない質問は「？？？」（v1.8.1 作者の指定「まだ表示条件に達していないものを？？？で表示、
+ *   解放条件は見せないように」）。前は一覧から隠していた。
+ *   行は暗い色の「？？？」、右は「ゲームを進めると読めるようになる」だけ（何をすれば読めるかは書かない）
+ *
  * ▼ 右は共通の部品 NS.DetailPane（v1.4.0・2026-11-12。ほかの画面とそろえた）
  *   上の欄 … 「？」の絵・分類の名前（分類の色）・その分類の何問目か
  *   その下 … 質問（見出しの色）→ 答え（段落のあいだは1行あける）
@@ -108,7 +112,6 @@
       var mine = [];
       for (var eid in entries) {
         if (entries[eid].category !== category.id) continue;
-        if (!this._isUnlocked(entries[eid])) continue;
         mine.push(entries[eid]);
       }
       // 中身が1つも無い分類は、見出しごと出さない
@@ -118,6 +121,12 @@
       rows.push({ type: "header", label: "- " + category.name + " -", color: category.color });
 
       for (var m = 0; m < mine.length; m++) {
+        // まだ読めない質問は「？？？」（v1.8.1）。何の質問かも、読める条件も見せない
+        if (!this._isUnlocked(mine[m])) {
+          rows.push({ type: "entry", label: this.texts.lockedQuestion || "？？？", value: mine[m].id,
+                      locked: true, color: this.theme.hintColor });
+          continue;
+        }
         rows.push({ type: "entry", label: mine[m].question, value: mine[m].id });
       }
     }
@@ -175,6 +184,14 @@
                  sub: fill(this.texts.position || "{n} / {total} 問目", { n: n, total: total }) };
     var lines = [];
     var perLine = (this.layout.answer && this.layout.answer.charsPerLine) || 26;
+    // まだ読めない質問（v1.8.1）：質問も答えも出さない
+    if (selected.locked) {
+      lines.push({ heading: true, text: this.texts.lockedQuestion || "？？？", font: t.font });
+      lines.push({});
+      var note = wrapText(this.texts.lockedAnswer || "", perLine);
+      for (var k = 0; k < note.length; k++) lines.push({ text: note[k], dim: true });
+      return { head: head, lines: lines };
+    }
     var question = wrapText(entry.question, perLine - 2);
     for (var q = 0; q < question.length; q++) lines.push({ heading: true, text: question[q], font: t.font });
     lines.push({});
@@ -201,7 +218,8 @@
       // 段落のあいだは1行空ける。続きものに見えないように
       if (p > 0) lines.push("");
       // 段落の中の「\n」はそこで必ず改行する（音の出どころのURLなど）
-      var rows = String(paragraphs[p]).split("\n");
+      // 「**」（強調のつもりの印）は画面では太字にできず、そのまま出ていたので外す（v1.8.1）
+      var rows = String(paragraphs[p]).replace(/\*\*/g, "").split("\n");
       for (var r = 0; r < rows.length; r++) {
         var wrapped = wrapText(rows[r], perLine);
         for (var i = 0; i < wrapped.length; i++) lines.push(wrapped[i]);

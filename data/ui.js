@@ -1196,6 +1196,16 @@
         note:  { x: 400, y: 300 },
         menu:  { x: 336, y: 314, w: 128, h: 68, lineHeight: 28 }
       },
+      // 「〇〇に潜りますか？」（v1.8.1）。選ぶ行が3つなので、上の窓より縦に長い
+      diveConfirm: {
+        veil:       "rgba(4,6,12,0.72)",
+        background: "#0d1220",
+        box:   { x: 220, y: 186, w: 360, h: 240 },
+        title: { x: 400, y: 230 },
+        body:  { x: 400, y: 260 },
+        note:  { x: 400, y: 284 },
+        menu:  { x: 272, y: 300, w: 256, h: 96, lineHeight: 28 }
+      },
 
       hint: { x: 48, y: 570 }
     },
@@ -1241,7 +1251,8 @@
       //   rowHeight を詰めるか、右のキー一覧のように送れるようにすること
       //   labelWidth … 項目名の幅（横棒はその右から。v1.4.0 で「エフェクトの濃さ」が棒に重なっていたのを直した）
       //   faintArrowAlpha … 選んでいない行の ◀ ▶ の濃さ（v1.7.0。指で押せる所を見せる。作者「薄く出してほしい」）
-      items: { x: 48, y: 122, w: 360, h: 240, rowHeight: 36, labelWidth: 146, barWidth: 92, barHeight: 8, faintArrowAlpha: 0.35 },
+      //   rowHeight … v1.8.1 で「潜る前の確認」を足して9つになったので 36 → 32（下の説明の欄が案内の行に重ならないように）
+      items: { x: 48, y: 122, w: 360, h: 240, rowHeight: 32, labelWidth: 146, barWidth: 92, barHeight: 8, faintArrowAlpha: 0.35 },
       // 左の下：選んでいる項目の説明（v1.4.0）。y は書かない（項目の枠のすぐ下に gap だけ空けて置く）
       about: { gap: 10, h: 84, charsPerLine: 27, lineHeight: 17 },
 

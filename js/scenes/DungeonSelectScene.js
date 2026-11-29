@@ -25,6 +25,14 @@
  *   入れるのは千年樹の根底をクリアしてから（unlockedBy。それまでは灰色で「主を6体記録すると開く」）。
  *   選ぶと確認「予選に向かいますか？」→ 予選の流れ（このファイルの下の NS.Qualifier）。
  *   勝ち抜いたあとは「クロニクル杯　本戦」になり、本戦が入るまでは「準備中」で入れない
+ *
+ * ▼ 潜る前の確認（v1.8.1 作者の指定「潜る前に確認が出るように」「設定でプレイヤーがこれを出すか選択でき、
+ *   潜るか聞いたときに、これ以降は表示しないなどを入れる」）
+ *   区画を決めると「〇〇に潜りますか？」と はい／はい（これ以降は表示しない）／いいえ を出す。
+ *   出すかどうかは設定の「潜る前の確認」（data/settings.js の diveConfirm）。2つ目を選ぶとそこが「出さない」になる
+ *
+ * ▼ 指（v1.8.1）：選んでいない行のタップは選ぶだけ（右に詳細が出る）。もう一度タップすると決まる。
+ *   マウスは重ねた行が選ばれるので、今までどおり押したら決まる（区画なら上の確認が出る）
  */
 (function (NS) {
   "use strict";
@@ -66,6 +74,14 @@
       { label: this.texts.cupYes || "はい",   value: "yes" },
       { label: this.texts.cupNo  || "いいえ", value: "no" }
     ]);
+    // 「〇〇に潜りますか？」（v1.8.1）
+    this.diving = false;
+    this.diveMenu = new NS.CommandMenu(this.panel, ((this.layout.diveConfirm || {}).menu) || { x: 280, y: 306, w: 240, h: 96, lineHeight: 28 });
+    this.diveMenu.setItems([
+      { label: this.texts.diveYes || "はい", value: "yes" },
+      { label: this.texts.diveYesStop || "はい（これ以降は表示しない）", value: "yesStop" },
+      { label: this.texts.diveNo || "いいえ", value: "no" }
+    ]);
     this.dungeons = [];
     this.index = 0;
 
@@ -103,6 +119,7 @@
     this.regions = this._listRegions();
     this.cupShown = this._isCupMode() && Qualifier.isShown(this.game);
     this.confirming = false;
+    this.diving = false;
     if (this.regionIndex >= this.regions.length + (this.cupShown ? 1 : 0)) this.regionIndex = 0;
     // 区画を選んでいる途中で戻ってきたときは、その穴の一覧を作り直す
     if (this.phase === "dungeon") this._openRegion(this.regionIndex, true);
@@ -164,6 +181,11 @@
       this._updateConfirm();
       return;
     }
+    // 「〇〇に潜りますか？」を出している間も、それだけを見る（v1.8.1）
+    if (this.diving) {
+      this._updateDive();
+      return;
+    }
 
     // 戻る（ボタン・Esc）は、区画の一覧なら穴の一覧へ、穴の一覧なら拠点へ
     if (this.backButton.handleInput(input) || input.isPressed("cancel")) {
@@ -189,11 +211,15 @@
     }
 
     // マウス：重ねた行へ選択を移し、押したら決める
+    // 指（v1.8.1）：選んでいなかった行のタップは選ぶだけ。もう一度タップすると決まる（ScrollList と同じ）
+    var before = current;
     var hovered = this._hoveredIndex(input);
     if (hovered >= 0) current = hovered;
     this._setCurrentIndex(current);
 
-    var clicked = hovered >= 0 && input.getPointer && input.getPointer().clicked;
+    var pointer = input.getPointer ? input.getPointer() : null;
+    var clicked = hovered >= 0 && !!(pointer && pointer.clicked);
+    if (clicked && pointer.touch && hovered !== before) clicked = false;
     if (input.isPressed("confirm") || clicked) {
       if (this.phase === "region") this._chooseRegion();
       else this._enter();
@@ -295,9 +321,39 @@
       return;
     }
 
-    // ここから拠点へ戻るまでが1回の挑戦（ラン）になる
+    // 潜る前に聞く（v1.8.1。設定の「潜る前の確認」が「出す」のとき）
+    if (this._askBeforeDive()) {
+      this.diveMenu.index = 0;   // 既定は「はい」
+      this.diving = true;
+      return;
+    }
+    this._dive(dungeon);
+  };
+
+  /** 区画へ潜る。ここから拠点へ戻るまでが1回の挑戦（ラン）になる */
+  DungeonSelectScene.prototype._dive = function (dungeon) {
     this.game.beginRun(dungeon);
     this.game.scenes.change(new NS.DungeonScene(this.game, dungeon));
+  };
+
+  /** 潜る前に聞くか（設定の diveConfirm。無い・読めないときは聞く） */
+  DungeonSelectScene.prototype._askBeforeDive = function () {
+    var settings = this.game.settings;
+    return !(settings && settings.get && settings.get("diveConfirm") === 0);
+  };
+
+  DungeonSelectScene.prototype._updateDive = function () {
+    var result = this.diveMenu.handleInput(this.game.input);
+    if (!result) return;
+    this.diving = false;
+    if (result.type !== "confirm" || result.value === "no") return;
+    if (result.value === "yesStop" && this.game.settings) {
+      // これ以降は聞かない（設定の「潜る前の確認」で戻せる）
+      this.game.settings.set("diveConfirm", 0);
+      if (this.game.settings.save) this.game.settings.save();
+    }
+    var dungeon = this.getSelected();
+    if (dungeon) this._dive(dungeon);
   };
 
   // --- クロニクル杯（v1.5.0） ---
@@ -410,10 +466,23 @@
 
   /** 「予選に向かいますか？」の窓（拠点の「タイトルに戻りますか？」と同じ形） */
   DungeonSelectScene.prototype._renderConfirm = function (ctx) {
-    var C = this.layout.confirm;
+    var T = this.texts;
+    this._renderAskBox(ctx, this.layout.confirm, T.cupConfirmTitle, T.cupConfirmBody, T.cupConfirmNote, this.confirmMenu);
+  };
+
+  /** 「〇〇に潜りますか？」の窓（v1.8.1） */
+  DungeonSelectScene.prototype._renderDive = function (ctx) {
+    var T = this.texts;
+    var dungeon = this.getSelected() || {};
+    var body = dungeon.recommendedLevel ? fill(T.diveBody || "", { level: dungeon.recommendedLevel }) : "";
+    this._renderAskBox(ctx, this.layout.diveConfirm || this.layout.confirm,
+      fill(T.diveTitle || "{name}に潜りますか？", { name: dungeon.name || "" }), body, T.diveNote || "", this.diveMenu);
+  };
+
+  /** はい・いいえを聞く窓。title / body / note は中央ぞろえ */
+  DungeonSelectScene.prototype._renderAskBox = function (ctx, C, title, body, note, menu) {
     if (!C) return;
     var t = this.theme;
-    var T = this.texts;
 
     ctx.save();
     ctx.fillStyle = C.veil || "rgba(4,6,12,0.72)";
@@ -427,15 +496,15 @@
     ctx.textAlign = "center";
     ctx.font = t.font || "14px monospace";
     ctx.fillStyle = t.cursorColor || "#ffd75e";
-    ctx.fillText(T.cupConfirmTitle || "", C.title.x, C.title.y);
+    ctx.fillText(title || "", C.title.x, C.title.y);
     ctx.font = t.smallFont || "12px monospace";
     ctx.fillStyle = t.textColor || "#e8eaf0";
-    ctx.fillText(T.cupConfirmBody || "", C.body.x, C.body.y);
+    ctx.fillText(body || "", C.body.x, C.body.y);
     ctx.fillStyle = t.hintColor || "#5b6688";
-    ctx.fillText(T.cupConfirmNote || "", C.note.x, C.note.y);
+    ctx.fillText(note || "", C.note.x, C.note.y);
     ctx.restore();
 
-    this.confirmMenu.render(this.game.clock);
+    menu.render(this.game.clock);
   };
 
   /** 杯の印（金の杯）。x, y は左上、size は一辺 */
@@ -480,6 +549,7 @@
     this._renderHint();
     this.backButton.render();
     if (this.confirming) this._renderConfirm(ctx);
+    if (this.diving) this._renderDive(ctx);
     this.tutorial.render();
   };
 

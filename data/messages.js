@@ -690,7 +690,10 @@
       hint:     "↑↓: 質問を選ぶ{extra}   Esc: 戻る",
       hintScroll: "   Q/E・ホイール: 答えを送る",
       // 右の上の欄（v1.4.0）
-      position: "{n} / {total} 問目"            // n, total（その分類の中で）
+      position: "{n} / {total} 問目",           // n, total（その分類の中で）
+      // まだ読めない質問（v1.8.1）。読める条件は書かない（作者の指定）
+      lockedQuestion: "？？？",
+      lockedAnswer:   "ゲームを進めると読めるようになる。"
     },
 
     /** ショップ */
@@ -1146,7 +1149,14 @@
       cupConfirmBody:   "3戦の勝ち抜き。逃げる・誘うはできない",
       cupConfirmNote:   "負けても何も失わない",
       cupYes:           "はい",
-      cupNo:            "いいえ"
+      cupNo:            "いいえ",
+      // 潜る前の確認（v1.8.1）。2つ目を選ぶと、設定の「潜る前の確認」が「出さない」になる
+      diveTitle:        "{name}に潜りますか？",        // name
+      diveBody:         "推奨Lv{level}",                 // level
+      diveNote:         "設定の「潜る前の確認」で出す・出さないを変えられる",
+      diveYes:          "はい",
+      diveYesStop:      "はい（これ以降は表示しない）",
+      diveNo:           "いいえ"
     },
 
     /**
@@ -1305,6 +1315,11 @@
       boxFilterCount:  "{n}体",                             // n
       boxFilteredEmpty:"当てはまる仲間はいない（F で絞り込みを変える）",
       boxSwapPrompt:   "{name} と入れ替えて預ける仲間を選ぶ",  // name
+      // マウス・指で1回押したとき（v1.8.1。もう一度押すと決まる）。name
+      boxTapAgainStore:    "{name}：もう一度押すと預ける",
+      boxTapAgainTake:     "{name}：もう一度押すとパーティに加える",
+      boxTapAgainSwapPick: "{name}：もう一度押すと、入れ替える仲間を選ぶ",
+      boxTapAgainSwap:     "{name}：もう一度押すと入れ替えて預ける",
       boxSwapped:      "{taken} をパーティに加え、{stored} を預けた", // taken, stored
       boxMarking:      "印 {n}体",                          // n
       boxReleaseMarked:"印の仲間を逃がす（C）",
