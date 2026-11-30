@@ -202,6 +202,7 @@
     this.dropsOverride = undefined;
     this._bossImmuneToStatus = [];
     this._bossStatusResist = null;
+    this._bossResistances = null;
     this._debuffResistOverride = null;
     if (this._species) this.skills = NS.MonsterData.skillsUpToLevel(this._species, this.level);
     this._keepBookSkills();
@@ -653,6 +654,15 @@
   };
 
   /**
+   * 主として出ているあいだだけの属性の耐性（v1.8.2。作者の指定「主だけ耐性をなくす、仲間になったら戻す」）。
+   * { fire: 0, light: 0 } のように書いた属性だけ、種族の resistances の代わりになる（装備・技の足し引きはそのまま）。
+   * 仲間にすると外れる（leaveEncounter。主は作り直すのでもともと付いてこない）
+   */
+  MonsterInstance.prototype.setBossResistances = function (resists) {
+    this._bossResistances = resists || null;
+  };
+
+  /**
    * 弱体への耐性（-5〜10。2026-10-15）。相手から掛けられる弱体が入る確率を下げる（表は状態異常の耐性と同じ）。
    * 種族の debuffResist（書かなければ baseValue ＝ data/battle.js の debuffResistBase）。
    * 主として出ているあいだは setDebuffResist の値で上書きする
@@ -799,6 +809,9 @@
   MonsterInstance.prototype.getResistance = function (elementId) {
     var resistances = (this._species && this._species.resistances) || {};
     var value = resistances[elementId];
+    // 主として出ているあいだは、主の値を書いた属性だけ差し替える（v1.8.2）
+    var bossOwn = this._bossResistances;
+    if (bossOwn && bossOwn[elementId] !== undefined) value = bossOwn[elementId];
     var base = (value === undefined) ? 0 : value;
 
     // 装備などで耐性そのものを底上げできる（炎よけの札など）

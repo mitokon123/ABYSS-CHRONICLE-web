@@ -918,6 +918,16 @@
         effects: [ { type: "resistBonus", element: "all", value: 3 } ] },
       description: "味方全体の、すべての属性への耐性を3ターンのあいだ上げる。"
     },
+    // エレメントブレイク（v1.8.2。作者の仕様 2026-11-30「PP8　敵一体　弱体　共鳴　敵一体の全属性耐性を-2する」）。
+    // エレメントバリアと対になる弱体。3ターン（作者 2026-11-30「3ターンです」）。
+    // 弱体なので弱体への耐性が掛かる（主は入りにくい）。覚えるのはヌマボネ 30・ヨドミ 32・ミズマイマイ 33・セキジュン 33・キノコン 35（作者）
+    elementBreak: {
+      id: "elementBreak", name: "エレメントブレイク", kind: "resonance", power: 0, pp: 8, accuracy: 1.0,
+      target: "enemy", element: "none", effect: "elementBreak",
+      modifier: { duration: 3, message: "{target} は すべての属性に 弱くなった!", popup: "全属性耐性低下",
+        effects: [ { type: "resistBonus", element: "all", value: -2 } ] },
+      description: "相手1体の、すべての属性への耐性を3ターンのあいだ下げる。"
+    },
 
     /**
      * 反射の技（v1.8.0。作者の仕様 2026-11-26）。名前と覚える種族は作者が決めた（2026-11-27。カウンターはリバーサルに）

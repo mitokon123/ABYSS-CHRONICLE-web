@@ -561,6 +561,11 @@
       elementBarrier: { shape: "elementBarrier", duration: 1000, glow: 16, color: "#e8f4ff",
         colors: ["#e8542a", "#4fb0d1", "#7fd9a8", "#c8a35e", "#ffd75e", "#f2f0d8", "#8b6fd6"],
         width: 70, height: 96, strips: 7, count: 14, minSize: 3, maxSize: 5 },
+      // エレメントブレイク（v1.8.2）。エレメントバリアと対の弱体。7属性の色の結晶が体を囲んで縮み、刺さって砕け、かけらが落ちる
+      //   radius … 結晶の輪の大きさ   shards … かけらの数
+      elementBreak: { shape: "elementBreak", duration: 1100, glow: 14, hitAt: 0.45, color: "#c8d8ff",
+        colors: ["#e8542a", "#4fb0d1", "#7fd9a8", "#c8a35e", "#ffd75e", "#f2f0d8", "#8b6fd6"],
+        radius: 56, shards: 14 },
       // リフレクト（v1.8.0）。六角の鏡の板が体のまわりに集まって球になり、光が板の上を走る
       //   radius … 球の大きさ   panels … 板の数   sweep … 光の筋が走る速さ
       reflectWall: { shape: "reflectWall", duration: 1000, glow: 16, color: "#9fe6ff", accentColor: "#ffffff",

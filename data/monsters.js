@@ -588,6 +588,7 @@
         { level: 18, skill: "darkNebula" },
         { level: 28, skill: "sealSong" },
         { level: 34, skill: "abyss" },
+        { level: 35, skill: "elementBreak" },  // 1.8.2 作者の指定（2026-11-30）
         { level: 36, skill: "hush" },
         { level: 52, skill: "netherBreath" },
         { level: 56, skill: "resurrection" }
@@ -626,7 +627,8 @@
       ] },
       family: "constructKind",
       element: "earth",
-      // 全身が苔に覆われているぶん、火と光に弱い
+      // 火 -2・光 -2 は仲間にしてからの値。坑道の主として戦うときは弱点なし（data/bosses.js の mineKeeper.resistances。
+      //   v1.8.2 作者の指定「主だけ耐性をなくす、仲間になったら戻す」）
       resistances: { earth: 5, water: 2, fire: -2, light: -2 },
       immunities: [],
       // 石の体なので毒・麻痺・眠りが通らない。主なので即死にも強い
@@ -1302,6 +1304,7 @@
         { level: 25, skill: "dazzleMist" },
         { level: 27, skill: "curseSong" },
         { level: 32, skill: "deepBreath" },
+        { level: 32, skill: "elementBreak" },  // 1.8.2 作者の指定（2026-11-30）
         { level: 36, skill: "gravity" },
         { level: 36, skill: "hush" },
         { level: 42, skill: "reversal" }   // 1.8.0 作者の指定（2026-11-27）
@@ -1909,6 +1912,7 @@
         { level: 24, skill: "sealSong" },
         { level: 24, skill: "crack" },
         { level: 26, skill: "curseSong" },
+        { level: 30, skill: "elementBreak" },  // 1.8.2 作者の指定（2026-11-30）
         { level: 34, skill: "hush" },
         { level: 36, skill: "collapse" },
         { level: 49, skill: "shatterArmor" },
@@ -3298,6 +3302,7 @@
         { level: 10, skill: "harden" },
         { level: 18, skill: "wave" },
         { level: 22, skill: "slow" },
+        { level: 33, skill: "elementBreak" },  // 1.8.2 作者の指定（2026-11-30）
         { level: 34, skill: "torrent" },
         { level: 40, skill: "refresh" },
         { level: 42, skill: "reflect" },  // 1.8.0 作者の指定（2026-11-27）
@@ -3430,6 +3435,7 @@
         { level: 18, skill: "rockSpike" },
         { level: 22, skill: "crack" },
         { level: 26, skill: "guardSong" },
+        { level: 33, skill: "elementBreak" },  // 1.8.2 作者の指定（2026-11-30）
         { level: 34, skill: "rockBurst" },
         { level: 38, skill: "collapse" },
         { level: 49, skill: "shatterArmor" }

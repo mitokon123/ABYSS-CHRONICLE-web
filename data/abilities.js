@@ -129,6 +129,8 @@
     },
 
     // --- ダメージ倍率の例 ---
+    // 属性の技を強める7つ（炎の魂・発光・帯電・宵闇・水の心・風の流れ・大地の力）は ×1.20
+    //   （v1.8.2 作者の指定「特性1.25→1.20」。加護の同じ形は ×1.15・装備は変えていない）
 
     fireSoul: {
       id: "fireSoul",
@@ -136,7 +138,7 @@
       category: "damage",
       description: "火属性の技の威力が上がる。",
       effects: [
-        { type: "damageDealt", value: 1.25, element: "fire" }
+        { type: "damageDealt", value: 1.20, element: "fire" }
       ]
     },
 
@@ -146,7 +148,7 @@
       category: "damage",
       description: "体が光を放ち、光属性の技の威力が上がる。",
       effects: [
-        { type: "damageDealt", value: 1.25, element: "light" }
+        { type: "damageDealt", value: 1.20, element: "light" }
       ]
     },
 
@@ -157,7 +159,7 @@
       category: "damage",
       description: "体に電気をためており、雷属性の技の威力が上がる。",
       effects: [
-        { type: "damageDealt", value: 1.25, element: "thunder" }
+        { type: "damageDealt", value: 1.20, element: "thunder" }
       ]
     },
 
@@ -168,7 +170,7 @@
       category: "damage",
       description: "闇をまとっており、闇属性の技の威力が上がる。",
       effects: [
-        { type: "damageDealt", value: 1.25, element: "dark" }
+        { type: "damageDealt", value: 1.20, element: "dark" }
       ]
     },
 
@@ -238,7 +240,7 @@
       category: "damage",
       description: "水と心を通わせており、水属性の技の威力が上がる。",
       effects: [
-        { type: "damageDealt", value: 1.25, element: "water" }
+        { type: "damageDealt", value: 1.20, element: "water" }
       ]
     },
 
@@ -248,7 +250,7 @@
       category: "damage",
       description: "風の流れに乗り、風属性の技の威力が上がる。",
       effects: [
-        { type: "damageDealt", value: 1.25, element: "wind" }
+        { type: "damageDealt", value: 1.20, element: "wind" }
       ]
     },
 
@@ -258,7 +260,7 @@
       category: "damage",
       description: "大地の力を宿しており、地属性の技の威力が上がる。",
       effects: [
-        { type: "damageDealt", value: 1.25, element: "earth" }
+        { type: "damageDealt", value: 1.20, element: "earth" }
       ]
     },
 

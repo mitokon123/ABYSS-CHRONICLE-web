@@ -96,6 +96,10 @@
       // 主のあいだの状態異常（作者の表 2026-11-27。即死は全主共通で効かない）。immuneToStatus＝効かない・statusResist＝効きにくさ（種族の値の代わり）
       immuneToStatus: [],
       statusResist: { poison: 9, paralysis: 7, sleep: 0, seal: 0, blind: 0, curse: 0 },
+      // 主として出ているあいだだけの属性の耐性（v1.8.2 作者の指定「主だけ耐性をなくす、仲間になったら戻す」）。
+      //   書いた属性だけ種族の値（火 -2・光 -2）の代わりになる。ヒカリムシLv5 のフラッシュが光の弱点で
+      //   主のHPの3分の1を削っていたため。共鳴の式はそのまま（作者「共鳴の強さに序盤から気付くような仕掛けとして元の強さは残す」）
+      resistances: { fire: 0, light: 0 },
       title: "坑道の主",
       scoutableWhen: "mossyMine",
       isFinal: false

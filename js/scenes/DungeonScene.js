@@ -907,6 +907,8 @@
     }
     // 主として出ているあいだだけの状態異常の耐性（v1.8.0。書いたものだけ種族の値の代わりになる）
     if (enemy.setBossStatusResist) enemy.setBossStatusResist(boss.statusResist);
+    // 主として出ているあいだだけの属性の耐性（v1.8.2 坑道の主。書いた属性だけ種族の値の代わり）。仲間にすると外れる
+    if (enemy.setBossResistances) enemy.setBossResistances(boss.resistances);
     // 決まった順番を持たない主の、技を使う確率（v1.8.0 ハンザキ。書かなければ全体の既定）。仲間にすると外れる
     if (typeof boss.skillRate === "number") enemy.skillRateOverride = boss.skillRate;
     // 弱体への耐性。主ごとの値（bosses.js の debuffResist）が無ければ全主共通の値（battle.js の bossDebuffResist）

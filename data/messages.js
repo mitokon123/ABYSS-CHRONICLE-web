@@ -49,7 +49,9 @@
       modifierStatLine: "{nouns}が {verb}!",                  // nouns（攻撃と防御）, verb
       logStats: { hp: "HP", attack: "攻撃", defense: "防御", speed: "素早さ", pp: "PP", accuracy: "命中", evasion: "回避",
                   damageTaken: "受けるダメージ", damageDealt: "与えるダメージ",
-                  resist: "{what}への耐性", allStatus: "状態異常" },
+                  resist: "{what}への耐性", allStatus: "状態異常",
+                  // 全属性（エレメントバリア・エレメントブレイク。v1.8.2 まで「allへの耐性」と出ていた）
+                  allElement: "全属性" },
       // ×1.5 以上・×0.5 以下は「大きく」。×2.0 以上は「大幅に」（v1.8.0・作者の指定）
       logChange: { up: "上がった", upBig: "大きく上がった", upHuge: "大幅に上がった",
                    down: "下がった", downBig: "大きく下がった",

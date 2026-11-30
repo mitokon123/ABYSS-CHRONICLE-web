@@ -90,20 +90,22 @@
       effects: [ { type: "damageTaken", value: 0.92 } ]
     },
 
+    // 属性の技を強める7つ（残り火の記憶・光の導き・雷鳴の呼び声・宵闇の契り・水脈の恵み・大地の響き・風のささやき）は ×1.15
+    //   （v1.8.2 作者の指定「加護1.20 →1.15」。特性の同じ形は ×1.20）
     emberEcho: {
       id: "emberEcho",
       name: "残り火の記憶",
-      description: "火属性の技で与えるダメージが20%増える。",
+      description: "火属性の技で与えるダメージが15%増える。",
       weight: 0.5,
-      effects: [ { type: "damageDealt", value: 1.20, element: "fire" } ]
+      effects: [ { type: "damageDealt", value: 1.15, element: "fire" } ]
     },
 
     lightGuide: {
       id: "lightGuide",
       name: "光の導き",
-      description: "光属性の技で与えるダメージが20%増える。",
+      description: "光属性の技で与えるダメージが15%増える。",
       weight: 0.5,
-      effects: [ { type: "damageDealt", value: 1.20, element: "light" } ]
+      effects: [ { type: "damageDealt", value: 1.15, element: "light" } ]
     },
 
     lastStand: {
@@ -125,21 +127,21 @@
     thunderCall: {
       id: "thunderCall",
       name: "雷鳴の呼び声",
-      description: "雷属性の技で与えるダメージが20%増える。",
+      description: "雷属性の技で与えるダメージが15%増える。",
       weight: 0.5,
       locked: true,
       price: 300,
-      effects: [ { type: "damageDealt", value: 1.20, element: "thunder" } ]
+      effects: [ { type: "damageDealt", value: 1.15, element: "thunder" } ]
     },
 
     duskPact: {
       id: "duskPact",
       name: "宵闇の契り",
-      description: "闇属性の技で与えるダメージが20%増える。",
+      description: "闇属性の技で与えるダメージが15%増える。",
       weight: 0.5,
       locked: true,
       price: 300,
-      effects: [ { type: "damageDealt", value: 1.20, element: "dark" } ]
+      effects: [ { type: "damageDealt", value: 1.15, element: "dark" } ]
     },
 
     deepVein: {
@@ -188,34 +190,34 @@
     waterVein: {
       id: "waterVein",
       name: "水脈の恵み",
-      description: "水属性の技で与えるダメージが20%増える。",
+      description: "水属性の技で与えるダメージが15%増える。",
       weight: 1.0,
       locked: true,
       unlockedBy: "venomMarsh",
       price: 300,
-      effects: [ { type: "damageDealt", value: 1.20, element: "water" } ]
+      effects: [ { type: "damageDealt", value: 1.15, element: "water" } ]
     },
 
     earthEcho: {
       id: "earthEcho",
       name: "大地の響き",
-      description: "地属性の技で与えるダメージが20%増える。",
+      description: "地属性の技で与えるダメージが15%増える。",
       weight: 1.0,
       locked: true,
       unlockedBy: "venomMarsh",
       price: 300,
-      effects: [ { type: "damageDealt", value: 1.20, element: "earth" } ]
+      effects: [ { type: "damageDealt", value: 1.15, element: "earth" } ]
     },
 
     windWhisper: {
       id: "windWhisper",
       name: "風のささやき",
-      description: "風属性の技で与えるダメージが20%増える。",
+      description: "風属性の技で与えるダメージが15%増える。",
       weight: 1.0,
       locked: true,
       unlockedBy: "venomMarsh",
       price: 300,
-      effects: [ { type: "damageDealt", value: 1.20, element: "wind" } ]
+      effects: [ { type: "damageDealt", value: 1.15, element: "wind" } ]
     },
 
     drainFang: {

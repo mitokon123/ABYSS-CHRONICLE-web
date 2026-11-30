@@ -230,7 +230,8 @@
         noun = names.damageDealt;
         verb = e.value > 1 ? words.more : words.less;
       } else if (e.type === "resistBonus") {
-        var what = e.element ? ((this.elements[e.element] || {}).name || e.element)
+        var what = e.element === "all" ? (names.allElement || "全属性")
+                 : e.element ? ((this.elements[e.element] || {}).name || e.element)
                              : (e.status === "all" ? names.allStatus : ((this.statuses[e.status] || {}).name || e.status));
         noun = fill(names.resist, { what: what });
         verb = e.value > 0 ? words.up : words.down;

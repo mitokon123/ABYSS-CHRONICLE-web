@@ -1895,6 +1895,91 @@
     },
 
     /**
+     * エレメントブレイク（v1.8.2）。ひとりに出す。エレメントバリアと対になる弱体
+     *   1. 囲む … 7属性の色の結晶が体のまわりに現れ、回りながら輪を縮める
+     *   2. 砕く … 当たる瞬間（hitAt）に結晶が体へ突き刺さり、白い光とひびが走る
+     *   3. 落ちる … 結晶はかけらになって回りながら落ち、下向きの矢じりが沈む
+     */
+    elementBreak: function (ctx, d, t, p) {
+      var i;
+      var colors = d.colors || [p.color];
+      var n = colors.length;
+      var R = d.radius || 56;
+      var cy = p.y - 6;
+      var hit = d.hitAt || 0.45;
+      // 1. 囲む（輪が縮みながら回る）
+      if (t < hit) {
+        var gs = t / hit;
+        var r = R * (1.15 - 0.85 * easeIn(gs));
+        var spin = turns(gs * 0.6 + p.phase);
+        for (i = 0; i < n; i++) {
+          var a = spin + turns(i / n);
+          var cx = p.x + Math.cos(a) * r;
+          var cyy = cy + Math.sin(a) * r * 0.55;
+          setAlpha(ctx, Math.min(1, gs * 4));
+          ctx.fillStyle = colors[i];
+          ctx.save();
+          ctx.translate(cx, cyy);
+          ctx.rotate(a + Math.PI / 2);
+          ctx.beginPath();
+          ctx.moveTo(0, -11); ctx.lineTo(5, 0); ctx.lineTo(0, 11); ctx.lineTo(-5, 0);
+          ctx.closePath();
+          ctx.fill();
+          setAlpha(ctx, Math.min(1, gs * 4) * 0.9);
+          ctx.strokeStyle = p.coreColor;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      // 2. 砕く（白い光と、真ん中から7色のひび）
+      var bs = span(t, hit, 0.3);
+      if (bs > 0 && bs < 1) {
+        setAlpha(ctx, (1 - bs) * 0.8);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(p.x, cy, 10 + 26 * easeOut(bs), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.lineWidth = 2.5;
+        for (i = 0; i < n; i++) {
+          var ca = turns(i / n + wobble(i + 1210) * 0.06);
+          setAlpha(ctx, 1 - bs);
+          ctx.strokeStyle = colors[i];
+          zigzagPath(ctx, p.x, cy, p.x + Math.cos(ca) * R * 0.8, cy + Math.sin(ca) * R * 0.8,
+            4, 10, i * 7 + 1220, Math.min(1, bs * 2.5));
+          ctx.stroke();
+        }
+        ctx.lineJoin = "miter";
+        ctx.lineCap = "butt";
+      }
+      // 3. かけら（7色。回りながら落ちる）と下向きの矢じり
+      var fs = span(t, hit + 0.05, 0.95 - hit);
+      if (fs > 0 && fs < 1) {
+        var shards = d.shards || 14;
+        for (i = 0; i < shards; i++) {
+          var sa = turns(i / shards + wobble(i + 1230) * 0.1);
+          var sp = 24 + wobble(i + 1240) * 36;
+          var sx = p.x + Math.cos(sa) * (8 + sp * fs);
+          var sy = cy + Math.sin(sa) * (8 + sp * fs * 0.6) + 110 * fs * fs;
+          var size = 3 + wobble(i + 1250) * 4;
+          setAlpha(ctx, 1 - fs);
+          ctx.fillStyle = colors[i % n];
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(fs * 6 * (wobble(i + 1260) - 0.5) * 2);
+          ctx.beginPath();
+          ctx.moveTo(-size, -size * 0.7); ctx.lineTo(size, -size * 0.4); ctx.lineTo(-size * 0.3, size);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        downChevrons(ctx, p, fs, 3, 0);
+      }
+    },
+
+    /**
      * リフレクト（v1.8.0）：六角の鏡の板が外から集まって体を球に包む → 光の筋が板の上を斜めに走る → 薄れて消える
      */
     reflectWall: function (ctx, d, t, p) {
