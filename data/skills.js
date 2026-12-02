@@ -157,7 +157,7 @@
       id: "ember",
       name: "ファイア",
       kind: "resonance",
-      power: 15,
+      power: 20,
       pp: 2,
       accuracy: 1.0,
       target: "enemy",
@@ -171,7 +171,7 @@
       id: "rockThrow",
       name: "ストーン",
       kind: "resonance",
-      power: 15,
+      power: 20,
       pp: 2,
       accuracy: 1.0,
       target: "enemy",
@@ -185,7 +185,7 @@
       id: "glimmer",
       name: "フラッシュ",
       kind: "resonance",
-      power: 15,
+      power: 20,
       pp: 2,
       accuracy: 1.0,
       target: "enemy",
@@ -199,7 +199,7 @@
       id: "darkSpore",
       name: "シャドウ",
       kind: "resonance",
-      power: 15,
+      power: 20,
       pp: 2,
       accuracy: 1.0,
       target: "enemy",
@@ -213,7 +213,7 @@
       id: "aqua",
       name: "アクア",
       kind: "resonance",
-      power: 15,
+      power: 20,
       pp: 2,
       accuracy: 1.0,
       target: "enemy",
@@ -227,7 +227,7 @@
       id: "gust",
       name: "ウィンド",
       kind: "resonance",
-      power: 15,
+      power: 20,
       pp: 2,
       accuracy: 1.0,
       target: "enemy",
@@ -250,7 +250,7 @@
       // 息は広がるのでよけようがなく、範囲全体の技は3体それぞれでクリティカルを判定すると
       // 運だけで一気に崩れる回ができてしまうため
       kind: "breath",
-      power: 15,
+      power: 20,
       pp: 3,
       accuracy: 1.0,
       target: "allEnemies",
@@ -301,7 +301,7 @@
       id: "abyssBreath",
       name: "奈落の息",
       kind: "breath",
-      power: 15,
+      power: 20,
       pp: 3,
       accuracy: 1.0,
       target: "allEnemies",
@@ -325,7 +325,7 @@
       target: "ally",
       element: "none",
       effect: "healing",
-      heal: { min: 35, max: 45 },
+      heal: { min: 40, max: 60 },
       description: "味方1体のHPを回復する。回復する量は使う者の強さでは変わらない。"
     },
 
@@ -340,7 +340,7 @@
       target: "ally",
       element: "none",
       effect: "healingGreat",
-      heal: { min: 75, max: 105 },
+      heal: { min: 120, max: 140 },
       description: "味方1体のHPを大きく回復する。回復する量は使う者の強さでは変わらない。"
     },
 
@@ -480,7 +480,7 @@
       id: "bubble",
       name: "あわ",
       kind: "breath",
-      power: 12,
+      power: 20,
       pp: 3,
       accuracy: 1.0,
       target: "allEnemies",
@@ -500,7 +500,7 @@
       id: "shine",
       name: "シャイン",
       kind: "resonance",
-      power: 32,
+      power: 45,
       pp: 5,
       accuracy: 1.0,
       target: "enemy",
@@ -519,7 +519,7 @@
       id: "thunderBolt",
       name: "サンダー",
       kind: "resonance",
-      power: 20,
+      power: 30,
       pp: 3,
       accuracy: 1.0,
       target: "enemy",
@@ -542,7 +542,7 @@
       id: "flame",
       name: "フレイム",
       kind: "resonance",
-      power: 36,
+      power: 50,
       pp: 5,
       accuracy: 1.0,
       target: "enemy",
@@ -556,7 +556,7 @@
       id: "wave",
       name: "ウェーブ",
       kind: "resonance",
-      power: 30,
+      power: 45,
       pp: 4,
       accuracy: 1.0,
       target: "enemy",
@@ -571,7 +571,7 @@
       id: "gale",
       name: "ゲイル",
       kind: "resonance",
-      power: 25,
+      power: 40,
       pp: 5,
       accuracy: 1.0,
       target: "allEnemies",
@@ -590,7 +590,7 @@
       id: "rockSpike",
       name: "ロックスパイク",
       kind: "resonance",
-      power: 30,
+      power: 45,
       pp: 6,
       accuracy: 1.0,
       target: "enemy",
@@ -610,7 +610,7 @@
       id: "darkNebula",
       name: "ダークネビュラ",
       kind: "resonance",
-      power: 26,
+      power: 40,
       pp: 6,
       accuracy: 1.0,
       target: "allEnemies",
@@ -628,7 +628,7 @@
       id: "volt",
       name: "ボルト",
       kind: "resonance",
-      power: 35,
+      power: 50,
       pp: 11,
       accuracy: 1.0,
       target: "allEnemies",
@@ -864,8 +864,9 @@
     fightSong: {
       id: "fightSong", name: "ブレイブ", kind: "resonance", power: 0, pp: 6, accuracy: 1.0,   // v1.5.1 で PP 3 → 6（作者の指定 2026-11-22）
       target: "ally", element: "none", effect: "rally",
+      // v1.8.3（2026-12-01 作者の指定）：攻撃 ×1.5 → ×1.4
       modifier: { duration: 3, message: "{target} の 闘志が 高まった!",
-        effects: [ { type: "statMultiplier", stat: "attack", value: 1.5 } ] },
+        effects: [ { type: "statMultiplier", stat: "attack", value: 1.4 } ] },
       description: "闘志を呼び起こす響きで、味方1体の攻撃を3ターンのあいだ上げる。"
     },
     guardSong: {
@@ -1052,7 +1053,7 @@
     cureAll: {
       id: "cureAll", name: "キュアオール", kind: "resonance", power: 0, pp: 12, accuracy: 1.0,
       target: "allAllies", element: "none", effect: "healingAll",
-      heal: { min: 75, max: 105 },
+      heal: { min: 100, max: 120 },
       description: "味方全体のHPを大きく回復する。回復する量は使う者の強さでは変わらない。"
     },
 
@@ -1101,7 +1102,7 @@
     // 最初は威力18・補正 ×1.05 だったが、斬撃を倍率にしたので 1.2 にまとめた（作者）。
     // 雷の斬撃はゲームで初めて。覚えるのはザンガルド（Lv22）。敵のザンガルドも使う（data/dungeons.js の IVY_ZAN）
     thunderSlash: {
-      id: "thunderSlash", name: "稲妻斬り", kind: "slash", power: 1.2, pp: 4, accuracy: 1.0,
+      id: "thunderSlash", name: "稲妻斬り", kind: "slash", power: 1.15, pp: 4, accuracy: 1.0,
       // 音は当たった瞬間に雷（サンダーと同じ音）。出した瞬間には鳴らさない（斬ってから落ちる）
       target: "enemy", element: "thunder", effect: "thunderSlash", se: "slashThunder", hitSe: "thunder",
       description: "稲妻をまとった刃で、相手1体を斬りつける。"
@@ -1119,22 +1120,22 @@
     // 岩砕斬りの名前は作者の指定（2026-11-05）。火炎斬りも作者が了承（2026-11-05。焔牙はフレイミンの絆の専用技なので使わない）。
     // 威力と PP は稲妻斬りと同じ（×1.2・PP4）で、仮
     flameSlash: {
-      id: "flameSlash", name: "火炎斬り", kind: "slash", power: 1.2, pp: 4, accuracy: 1.0,
+      id: "flameSlash", name: "火炎斬り", kind: "slash", power: 1.15, pp: 4, accuracy: 1.0,
       target: "enemy", element: "fire", effect: "flameSlash", se: "slashFire",
       description: "炎をまとった刃で、相手1体を斬りつける。"
     },
     flowSlash: {
-      id: "flowSlash", name: "流水斬り", kind: "slash", power: 1.2, pp: 4, accuracy: 1.0,
+      id: "flowSlash", name: "流水斬り", kind: "slash", power: 1.15, pp: 4, accuracy: 1.0,
       target: "enemy", element: "water", effect: "flowSlash", se: "slashWater",
       description: "水流をまとった刃で、相手1体を斬りつける。"
     },
     galeSlash: {
-      id: "galeSlash", name: "疾風斬り", kind: "slash", power: 1.2, pp: 4, accuracy: 1.0,
+      id: "galeSlash", name: "疾風斬り", kind: "slash", power: 1.15, pp: 4, accuracy: 1.0,
       target: "enemy", element: "wind", effect: "galeSlash", se: "slashWind",
       description: "風を切る速さで、相手1体を斬りつける。"
     },
     rockSlash: {
-      id: "rockSlash", name: "岩砕斬り", kind: "slash", power: 1.2, pp: 4, accuracy: 1.0,
+      id: "rockSlash", name: "岩砕斬り", kind: "slash", power: 1.15, pp: 4, accuracy: 1.0,
       target: "enemy", element: "earth", effect: "rockSlash", se: "slashEarth",
       description: "岩も砕く重い刃で、相手1体を斬りつける。"
     },
@@ -1346,25 +1347,25 @@
 
     // A. ブレス（tier2 は火・水・闇だけ。最上位は全属性）
     scorchBreath: {
-      id: "scorchBreath", name: "灼熱の息", kind: "breath", power: 30, pp: 7, accuracy: 1.0,
+      id: "scorchBreath", name: "灼熱の息", kind: "breath", power: 60, pp: 7, accuracy: 1.0,
       target: "allEnemies", element: "fire", effect: "scorchBreath", effectAt: "center", se: "fireBreath",
       description: "灼けつく息を吐き、相手全体を焼く。"
     },
     whirlpool: {
-      id: "whirlpool", name: "大渦", kind: "breath", power: 28, pp: 7, accuracy: 1.0,
+      id: "whirlpool", name: "大渦", kind: "breath", power: 60, pp: 7, accuracy: 1.0,
       target: "allEnemies", element: "water", effect: "whirlpool", effectAt: "center", se: "wave",
       modifier: { duration: 2, chance: 0.3, message: "{target} は 渦に 足を取られた!",
         effects: [ { type: "statMultiplier", stat: "speed", value: 0.8 } ] },
       description: "大きな渦を起こして相手全体を呑む。2ターンのあいだ素早さを下げることがある。"
     },
     deepBreath: {
-      id: "deepBreath", name: "深淵の息", kind: "breath", power: 30, pp: 7, accuracy: 1.0,
+      id: "deepBreath", name: "深淵の息", kind: "breath", power: 60, pp: 7, accuracy: 1.0,
       target: "allEnemies", element: "dark", effect: "deepBreath", effectAt: "center", se: "darkBreath",
       status: { id: "curse", chance: 0.15 },
       description: "深淵の冷たい息を吐き、相手全体を包む。呪うことがある。"
     },
     scorchingHell: {
-      id: "scorchingHell", name: "焦熱地獄", kind: "breath", power: 140, pp: 40, accuracy: 1.0,
+      id: "scorchingHell", name: "焦熱地獄", kind: "breath", power: 220, pp: 40, accuracy: 1.0,
       target: "allEnemies", element: "fire", effect: "scorchingHell", effectAt: "center", se: "fireBreathMax",
       modifier: { duration: 3, name: "焦熱", popup: "回復量減少",
         message: "{target} は 焦熱に包まれた! 受ける回復が 半分になった!",
@@ -1373,29 +1374,29 @@
       description: "地獄の業火を吐き、相手全体を焼き尽くす。3ターンのあいだ、焦熱を付与する。"
     },
     tidalBreath: {
-      id: "tidalBreath", name: "怒濤海嘯", kind: "breath", power: 125, pp: 40, accuracy: 1.0,
+      id: "tidalBreath", name: "怒濤海嘯", kind: "breath", power: 200, pp: 40, accuracy: 1.0,
       target: "allEnemies", element: "water", effect: "tidalBreath", effectAt: "center", se: "waterBreathMax",
       modifier: { duration: 3, message: "{target} は 大波に 足を取られた!",
-        effects: [ { type: "statMultiplier", stat: "speed", value: 0.7 } ] },
+        effects: [ { type: "statMultiplier", stat: "speed", value: 0.66 } ] },
       description: "押し寄せる大波で相手全体を呑み込む。3ターンのあいだ素早さを下げる。"
     },
     netherBreath: {
-      id: "netherBreath", name: "冥府魔道", kind: "breath", power: 125, pp: 40, accuracy: 1.0,
+      id: "netherBreath", name: "冥府魔道", kind: "breath", power: 200, pp: 40, accuracy: 1.0,
       target: "allEnemies", element: "dark", effect: "netherBreath", effectAt: "center", se: "darkBreathMax",
-      status: { id: "curse", chance: 0.6 },
+      status: { id: "curse", chance: 0.7 },
       description: "冥府の闇を吐き出し、相手全体を包む。呪うことがある。"
     },
     bladeStorm: {
-      id: "bladeStorm", name: "千刃旋風", kind: "breath", power: 120, pp: 40, accuracy: 1.0,
+      id: "bladeStorm", name: "千刃旋風", kind: "breath", power: 200, pp: 40, accuracy: 1.0,
       target: "allEnemies", element: "wind", effect: "bladeStorm", effectAt: "center", se: "windBreathMax",
       modifier: { duration: 3, name: "裂傷", popup: "スリップダメージ",
         message: "{target} は 裂傷を負った!",
         endMessage: "{target} の 裂傷が ふさがった。",
-        effects: [ { type: "slipDamage", min: 30, max: 50 } ] },
+        effects: [ { type: "slipDamage", min: 70, max: 110 } ] },
       description: "千の刃を含む旋風を吐き、相手全体を切り刻む。3ターンのあいだ、裂傷を付与する。"
     },
     earthCollapse: {
-      id: "earthCollapse", name: "大地崩落", kind: "breath", power: 130, pp: 40, accuracy: 1.0,
+      id: "earthCollapse", name: "大地崩落", kind: "breath", power: 200, pp: 40, accuracy: 1.0,
       target: "allEnemies", element: "earth", effect: "earthCollapse", effectAt: "center", se: "earthBreathMax",
       modifier: { duration: 3, message: "{target} の 足もとが 崩れた!", popup: "被ダメージ上昇",
         effects: [ { type: "damageTaken", value: 1.2 } ] },
@@ -1403,7 +1404,7 @@
     },
     // 光芒万丈は使い手がまだいない。使い手ができるまで図鑑に出さない（波さらいと同じ。作者の指定 2026-11-25）
     radiantBreath: {
-      id: "radiantBreath", name: "光芒万丈", kind: "breath", power: 125, pp: 40, accuracy: 1.0,
+      id: "radiantBreath", name: "光芒万丈", kind: "breath", power: 200, pp: 40, accuracy: 1.0,
       target: "allEnemies", element: "light", effect: "radiantBreath", effectAt: "center", se: "lightBreathMax",
       status: { id: "blind", chance: 0.9 },
       showInDex: false,
@@ -1411,7 +1412,7 @@
     },
     // ★ 強化を消す 20% は作者が「あとで弱めるかも」
     thunderHeaven: {
-      id: "thunderHeaven", name: "万雷轟天", kind: "breath", power: 140, pp: 50, accuracy: 1.0,
+      id: "thunderHeaven", name: "万雷轟天", kind: "breath", power: 220, pp: 50, accuracy: 1.0,
       target: "allEnemies", element: "thunder", effect: "thunderHeaven", effectAt: "center", se: "thunderBreathMax",
       status: { id: "paralysis", chance: 0.5 },
       dispel: { chance: 0.2 },
@@ -1422,8 +1423,9 @@
     warCry: {
       id: "warCry", name: "ウォークライ", kind: "resonance", power: 0, pp: 15, accuracy: 1.0,
       target: "allAllies", element: "none", effect: "warCry",
+      // v1.8.3（2026-12-01 作者の指定）：攻撃 ×1.5 → ×1.4
       modifier: { duration: 3, message: "{target} の 闘志が 高まった!",
-        effects: [ { type: "statMultiplier", stat: "attack", value: 1.5 } ] },
+        effects: [ { type: "statMultiplier", stat: "attack", value: 1.4 } ] },
       description: "鬨の声を響かせ、味方全体の攻撃を3ターンのあいだ上げる。"
     },
     protection: {
@@ -1443,8 +1445,10 @@
     overdrive: {
       id: "overdrive", name: "オーバードライブ", kind: "resonance", power: 0, pp: 22, accuracy: 1.0,
       target: "ally", element: "none", effect: "overdrive",
+      // v1.8.3（2026-12-01 作者の指定）：攻撃 ×2.0 → ×1.8。説明・ログ・札は「大幅に」のまま（作者「大幅に上げるにどちらもしてください」。
+      //   「大幅」のしきい値を ×1.8 以上に下げた＝BattleMessageFormatter・BattleScene._popupStatItems）
       modifier: { duration: 3, message: "{target} の 力が あふれ出した!",
-        effects: [ { type: "statMultiplier", stat: "attack", value: 2.0 } ] },
+        effects: [ { type: "statMultiplier", stat: "attack", value: 1.8 } ] },
       description: "限界を超える響きで、味方1体の攻撃を3ターンのあいだ大幅に上げる。"
     },
     aegis: {
@@ -1573,71 +1577,71 @@
 
     // F. 属性技の3段目・4段目（共鳴）。4段目（tier: 4）は必中で、命中の弱体を受けない
     blaze: {
-      id: "blaze", name: "ブレイズ", kind: "resonance", power: 70, pp: 16, accuracy: 1.0,
+      id: "blaze", name: "ブレイズ", kind: "resonance", power: 90, pp: 16, accuracy: 1.0,
       target: "enemy", element: "fire", effect: "blazeVortex", se: "flame",
       criticalBonus: 0.12,
       description: "燃え盛る炎で、相手1体を焼く。クリティカルが出やすい。"
     },
     torrent: {
-      id: "torrent", name: "トレント", kind: "resonance", power: 62, pp: 10, accuracy: 1.0,
+      id: "torrent", name: "トレント", kind: "resonance", power: 85, pp: 10, accuracy: 1.0,
       target: "enemy", element: "water", effect: "torrentJet", se: "wave",
       drain: 0.15,
       description: "激しい水流で相手1体を打つ。与えたダメージの一部を吸い取る。"
     },
     cyclone: {
-      id: "cyclone", name: "サイクロン", kind: "resonance", power: 52, pp: 12, accuracy: 1.0,
+      id: "cyclone", name: "サイクロン", kind: "resonance", power: 80, pp: 12, accuracy: 1.0,
       target: "allEnemies", element: "wind", effect: "cycloneFunnel", se: "gale",
       evadable: false, canCritical: false,
       description: "渦巻く風で、相手全体を切り裂く。"
     },
     rockBurst: {
-      id: "rockBurst", name: "ロックバースト", kind: "resonance", power: 60, pp: 14, accuracy: 1.0,
+      id: "rockBurst", name: "ロックバースト", kind: "resonance", power: 90, pp: 14, accuracy: 1.0,
       target: "enemy", element: "earth", effect: "rockBurst", se: "rockSpike",
       modifier: { duration: 2, message: "{target} の 守りに ひびが入った!", popup: "被ダメージ上昇",
         effects: [ { type: "damageTaken", value: 1.15 } ] },
       description: "岩を炸裂させて相手1体を打つ。2ターンのあいだ、受けるダメージが増える。"
     },
     prism: {
-      id: "prism", name: "プリズム", kind: "resonance", power: 66, pp: 15, accuracy: 1.0,
+      id: "prism", name: "プリズム", kind: "resonance", power: 90, pp: 15, accuracy: 1.0,
       target: "enemy", element: "light", effect: "prism", se: "shine",
       status: { id: "blind", chance: 0.5 },
       description: "分かれた光で相手1体を射る。盲目にすることがある。"
     },
     abyss: {
-      id: "abyss", name: "アビス", kind: "resonance", power: 68, pp: 15, accuracy: 1.0,
+      id: "abyss", name: "アビス", kind: "resonance", power: 90, pp: 15, accuracy: 1.0,
       target: "enemy", element: "dark", effect: "abyss", se: "darkNebula",
       status: { id: "curse", chance: 0.3 },
       description: "深い闇で相手1体を呑む。呪うことがある。"
     },
     plasma: {
-      id: "plasma", name: "プラズマ", kind: "resonance", power: 75, pp: 26, accuracy: 1.0,
+      id: "plasma", name: "プラズマ", kind: "resonance", power: 110, pp: 26, accuracy: 1.0,
       target: "allEnemies", element: "thunder", effect: "plasma", effectAt: "center", se: "volt",
       evadable: false, canCritical: false,
       status: { id: "paralysis", chance: 0.2 },
       description: "荒れ狂う電光で、相手全体を撃つ。麻痺させることがある。"
     },
     inferno: {
-      id: "inferno", name: "インフェルノ", kind: "resonance", power: 160, pp: 28, accuracy: 1.0,
+      id: "inferno", name: "インフェルノ", kind: "resonance", power: 230, pp: 28, accuracy: 1.0,
       target: "enemy", element: "fire", effect: "inferno", se: "fire4",
       tier: 4, sureHit: true,
       criticalBonus: 0.25,
       description: "地の底の業火で、相手1体を焼き尽くす。クリティカルがとても出やすい。必ず当たる。"
     },
     maelstrom: {
-      id: "maelstrom", name: "メイルシュトローム", kind: "resonance", power: 130, pp: 20, accuracy: 1.0,
+      id: "maelstrom", name: "メイルシュトローム", kind: "resonance", power: 200, pp: 20, accuracy: 1.0,
       target: "enemy", element: "water", effect: "maelstrom", se: "water4",
       tier: 4, sureHit: true,
       drain: 0.4,
       description: "巨大な渦で相手1体を呑み込み、与えたダメージの多くを吸い取る。必ず当たる。"
     },
     tempest: {
-      id: "tempest", name: "テンペスト", kind: "resonance", power: 135, pp: 24, accuracy: 1.0,
+      id: "tempest", name: "テンペスト", kind: "resonance", power: 195, pp: 24, accuracy: 1.0,
       target: "allEnemies", element: "wind", effect: "tempest", effectAt: "center", se: "wind4",
       tier: 4, sureHit: true, canCritical: false,
       description: "吹き荒れる嵐で、相手全体を打ちのめす。必ず当たる。"
     },
     terraBurst: {
-      id: "terraBurst", name: "テラバースト", kind: "resonance", power: 125, pp: 25, accuracy: 1.0,
+      id: "terraBurst", name: "テラバースト", kind: "resonance", power: 185, pp: 25, accuracy: 1.0,
       target: "allEnemies", element: "earth", effect: "terraBurst", effectAt: "center", se: "earth4",
       tier: 4, sureHit: true, canCritical: false,
       modifier: { duration: 2, message: "{target} の 守りに ひびが入った!", popup: "被ダメージ上昇",
@@ -1645,7 +1649,7 @@
       description: "大地を炸裂させ、相手全体を打つ。2ターンのあいだ、受けるダメージが増える。必ず当たる。"
     },
     saintNova: {
-      id: "saintNova", name: "セイントノヴァ", kind: "resonance", power: 145, pp: 26, accuracy: 1.0,
+      id: "saintNova", name: "セイントノヴァ", kind: "resonance", power: 210, pp: 26, accuracy: 1.0,
       target: "enemy", element: "light", effect: "saintNova", se: "light4",
       tier: 4, sureHit: true,
       status: { id: "blind", chance: 0.4 },
@@ -1653,14 +1657,14 @@
       description: "聖なる光の爆発で相手1体を射る。盲目や封印にすることがある。必ず当たる。"
     },
     grandNebula: {
-      id: "grandNebula", name: "グランドネビュラ", kind: "resonance", power: 130, pp: 24, accuracy: 1.0,
+      id: "grandNebula", name: "グランドネビュラ", kind: "resonance", power: 185, pp: 24, accuracy: 1.0,
       target: "allEnemies", element: "dark", effect: "grandNebula", effectAt: "center", se: "dark4",
       tier: 4, sureHit: true, canCritical: false,
       status: { id: "curse", chance: 0.25 },
       description: "果てしない闇の雲で、相手全体を呑み込む。呪うことがある。必ず当たる。"
     },
     judgment: {
-      id: "judgment", name: "ジャッジメント", kind: "resonance", power: 155, pp: 40, accuracy: 1.0,
+      id: "judgment", name: "ジャッジメント", kind: "resonance", power: 220, pp: 40, accuracy: 1.0,
       target: "enemy", element: "thunder", effect: "judgment", se: "thunder4",
       tier: 4, sureHit: true,
       status: { id: "paralysis", chance: 0.4 },
@@ -1669,18 +1673,19 @@
     },
 
     // G. 斬撃（通常攻撃の基礎 × 倍率）
+    //   v1.8.3（2026-12-01 作者の指定「属性斬撃下方修正」）：1段目（〇〇斬り）×1.2 → ×1.15・2段目 ×1.35 → ×1.3・雷神斬り ×1.4 → ×1.3
     lightSlash: {
-      id: "lightSlash", name: "閃光斬り", kind: "slash", power: 1.2, pp: 4, accuracy: 1.0,
+      id: "lightSlash", name: "閃光斬り", kind: "slash", power: 1.15, pp: 4, accuracy: 1.0,
       target: "enemy", element: "light", effect: "lightSlash", se: "slashLight",
       description: "光をまとった刃で、相手1体を斬りつける。"
     },
     shadowSlash: {
-      id: "shadowSlash", name: "影斬り", kind: "slash", power: 1.2, pp: 4, accuracy: 1.0,
+      id: "shadowSlash", name: "影斬り", kind: "slash", power: 1.15, pp: 4, accuracy: 1.0,
       target: "enemy", element: "dark", effect: "shadowSlash", se: "slashDark",
       description: "影をまとった刃で、相手1体を斬りつける。"
     },
     crimsonSlash: {
-      id: "crimsonSlash", name: "紅蓮斬り", kind: "slash", power: 1.35, pp: 10, accuracy: 1.0,
+      id: "crimsonSlash", name: "紅蓮斬り", kind: "slash", power: 1.3, pp: 10, accuracy: 1.0,
       target: "enemy", element: "fire", effect: "crimsonSlash", se: "slashFire",
       criticalBonus: 0.15,
       description: "紅蓮の炎の刃で、相手1体を斬りつける。クリティカルが出やすい。"
@@ -1694,39 +1699,39 @@
       description: "雫が落ちきるより速く、水の刃で相手1体を斬りつける。必ずそのターンの最初に動く。"
     },
     torrentSlash: {
-      id: "torrentSlash", name: "激流斬り", kind: "slash", power: 1.35, pp: 10, accuracy: 1.0,
+      id: "torrentSlash", name: "激流斬り", kind: "slash", power: 1.3, pp: 10, accuracy: 1.0,
       target: "enemy", element: "water", effect: "torrentSlash", se: "slashWater",
       drain: 0.15,
       description: "激流の刃で相手1体を斬りつけ、与えたダメージの一部を吸い取る。"
     },
     whirlSlash: {
-      id: "whirlSlash", name: "旋風斬り", kind: "slash", power: 1.35, pp: 10, accuracy: 1.0,
+      id: "whirlSlash", name: "旋風斬り", kind: "slash", power: 1.3, pp: 10, accuracy: 1.0,
       target: "enemy", element: "wind", effect: "whirlSlash", se: "slashWind",
       modifier: { duration: 2, chance: 0.3, message: "{target} の 足が 重くなった!",
         effects: [ { type: "statMultiplier", stat: "speed", value: 0.8 } ] },
       description: "旋風の刃で相手1体を斬りつける。2ターンのあいだ素早さを下げることがある。"
     },
     earthSlash: {
-      id: "earthSlash", name: "大地斬り", kind: "slash", power: 1.35, pp: 10, accuracy: 1.0,
+      id: "earthSlash", name: "大地斬り", kind: "slash", power: 1.3, pp: 10, accuracy: 1.0,
       target: "enemy", element: "earth", effect: "earthSlash", se: "slashEarth",
       modifier: { duration: 2, chance: 0.3, message: "{target} の 守りが 崩れた!",
         effects: [ { type: "statMultiplier", stat: "defense", value: 0.8 } ] },
       description: "大地を割る刃で相手1体を斬りつける。2ターンのあいだ防御を下げることがある。"
     },
     raijinSlash: {
-      id: "raijinSlash", name: "雷神斬り", kind: "slash", power: 1.40, pp: 12, accuracy: 1.0,
+      id: "raijinSlash", name: "雷神斬り", kind: "slash", power: 1.3, pp: 12, accuracy: 1.0,
       target: "enemy", element: "thunder", effect: "raijinSlash", se: "slashThunder", hitSe: "thunder",
       status: { id: "paralysis", chance: 0.15 },
       description: "雷神の刃で相手1体を斬りつける。麻痺させることがある。"
     },
     holySlash: {
-      id: "holySlash", name: "聖光斬り", kind: "slash", power: 1.35, pp: 10, accuracy: 1.0,
+      id: "holySlash", name: "聖光斬り", kind: "slash", power: 1.3, pp: 10, accuracy: 1.0,
       target: "enemy", element: "light", effect: "holySlash", se: "slashLight",
       status: { id: "blind", chance: 0.2 },
       description: "聖なる光の刃で相手1体を斬りつける。盲目にすることがある。"
     },
     darkShadowSlash: {
-      id: "darkShadowSlash", name: "黒影斬り", kind: "slash", power: 1.35, pp: 10, accuracy: 1.0,
+      id: "darkShadowSlash", name: "黒影斬り", kind: "slash", power: 1.3, pp: 10, accuracy: 1.0,
       target: "enemy", element: "dark", effect: "darkShadowSlash", se: "slashDark",
       status: { id: "curse", chance: 0.15 },
       description: "黒い影の刃で相手1体を斬りつける。呪うことがある。"
@@ -1783,7 +1788,7 @@
     hustleDance: {
       id: "hustleDance", name: "ハッスルダンス", kind: "dance", power: 0, pp: 18, accuracy: 1.0,
       target: "allAllies", element: "none", effect: "hustleDance",
-      heal: { min: 55, max: 80 },
+      heal: { min: 85, max: 105 },
       hits: 3, hitsMax: 6, randomTargets: true,
       fieldUse: false,
       description: "陽気に踊り、ランダムな味方を3〜6回回復する。"

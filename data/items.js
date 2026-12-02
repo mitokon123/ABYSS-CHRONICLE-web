@@ -15,7 +15,7 @@
  * price       : ショップでの買値。0 にすると売り買いできない（重要アイテムなど）
  *   売値は data/shop.js の sellRate を掛けた額になる
  * effect      : 使ったときの効果（無い場合は使用できない）
- *   type  : "healHp" … HPを回復する（value で効果量）
+ *   type  : "healHp" … HPを回復する（value で効果量。min / max と書くとその幅からランダム。v1.8.3）
  *           "escape" … その場から拠点へ帰る（相手を選ばない）
  *           "scoutBoost" … 使った次のターンから、その戦闘のあいだスカウトの成功率に multiplier を掛ける
  *                          （相手を選ばない。重ねても上がらない。BattleScene._resolveScoutBoost）
@@ -52,7 +52,7 @@
       description: "そのへんに生えている草。HPを少し回復する。",
       maxStack: 999,
       price: 20,
-      effect: { type: "healHp", value: 20 },
+      effect: { type: "healHp", min: 25, max: 35 },   // v1.8.3：20 → 25〜35（作者の指定）
       usableIn: ["home", "dungeon", "battle"]
     },
 
@@ -85,7 +85,7 @@
       description: "よく効く薬。HPをそれなりに回復する。",
       maxStack: 999,
       price: 50,
-      effect: { type: "healHp", value: 50 },
+      effect: { type: "healHp", min: 45, max: 65 },   // v1.8.3：50 → 45〜65（作者の指定）
       usableIn: ["home", "dungeon", "battle"]
     },
 
@@ -105,7 +105,7 @@
       // RC-1 で 9 → 99（作者の指定）。v1.4.4 で全品 999
       maxStack: 999,
       price: 250,
-      effect: { type: "healHp", value: 100 },
+      effect: { type: "healHp", min: 100, max: 130 },  // v1.8.3：100 → 100〜130（作者の指定）
       usableIn: ["home", "dungeon", "battle"]
     },
 
@@ -217,7 +217,7 @@
       description: "千年樹からにじむ濃い蜜。傷にも疲れにもよく効く。",
       maxStack: 999,
       price: 500,
-      effect: { type: "healHp", value: 180 },
+      effect: { type: "healHp", min: 200, max: 240 },  // v1.8.3：180 → 200〜240（作者の指定）
       usableIn: ["home", "dungeon", "battle"]
     },
     greatSpiritBerry: {
@@ -1021,7 +1021,7 @@
       }
     },
 
-    // コダマ（珍しい）の種で作る。ゲーム中で初めて、装備でターンごとにHPが戻る（特性「再生」の 10%・上限50 より少ないが、上限は無い）
+    // コダマ（珍しい）の種で作る。ゲーム中で初めて、装備でターンごとにHPが戻る（特性「再生」の 10%・上限100 より少ないが、上限は無い）
     sproutCharm: {
       id: "sproutCharm",
       name: "若芽の護符",

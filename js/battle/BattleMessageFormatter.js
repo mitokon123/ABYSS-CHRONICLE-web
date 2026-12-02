@@ -214,7 +214,8 @@
         noun = names[e.stat] || e.stat;
         var up = (e.type === "statMultiplier") ? e.value > 1 : e.value > 0;
         var big = (e.type === "statMultiplier") && (up ? e.value >= 1.5 : e.value <= 0.5);
-        var huge = (e.type === "statMultiplier") && up && e.value >= 2 && words.upHuge;
+        // 「大幅に」は ×1.8 以上（v1.8.3 作者の指定。オーバードライブ ×1.8 も「大幅に」。前は ×2.0 以上）
+        var huge = (e.type === "statMultiplier") && up && e.value >= 1.8 && words.upHuge;
         verb = up ? (huge ? words.upHuge : big ? words.upBig : words.up) : (big ? words.downBig : words.down);
       } else if (e.type === "accuracyMultiplier") {
         noun = names.accuracy;
@@ -480,6 +481,8 @@
       case "statusMiss":
         return fill(t.statusMiss, this._statusValues(event));
       case "modifierMiss":
+        // もっと強い別の技が掛かっていて掛からなかった（v1.8.3）
+        if (event.stronger) return fill(t.modifierStronger || t.modifierMiss || t.statusMiss, { target: this._targetName(event), name: event.stronger });
         return fill(t.modifierMiss || t.statusMiss, { target: this._targetName(event) });
       case "recoil":
         return fill(t.recoil, { target: this._targetName(event), amount: event.amount });

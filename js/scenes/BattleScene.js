@@ -1111,7 +1111,7 @@
       if (event.popup) {
         text = event.popup;
       } else {
-        // ×2.0 以上の強化は「〇〇大幅上昇」（v1.8.0・作者の指定）
+        // ×1.8 以上の強化は「〇〇大幅上昇」（v1.8.0・作者の指定。v1.8.3 で ×2.0 以上から）
         var items = this._popupStatItems(event.effects || []);
         for (var n = 0; n < items.length; n++) {
           var format = !event.raised ? t.popupStatDown : (items[n].huge && t.popupStatBigUp) || t.popupStatUp;
@@ -1240,7 +1240,7 @@
               : (e.type === "accuracyMultiplier") ? "accuracy" : null;
       var name = key ? labels[key] : null;
       if (!name) continue;
-      var huge = e.type === "statMultiplier" && e.value >= 2;
+      var huge = e.type === "statMultiplier" && e.value >= 1.8;   // ×1.8 以上（v1.8.3。オーバードライブ ×1.8 も「大幅上昇」）
       var have = null;
       for (var k = 0; k < items.length; k++) if (items[k].name === name) have = items[k];
       if (have) have.huge = have.huge || huge;

@@ -207,27 +207,29 @@
   // 敵のときだけの倍率 statMultiplier（作者の表 滴る鍾乳洞_敵の能力値.md 2026-11-27）。
   //   作者の書いた Lv34 の値（素直・個体値0）にちょうどなる倍率。Lv33 にも同じ倍率が掛かる。
   //   仲間にすると外れる（MonsterInstance.leaveEncounter）。成長率が変わったら測り直す
+  //   v1.8.3（2026-12-02）：全員 Lv99 化で種族の Lv34 が変わったので測り直した（Lv34 の値は作者の値のまま。どの能力にも倍率が付いた）。
+  //   前は ミズマイマイ HP×1.164・防×1.408／シズクドリ 攻×1.205・速×1.228／セキジュン HP×1.133・攻×1.106・防×1.093／ウルヴァーグ HP×1.127・攻×1.391・防×1.237・速×1.087
   //   ミズマイマイ 215/53/99/43/60・シズクドリ 151/105/47/150/46・セキジュン 230/83/96/25/37・ウルヴァーグ 192/125/72/92/37
   var DRIP_SNAIL = { species: "mizuMaimai", weight: 0.45,
     skills: ["wave", "torrent", "slow"],
     skillWeights: { wave: 50, torrent: 30, slow: 20 },
     skillRate: 0.55,
-    statMultiplier: { hp: 1.164, defense: 1.408 } };
+    statMultiplier: { hp: 1.09, attack: 0.925, defense: 1.437, speed: 0.971, pp: 1.051 } };
   var DRIP_BIRD = { species: "shizukuDori", weight: 0.45,
     skills: ["whirlpool", "quickStrike", "bubble"],
     skillWeights: { whirlpool: 50, quickStrike: 35, bubble: 15 },
     skillRate: 0.40,
-    statMultiplier: { attack: 1.205, speed: 1.228 } };
+    statMultiplier: { hp: 0.997, attack: 1.22, defense: 0.942, speed: 1.144, pp: 0.998 } };  // 速 1.112 → 1.144（12-02 シズクドリの速さを3割「普通」に寄せたので割り戻した）
   var DRIP_STONE = { species: "sekijun", weight: 0.40,
     skills: ["crack", "rockSpike", "slow"],
     skillWeights: { crack: 40, rockSpike: 40, slow: 20 },
     skillRate: 0.45,
-    statMultiplier: { hp: 1.133, attack: 1.106, defense: 1.093 } };
+    statMultiplier: { hp: 1.15, attack: 1.083, defense: 1.115, speed: 0.923, pp: 0.967 } };
   var DRIP_WOLF = { species: "ulvarg", weight: 0.35,
     skills: ["flowSlash", "quickStrike", "wildSlash"],
     skillWeights: { flowSlash: 50, quickStrike: 20, wildSlash: 30 },
     skillRate: 0.45,
-    statMultiplier: { hp: 1.127, attack: 1.391, defense: 1.237, speed: 1.087 } };
+    statMultiplier: { hp: 1.08, attack: 1.37, defense: 1.191, speed: 0.95, pp: 0.947 } };
 
   NS.rawData.dungeons = {
     mossyMine: {

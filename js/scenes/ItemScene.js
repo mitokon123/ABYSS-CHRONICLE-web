@@ -460,7 +460,7 @@
     var texts = this.texts.useTexts || {};
     var data = this.game.data;
     switch (effect.type) {
-      case "healHp": return fill(texts.healHp, { value: effect.value });
+      case "healHp": return fill(texts.healHp, { value: (effect.value !== undefined) ? effect.value : (effect.min + "〜" + effect.max) });
       case "healPp": return fill(texts.healPp, { value: effect.value });
       case "revive":  return fill(texts.revive, { percent: Math.round((effect.hpRatio || 0) * 100) });
       case "escape":  return texts.escape || "";

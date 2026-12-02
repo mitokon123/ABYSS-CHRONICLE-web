@@ -20,7 +20,11 @@
       if (!target || target.isFainted === undefined) return { applied: false, amount: 0 };
 
       var before = target.currentHp;
-      target.heal(effect.value || 0);
+      // value（決まった量）か、min〜max（その幅からランダム。v1.8.3 作者の指定「薬草 25～35」など）
+      var amount = (effect.value !== undefined) ? effect.value
+        : (effect.min !== undefined) ? effect.min + Math.floor(Math.random() * ((effect.max || effect.min) - effect.min + 1))
+        : 0;
+      target.heal(amount || 0);
       var healed = target.currentHp - before;
       return { applied: healed > 0, amount: healed };
     },

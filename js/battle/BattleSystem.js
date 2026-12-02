@@ -1165,7 +1165,8 @@
    */
   BattleSystem.prototype._tacticSupport = function (actor, skills, own, foes) {
     var self = this;
-    function lacksMod(m, s) { return !(m.getModifier && m.getModifier(s.id)); }
+    // もう掛かっている・もっと強い別の技が掛かっていて掛からない（v1.8.3）相手には使わない
+    function lacksMod(m, s) { return !(m.getModifier && m.getModifier(s.id)) && !(m.strongerModifierFor && m.strongerModifierFor(s)); }
     function statusChance(m, s) {
       var id = s.status.id;
       if (m.isImmuneToStatus && m.isImmuneToStatus(id)) return 0;
@@ -1438,7 +1439,7 @@
     if (!skill || !skill.modifier || skill.target !== "self") return false;
     if (!monster.getModifier) return false;
 
-    return !!monster.getModifier(skillId);
+    return !!monster.getModifier(skillId) || !!(monster.strongerModifierFor && monster.strongerModifierFor(skill));
   };
 
   /**
@@ -2161,6 +2162,14 @@
           targetName: target.getName(), target: target, skillId: skill.id });
         return;
       }
+    }
+
+    // 同じ能力に、もっと強い別の技が掛かっている（v1.8.3）。掛からず「しかし ○○ には もっと強い効果が掛かっている」
+    var stronger = target.strongerModifierFor ? target.strongerModifierFor(skill) : null;
+    if (stronger) {
+      events.push({ type: "modifierMiss", side: side, targetSide: (selfAimed || skill.target === "ally" || skill.target === "allAllies") ? side : opposite(side),
+        targetName: target.getName(), target: target, skillId: skill.id, stronger: stronger.name });
+      return;
     }
 
     var applied = target.addModifier(skill);
@@ -3305,7 +3314,7 @@
         var found = this._findEffect(monster, "regen");
         if (found) {
           var amount = Math.max(1, Math.floor(monster.getMaxHp() * (found.effect.value || 0)));
-          // max を書いた効果は、1ターンに戻る量に上限がある（特性「再生」は50。v1.0.0）
+          // max を書いた効果は、1ターンに戻る量に上限がある（特性「再生」は100。v1.8.3 から。v1.0.0〜1.8.2 は50）
           if (found.effect.max) amount = Math.min(amount, found.effect.max);
           sources.push({ amount: amount, name: found.name, kind: found.kind });
         }
@@ -3576,12 +3585,12 @@
   /**
    * ダメージを計算する。式・数値は data/battle.js。
    *
-   *   技      基礎 = 攻撃力×skill.attackFactor + 技威力×skill.powerFactor - 防御力×defenseFactor
+   *   技      基礎 = 攻撃力×skill.attackFactor + 技威力×skill.powerFactor - 防御力×defenseFactor + 最大PP×ppFactor（共鳴だけ 0.15。v1.8.3）
    *   通常攻撃 基礎 = 攻撃力×normal.attackFactor + normal.power           - 防御力×defenseFactor
    *   斬撃     基礎 = max(0, 通常攻撃の基礎) × 技の power（倍率。噛みつく＝1.15。2026-10-22）
    *   ダメージ = floor( max(0, 基礎) × 属性倍率 × クリティカル倍率 × 防御 × 特性装備 × 乱数 )
    *   クリティカルのときは 基礎 から防御力を引かず、倍率は data/battle.js の critical
-   *   （共鳴だけ byKind で 2.0）。共鳴・ブレスは v1.4.4 から defenseFactor 0 で、もともと防御を引かない
+   *   （共鳴だけ byKind で 1.77）。共鳴・ブレスは v1.4.4 から defenseFactor 0 で、もともと防御を引かない
    *
    * 「通常攻撃」は normalAttackSkill の技だけ。体当たりなどの無属性技は技の式。
    *
@@ -3638,8 +3647,11 @@
       ((critKind.ignoreDefense !== undefined) ? critKind.ignoreDefense : critConfig.ignoreDefense) === true;
 
     // 防御で0を下回っても、そこから先はマイナスにしない
+    // ppFactor（v1.8.3。共鳴）：使う者の最大PP × ppFactor を足す（12-02 作者「PP×0.15が共鳴技に足されるダメージ」）
+    var ppFactor = useNormal ? 0 : numberOr(factors.ppFactor, 0);
     var base = attacker.getAttack() * attackFactor
              + power * powerFactor
+             + (ppFactor && attacker.getMaxPp ? attacker.getMaxPp() * ppFactor : 0)
              - (ignoreDefense ? 0 : defender.getDefense() * defenseFactor);
     base = Math.max(0, base);
     if (slashRate !== null) base *= slashRate;

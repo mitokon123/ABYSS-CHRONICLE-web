@@ -52,7 +52,7 @@
                   resist: "{what}への耐性", allStatus: "状態異常",
                   // 全属性（エレメントバリア・エレメントブレイク。v1.8.2 まで「allへの耐性」と出ていた）
                   allElement: "全属性" },
-      // ×1.5 以上・×0.5 以下は「大きく」。×2.0 以上は「大幅に」（v1.8.0・作者の指定）
+      // ×1.5 以上・×0.5 以下は「大きく」。×1.8 以上は「大幅に」（v1.8.0・作者の指定。v1.8.3 で ×2.0 以上から）
       logChange: { up: "上がった", upBig: "大きく上がった", upHuge: "大幅に上がった",
                    down: "下がった", downBig: "大きく下がった",
                    more: "増えた", less: "減った" },
@@ -80,6 +80,8 @@
       statusMiss:    "しかし {target} には効かなかった",       // target, status
       // 弱体が弱体への耐性で入らなかった（2026-10-15）
       modifierMiss:  "しかし {target} には効かなかった",       // target
+      // 同じ能力に、もっと強い別の強化・弱体が掛かっていて掛からなかった（v1.8.3。強いほうだけを残す）
+      modifierStronger: "しかし {target} には もっと強い効果が掛かっている",   // target, name（掛かっている技）
       // 反動（捨て身の体当たり）・力をためる（ちからため）
       recoil:        "{target} は 反動で {amount} のダメージを受けた!", // target, amount
       charge:        "{target} は 力をためた!",                // target
@@ -219,7 +221,7 @@
     battleUi: {
       // 画面上部の発動の札（強化・弱体・特性・加護が働いたとき）
       popupStatUp:   "{stat}上昇",                              // stat
-      popupStatBigUp: "{stat}大幅上昇",                         // ×2.0 以上（v1.8.0・作者の指定）
+      popupStatBigUp: "{stat}大幅上昇",                         // ×1.8 以上（v1.8.0・作者の指定。v1.8.3 で ×2.0 以上から）
       popupStatDown: "{stat}低下",                              // stat
       popupDispel:   "強化解除",                                // 波さらいで強化が消えた（v1.8.0）
       popupCleanse:  "弱体解除",                                // リフレッシュで弱体が消えた（v1.8.0）

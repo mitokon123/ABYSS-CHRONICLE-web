@@ -425,9 +425,66 @@
     if (spec.endMessage) mod.endMessage = spec.endMessage;
     // 重ならない強化の組（鼓舞の舞とハウリング。v1.5.0。EffectSystem.collectEffects）
     if (spec.exclusive) mod.exclusive = spec.exclusive;
+    // 同じ能力を同じ向きに変える別の技は、強いほうだけを残す（v1.8.3 作者の指定「同じ倍率のものは上書きはどうでしょう」
+    //   →「それも上書きしよ、プレイヤーにやさしくない」→「新しく上書きしよとは言ってない」）。
+    //   ・新しい技のほうが強い・同じ … 前の技を外して新しいほうだけ（残りターンも新しいほう）。クイックル→ヘイスト・ブレイブ→オーバードライブ
+    //   ・前の技のほうが強い … 新しい技は掛からない（strongerModifierFor。戦闘では「もっと強い効果が掛かっている」）。オーバードライブ→ブレイブ
+    //   外すのは、効果がどれも能力・命中の倍率で、そのすべてを新しい技が同じ能力・同じ向き・同じか強い倍率で持っている技だけ。
+    //   王の号令（攻撃と防御）のように別の能力も変える技は、片方だけ上回られても外さない（そのときは今までどおり強いほうだけ効く）
+    if (this.strongerModifierFor(skill)) return null;
+    this.modifiers = this.modifiers.filter(function (old) { return !coveredBy(old.effects, spec.effects); });
     this.modifiers.push(mod);
     return { mod: mod, renewed: false };
   };
+
+  /**
+   * その技を掛けても意味がない（同じ能力・同じ向きに、もっと強い別の技が掛かっている）なら、その掛かっている技を返す（v1.8.3）。
+   * 新しい技の効果がどれも能力・命中の倍率で、そのすべてが、掛かっている技のどれかに上回られているとき。
+   * 同じ技のかけ直しは null（ターンを建て直す）
+   */
+  MonsterInstance.prototype.strongerModifierFor = function (skill) {
+    var spec = skill && skill.modifier;
+    if (!spec || !spec.effects || spec.effects.length === 0 || this.getModifier(skill.id)) return null;
+    var found = null;
+    for (var i = 0; i < spec.effects.length; i++) {
+      var n = spec.effects[i];
+      if (!isStatEffect(n)) return null;
+      var beat = null;
+      for (var m = 0; m < this.modifiers.length && !beat; m++) {
+        var list = this.modifiers[m].effects || [];
+        for (var k = 0; k < list.length; k++) {
+          if (sameStatDir(list[k], n) && strength(list[k]) > strength(n)) { beat = this.modifiers[m]; break; }
+        }
+      }
+      if (!beat) return null;
+      found = found || beat;
+    }
+    return found;
+  };
+
+  function isStatEffect(e) {
+    return e && !e.condition && (e.type === "statMultiplier" || e.type === "accuracyMultiplier") && e.value > 0 && e.value !== 1;
+  }
+  function sameStatDir(a, b) {
+    return isStatEffect(a) && isStatEffect(b) && a.type === b.type && a.stat === b.stat && (a.value > 1) === (b.value > 1);
+  }
+  /** 1 からの離れ（×1.5 と ×0.67 が同じ強さ） */
+  function strength(e) { return Math.abs(Math.log(e.value)); }
+
+  /** old の効果がすべて能力・命中の倍率で、そのどれもを news が同じ能力・同じ向き・同じか強い倍率で持っている（外してよい） */
+  function coveredBy(oldEffects, newEffects) {
+    if (!oldEffects || oldEffects.length === 0) return false;
+    for (var i = 0; i < oldEffects.length; i++) {
+      var o = oldEffects[i];
+      if (!isStatEffect(o)) return false;
+      var hit = false;
+      for (var j = 0; j < newEffects.length; j++) {
+        if (sameStatDir(newEffects[j], o) && strength(newEffects[j]) >= strength(o) - 1e-9) { hit = true; break; }
+      }
+      if (!hit) return false;
+    }
+    return true;
+  }
 
   /** 掛かっている効果を1つ探す（無ければ null） */
   MonsterInstance.prototype.getModifier = function (skillId) {
@@ -912,6 +969,7 @@
    *
    *   レベルが1上がるたびに、「(そのレベルで効いている成長率 + 全体の足し算) × 全体の倍率」だけ伸びる。
    *   全体の足し算・倍率は data/growth.js の globalGrowth（全モンスター共通。Lv〇から）。
+   *   能力ごとの倍率は statGrowth（v1.8.3。HP だけ Lv24 から伸びを2倍）。
    *
    * ★ 段階が切り替わっても、それまでに伸びた分はそのまま。変わるのは「そこから先」の伸びだけ。
    *   段階も全体の倍率も無ければ (level - 1) × 成長率 になり、α-9 までと同じ。
@@ -926,6 +984,7 @@
 
     var stages = this._growthStages(statKey);
     var global = globalGrowthStages(this._data);
+    var own = globalGrowthStages(this._data, statKey);   // その能力だけの倍率（growth.js の statGrowth。v1.8.3）
 
     // 段階と全体の倍率の切り替わりで区切り、区間ごとにまとめて足す
     var points = [2];
@@ -934,15 +993,16 @@
     };
     for (var i = 0; i < stages.length; i++) addPoint(stages[i].from);
     for (var j = 0; j < global.length; j++) addPoint(global[j].from);
+    for (var o = 0; o < own.length; o++) addPoint(own[o].from);
     points.sort(function (a, b) { return a - b; });
 
-    // 1レベルあたりの伸び = (種族の成長率 + 全体の足し算) × 全体の倍率
+    // 1レベルあたりの伸び = (種族の成長率 + 全体の足し算 + その能力の足し算) × 全体の倍率 × その能力の倍率
     var total = 0;
     for (var k = 0; k < points.length; k++) {
       var start = points[k];
       var end = (k + 1 < points.length) ? points[k + 1] : level + 1;
-      var perLevel = (stageAt(stages, start, "rate", 0) + stageAt(global, start, "add", 0))
-                   * stageAt(global, start, "multiplier", 1);
+      var perLevel = (stageAt(stages, start, "rate", 0) + stageAt(global, start, "add", 0) + stageAt(own, start, "add", 0))
+                   * stageAt(global, start, "multiplier", 1) * stageAt(own, start, "multiplier", 1);
       total += (end - start) * Math.max(0, perLevel);
     }
     return total;
@@ -963,10 +1023,12 @@
 
   /**
    * data/growth.js の globalGrowth を from の小さい順に並べたもの。
+   * statKey を渡すと、その能力だけの statGrowth（v1.8.3。hp など）を同じ形で返す。
    * 最初の from より前は倍率 1（何も変えない）なので、先頭に Lv1 の段階を足しておく
    */
-  function globalGrowthStages(data) {
-    var list = ((data && data.growth) || {}).globalGrowth || [];
+  function globalGrowthStages(data, statKey) {
+    var growth = (data && data.growth) || {};
+    var list = statKey ? ((growth.statGrowth || {})[statKey] || []) : (growth.globalGrowth || []);
     var result = [];
     for (var i = 0; i < list.length; i++) {
       if (!list[i]) continue;

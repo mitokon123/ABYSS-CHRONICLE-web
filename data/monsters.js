@@ -161,16 +161,18 @@
       statusResist: { poison: 8, paralysis: 5, sleep: 0, seal: 0,
                       blind: 0, curse: 0, instantDeath: 5 },
       // 上限99の3種のうちの1体。強さで抜けるのではなく、長く付き合える枠
-      maxLevel: 99,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 111/25/28/15/24・Lv30 155/35/49/26/34・Lv40 243/56/96/56/62・Lv50 333/84/148/99/140・Lv60 463/119/209/132/212・Lv99 742/241/375/208/501（HP/攻/防/速/PP）に
       //   ちょうどなるよう、防御・素早さ・PP の成長率を逆算した。Lv25 で違う能力は Lv22 から変えた（第一章の Lv21 までは前のまま）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.40 }, { from: 50, rate: 0.50 }, { from: 55, rate: 0.65 }, { from: 61, rate: 0.35 }, { from: 80, rate: 0.30 }],
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.40 }, { from: 40, rate: 0.55 }, { from: 50, rate: 0.70 }, { from: 71, rate: 0.60 }],
-        defense: [{ from: 1, rate: 0.18 }, { from: 22, rate: 0.63 }, { from: 26, rate: 1.05 }, { from: 31, rate: 1.18 }, { from: 41, rate: 1.30 }, { from: 51, rate: 1.52 }, { from: 61, rate: 1.064 }],
-        speed:   [{ from: 1, rate: 0.13 }, { from: 22, rate: 0.39 }, { from: 26, rate: 0.73 }, { from: 31, rate: 1.00 }, { from: 41, rate: 1.44 }, { from: 51, rate: 1.10 }, { from: 61, rate: 0.65 }],
-        pp:      [{ from: 1, rate: 0.10 }, { from: 22, rate: 0.78 }, { from: 26, rate: 0.50 }, { from: 31, rate: 0.70 }, { from: 41, rate: 1.95 }, { from: 51, rate: 1.80 }, { from: 61, rate: 1.85 }]
+        // v1.8.3（2026-12-01）：Lv30 から先は作者の表（大器晩成3体_Lv30-99_案.md の5レベルおきの値）にちょうどなるよう逆算した。Lv29 までは前のまま
+        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.6155 }, { from: 31, rate: 0.6364 }, { from: 36, rate: 0.6454 }, { from: 41, rate: 0.6727 }, { from: 46, rate: 0.7 }, { from: 51, rate: 0.7273 }, { from: 56, rate: 0.7546 }, { from: 61, rate: 0.7818 }, { from: 66, rate: 0.8091 }, { from: 71, rate: 0.8363 }, { from: 76, rate: 0.8637 }, { from: 81, rate: 0.8909 }, { from: 86, rate: 0.9182 }, { from: 91, rate: 0.9545 }, { from: 96, rate: 0.9659 }],
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.62 }, { from: 31, rate: 0.92 }, { from: 36, rate: 1.08 }, { from: 41, rate: 1.08 }, { from: 46, rate: 1.08 }, { from: 51, rate: 1.04 }, { from: 56, rate: 1.0 }, { from: 61, rate: 0.92 }, { from: 66, rate: 0.84 }, { from: 71, rate: 0.8 }, { from: 76, rate: 0.76 }, { from: 81, rate: 0.72 }, { from: 86, rate: 0.68 }, { from: 91, rate: 0.64 }, { from: 96, rate: 0.6 }],
+        defense: [{ from: 1, rate: 0.18 }, { from: 22, rate: 0.63 }, { from: 26, rate: 1.05 }, { from: 30, rate: 1.305 }, { from: 31, rate: 1.2 }, { from: 36, rate: 1.2 }, { from: 41, rate: 1.3 }, { from: 46, rate: 1.4 }, { from: 51, rate: 1.85 }, { from: 56, rate: 2.5 }, { from: 61, rate: 2.85 }, { from: 66, rate: 2.8 }, { from: 71, rate: 2.65 }, { from: 76, rate: 2.1 }, { from: 81, rate: 1.5 }, { from: 86, rate: 1.2 }, { from: 91, rate: 1.05 }, { from: 96, rate: 1.0 }],
+        speed:   [{ from: 1, rate: 0.13 }, { from: 22, rate: 0.39 }, { from: 26, rate: 0.73 }, { from: 30, rate: 1.0867 }, { from: 31, rate: 1.4 }, { from: 36, rate: 1.5333 }, { from: 41, rate: 1.6 }, { from: 46, rate: 1.6 }, { from: 51, rate: 1.5334 }, { from: 56, rate: 1.4 }, { from: 61, rate: 1.3333 }, { from: 66, rate: 1.2667 }, { from: 71, rate: 1.2 }, { from: 76, rate: 1.0666 }, { from: 81, rate: 1.0667 }, { from: 86, rate: 1.0 }, { from: 91, rate: 0.9333 }, { from: 96, rate: 0.8334 }],
+        pp:      [{ from: 1, rate: 0.10 }, { from: 22, rate: 0.78 }, { from: 26, rate: 0.50 }, { from: 30, rate: 1.505 }, { from: 31, rate: 1.2 }, { from: 36, rate: 1.1 }, { from: 41, rate: 1.2 }, { from: 46, rate: 1.4 }, { from: 51, rate: 1.45 }, { from: 56, rate: 1.6 }, { from: 61, rate: 1.8 }, { from: 66, rate: 2.0 }, { from: 71, rate: 2.25 }, { from: 76, rate: 2.5 }, { from: 81, rate: 2.7 }, { from: 86, rate: 3.0 }, { from: 91, rate: 3.2 }, { from: 96, rate: 3.375 }]
       },
       description: "水属性。柔らかい体は打撃を吸い込み、傷もすぐに塞がる。見た目よりずっとしぶとい。動きは遅いが、人を襲う可能性はある。近づくときは注意すること。闇と雷に弱い。",
       baseHp: 22,
@@ -260,18 +262,19 @@
       statusResist: { poison: 0, paralysis: 0, sleep: 5, seal: 0,
                       blind: 10, curse: 0, instantDeath: 5 },
       // 上限99の3種のうちの1体。育て切ると素早さが全種で最も高くなる
-      maxLevel: 99,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // ステータスごとに成長率を変える例：素早さだけ伸びやすい
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 64/44/13/47/17・Lv30 102/62/20/77/30・Lv40 162/98/40/143/60・Lv50 225/146/89/243/127・Lv60 379/219/122/331/205・Lv99 747/343/232/537/389（HP/攻/防/速/PP）に
       //   ちょうどなるよう、HP・攻撃・防御 の成長率を逆算した。Lv25 で違う能力は Lv22 から変えた（第一章の Lv21 までは前のまま）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.28 }, { from: 26, rate: 0.47 }, { from: 31, rate: 0.377 }, { from: 41, rate: 0.393 }, { from: 51, rate: 0.96 }, { from: 61, rate: 0.59 }],
-        // Lv50 から +0.10（2026-10-20 作者の指定。Lv99 で攻撃 293 → 333。前は 50:0.60・61:0.35）
-        attack:  [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.45 }, { from: 41, rate: 0.60 }, { from: 51, rate: 0.91 }, { from: 61, rate: 0.397 }],
-        defense: [{ from: 1, rate: 0.14 }, { from: 22, rate: 0.74 }, { from: 31, rate: 0.98 }, { from: 41, rate: 2.45 }, { from: 51, rate: 1.65 }, { from: 61, rate: 1.41 }],
-        speed:   [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.75 }, { from: 40, rate: 1.50 }, { from: 45, rate: 1.10 }, { from: 61, rate: 0.66 }],
-        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.65 }, { from: 40, rate: 1.64 }, { from: 50, rate: 1.96 }, { from: 61, rate: 1.18 }]
+        // v1.8.3（2026-12-01）：Lv30 から先は作者の表（大器晩成3体_Lv30-99_案.md の5レベルおきの値）にちょうどなるよう逆算した。Lv29 までは前のまま
+        hp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.28 }, { from: 26, rate: 0.47 }, { from: 30, rate: 0.7988 }, { from: 31, rate: 0.6375 }, { from: 36, rate: 0.55 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.675 }, { from: 51, rate: 0.725 }, { from: 56, rate: 0.7875 }, { from: 61, rate: 0.875 }, { from: 66, rate: 1.0 }, { from: 71, rate: 1.1125 }, { from: 76, rate: 1.225 }, { from: 81, rate: 1.3375 }, { from: 86, rate: 1.4625 }, { from: 91, rate: 1.575 }, { from: 96, rate: 1.6719 }],
+        attack:  [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.45 }, { from: 30, rate: 0.5475 }, { from: 31, rate: 0.575 }, { from: 36, rate: 0.6 }, { from: 41, rate: 0.65 }, { from: 46, rate: 0.675 }, { from: 51, rate: 0.7 }, { from: 56, rate: 0.7 }, { from: 61, rate: 0.75 }, { from: 66, rate: 0.775 }, { from: 71, rate: 0.8 }, { from: 76, rate: 0.825 }, { from: 81, rate: 0.85 }, { from: 86, rate: 0.875 }, { from: 91, rate: 0.9 }, { from: 96, rate: 0.9375 }],
+        defense: [{ from: 1, rate: 0.14 }, { from: 22, rate: 0.74 }, { from: 30, rate: 1.53 }, { from: 31, rate: 1.2 }, { from: 36, rate: 1.2 }, { from: 41, rate: 1.4 }, { from: 46, rate: 1.4 }, { from: 51, rate: 1.6 }, { from: 56, rate: 1.7 }, { from: 61, rate: 2.0 }, { from: 66, rate: 2.2 }, { from: 71, rate: 2.4 }, { from: 76, rate: 2.7 }, { from: 81, rate: 2.9 }, { from: 86, rate: 3.2 }, { from: 91, rate: 3.5 }, { from: 96, rate: 3.625 }],
+        speed:   [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.75 }, { from: 30, rate: 0.7975 }, { from: 31, rate: 0.8 }, { from: 36, rate: 0.825 }, { from: 41, rate: 0.875 }, { from: 46, rate: 0.9 }, { from: 51, rate: 0.925 }, { from: 56, rate: 0.975 }, { from: 61, rate: 1.0 }, { from: 66, rate: 1.05 }, { from: 71, rate: 1.075 }, { from: 76, rate: 1.1 }, { from: 81, rate: 1.15 }, { from: 86, rate: 1.175 }, { from: 91, rate: 1.225 }, { from: 96, rate: 1.25 }],
+        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.65 }, { from: 30, rate: 1.365 }, { from: 31, rate: 1.4 }, { from: 36, rate: 1.5 }, { from: 41, rate: 1.6 }, { from: 46, rate: 1.65 }, { from: 51, rate: 1.7 }, { from: 56, rate: 1.75 }, { from: 61, rate: 1.85 }, { from: 66, rate: 1.9 }, { from: 71, rate: 1.95 }, { from: 76, rate: 2.0 }, { from: 81, rate: 2.1 }, { from: 86, rate: 2.15 }, { from: 91, rate: 2.25 }, { from: 96, rate: 2.25 }]
       },
       description: "闇属性。暗がりを好み、素早く飛び回る。気づいたときには背後にいる。明かりを絶やさないこと。火に弱い。",
       baseHp: 16,
@@ -355,14 +358,15 @@
       // ただの獣なので、どれもあまり効かない。特性「ど根性」ぶん即死だけ少し高い
       statusResist: { poison: 0, paralysis: 2, sleep: 2, seal: 0,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.72 }, { from: 31, rate: 0.68 }, { from: 41, rate: 0.32 }, { from: 51, rate: 0.265 }, { from: 61, rate: 0.265 }],
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.76 }, { from: 31, rate: 0.68 }, { from: 41, rate: 0.60 }, { from: 51, rate: 0.85 }, { from: 61, rate: 0.77 }],
-        defense: [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.84 }, { from: 31, rate: 0.80 }, { from: 41, rate: 0.70 }, { from: 51, rate: 0.60 }, { from: 61, rate: 0.63 }],
-        speed:   [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.60 }, { from: 31, rate: 0.46 }, { from: 41, rate: 0.58 }, { from: 51, rate: 0.52 }, { from: 61, rate: 0.42 }],
-        pp:      [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.55 }, { from: 31, rate: 0.70 }, { from: 41, rate: 1.10 }, { from: 51, rate: 0.56 }, { from: 61, rate: 0.60 }]
+        hp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.72 }, { from: 30, rate: 0.7388 }, { from: 31, rate: 0.8 }, { from: 36, rate: 0.8 }, { from: 41, rate: 0.8118 }, { from: 46, rate: 0.8117 }, { from: 51, rate: 0.7765 }, { from: 56, rate: 0.7412 }, { from: 61, rate: 0.6823 }, { from: 66, rate: 0.6471 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.5765 }, { from: 81, rate: 0.5294 }, { from: 86, rate: 0.5059 }, { from: 91, rate: 0.4823 }, { from: 96, rate: 0.4412 }],
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.76 }, { from: 30, rate: 0.7343 }, { from: 31, rate: 0.6571 }, { from: 36, rate: 0.6286 }, { from: 41, rate: 0.6857 }, { from: 46, rate: 0.6857 }, { from: 51, rate: 0.7143 }, { from: 56, rate: 0.7429 }, { from: 61, rate: 0.7714 }, { from: 66, rate: 0.8286 }, { from: 71, rate: 0.8286 }, { from: 76, rate: 0.8285 }, { from: 81, rate: 0.8857 }, { from: 86, rate: 0.9143 }, { from: 91, rate: 0.9429 }, { from: 96, rate: 0.9643 }],
+        defense: [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.84 }, { from: 30, rate: 0.85 }, { from: 31, rate: 0.9333 }, { from: 36, rate: 0.8 }, { from: 41, rate: 0.8667 }, { from: 46, rate: 0.8667 }, { from: 51, rate: 0.8 }, { from: 56, rate: 0.8 }, { from: 61, rate: 0.7333 }, { from: 66, rate: 0.6667 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.5333 }, { from: 91, rate: 0.4667 }, { from: 96, rate: 0.5 }],
+        speed:   [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.60 }, { from: 30, rate: 0.7375 }, { from: 31, rate: 0.875 }, { from: 36, rate: 1.05 }, { from: 41, rate: 1.05 }, { from: 46, rate: 1.05 }, { from: 51, rate: 1.025 }, { from: 56, rate: 0.95 }, { from: 61, rate: 0.9 }, { from: 66, rate: 0.825 }, { from: 71, rate: 0.775 }, { from: 76, rate: 0.75 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.65 }, { from: 91, rate: 0.625 }, { from: 96, rate: 0.5625 }],
+        pp:      [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.55 }, { from: 30, rate: 0.575 }, { from: 31, rate: 0.55 }, { from: 36, rate: 0.65 }, { from: 41, rate: 0.65 }, { from: 46, rate: 0.65 }, { from: 51, rate: 0.7 }, { from: 56, rate: 0.75 }, { from: 61, rate: 0.75 }, { from: 66, rate: 0.75 }, { from: 71, rate: 0.8 }, { from: 76, rate: 0.85 }, { from: 81, rate: 0.85 }, { from: 86, rate: 0.9 }, { from: 91, rate: 0.9 }, { from: 96, rate: 0.9375 }]
       },
       description: "地属性。背に苔を生やした小型の獣。坑道の壁を走り回り、足元から来る。小さいからと油断しないこと。火に弱い。",
       baseHp: 17,
@@ -417,14 +421,15 @@
       // 岩なので毒がまったく通らない。技を組み立てる頭は無いので封印は半分効く
       statusResist: { poison: 10, paralysis: 0, sleep: 0, seal: 5,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.32 }, { from: 31, rate: 0.32 }, { from: 41, rate: 0.325 }, { from: 51, rate: 0.375 }, { from: 61, rate: 0.375 }],
-        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.41 }, { from: 31, rate: 0.43 }, { from: 41, rate: 0.54 }, { from: 51, rate: 0.61 }, { from: 61, rate: 0.64 }],
-        defense: [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.37 }, { from: 31, rate: 0.46 }, { from: 41, rate: 0.75 }, { from: 51, rate: 0.90 }, { from: 61, rate: 0.85 }],
-        speed:   [{ from: 1, rate: 0.06 }, { from: 25, rate: 0.31 }, { from: 31, rate: 0.25 }, { from: 41, rate: 0.35 }, { from: 51, rate: 0.30 }, { from: 61, rate: 0.35 }],
-        pp:      [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.26 }, { from: 31, rate: 0.25 }, { from: 41, rate: 0.66 }, { from: 51, rate: 0.70 }, { from: 61, rate: 0.70 }]
+        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.32 }, { from: 30, rate: 0.32 }, { from: 31, rate: 0.296 }, { from: 36, rate: 0.304 }, { from: 41, rate: 0.344 }, { from: 46, rate: 0.368 }, { from: 51, rate: 0.408 }, { from: 56, rate: 0.44 }, { from: 61, rate: 0.496 }, { from: 66, rate: 0.552 }, { from: 71, rate: 0.624 }, { from: 76, rate: 0.688 }, { from: 81, rate: 0.744 }, { from: 86, rate: 0.816 }, { from: 91, rate: 0.88 }, { from: 96, rate: 0.94 }],
+        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.41 }, { from: 30, rate: 0.4167 }, { from: 31, rate: 0.4333 }, { from: 36, rate: 0.5 }, { from: 41, rate: 0.5 }, { from: 46, rate: 0.5334 }, { from: 51, rate: 0.5666 }, { from: 56, rate: 0.5667 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.6667 }, { from: 76, rate: 0.6333 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.7 }, { from: 91, rate: 0.7 }, { from: 96, rate: 0.75 }],
+        defense: [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.37 }, { from: 30, rate: 0.3833 }, { from: 31, rate: 0.3556 }, { from: 36, rate: 0.3777 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4667 }, { from: 51, rate: 0.5111 }, { from: 56, rate: 0.5334 }, { from: 61, rate: 0.6222 }, { from: 66, rate: 0.6889 }, { from: 71, rate: 0.7555 }, { from: 76, rate: 0.8445 }, { from: 81, rate: 0.9333 }, { from: 86, rate: 1.0 }, { from: 91, rate: 1.0889 }, { from: 96, rate: 1.1666 }],
+        speed:   [{ from: 1, rate: 0.06 }, { from: 25, rate: 0.31 }, { from: 30, rate: 0.32 }, { from: 31, rate: 0.3 }, { from: 36, rate: 0.3 }, { from: 41, rate: 0.2 }, { from: 46, rate: 0.3 }, { from: 51, rate: 0.3 }, { from: 56, rate: 0.3 }, { from: 61, rate: 0.3 }, { from: 66, rate: 0.3 }, { from: 71, rate: 0.4 }, { from: 76, rate: 0.3 }, { from: 81, rate: 0.4 }, { from: 86, rate: 0.3 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.375 }],
+        pp:      [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.26 }, { from: 30, rate: 0.275 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.5 }, { from: 41, rate: 0.5 }, { from: 46, rate: 0.5 }, { from: 51, rate: 0.55 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.55 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.65 }, { from: 76, rate: 0.65 }, { from: 81, rate: 0.65 }, { from: 86, rate: 0.7 }, { from: 91, rate: 0.7 }, { from: 96, rate: 0.75 }]
       },
       description: "地属性。岩が動いているとしか思えない。硬く、攻撃が通りにくいが移動は遅い。水に弱い。",
       baseHp: 25,
@@ -487,18 +492,20 @@
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 5,
                       blind: 0, curse: 0, instantDeath: 3 },
       // 深層のヨミリュウへの答えを担うので、坑道の雑魚だが上限は高くしてある
-      maxLevel: 80,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 84/41/15/45/32・Lv30 129/61/25/75/59・Lv40 219/100/55/125/119・Lv50 308/162/95/155/238・Lv60 380/202/134/202/337・Lv80 515/323/190/305/479（HP/攻/防/速/PP）に
       //   ちょうどなるよう、攻撃・防御・素早さ・PP の成長率を逆算した。Lv25 で違う能力は Lv22 から変えた（第一章の Lv21 までは前のまま）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
+      // v1.8.3（2026-12-02）：HPは、中盤が強すぎたので型の形を3割だけ「普通」に寄せた（作者「すこしだけ」。Lv29・Lv99 は同じ）
       growthRate: {
-        hp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.50 }, { from: 50, rate: 0.40 }, { from: 71, rate: 0.35 }],
+        hp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.50 }, { from: 30, rate: 0.53 }, { from: 31, rate: 0.7222 }, { from: 36, rate: 0.8556 }, { from: 41, rate: 0.8555 }, { from: 46, rate: 0.8667 }, { from: 51, rate: 0.8556 }, { from: 56, rate: 0.8222 }, { from: 61, rate: 0.7889 }, { from: 66, rate: 0.7555 }, { from: 71, rate: 0.7445 }, { from: 76, rate: 0.7222 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.6778 }, { from: 91, rate: 0.6666 }, { from: 96, rate: 0.6528 }],
         // Lv51 から +0.18（2026-10-20 作者の判断。上限で攻撃300。前は 61:0.18・75:1.50 で256）
         // v1.8.0（2026-11-25 作者の指定「本当に少しだけ下げて」）：Lv41 の 0.77 → 0.75。Lv50 162 → 160（能力値の線 160 に収めた）・Lv60 200・Lv80 322
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.50 }, { from: 40, rate: 0.40 }, { from: 41, rate: 0.75 }, { from: 51, rate: 0.50 }, { from: 61, rate: 0.76 }],
-        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.65 }, { from: 31, rate: 0.99 }, { from: 41, rate: 1.32 }, { from: 61, rate: 0.93 }],
-        speed:   [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.50 }, { from: 26, rate: 0.76 }, { from: 31, rate: 0.62 }, { from: 41, rate: 0.38 }, { from: 51, rate: 0.59 }, { from: 61, rate: 0.64 }],
-        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.90 }, { from: 40, rate: 1.98 }, { from: 51, rate: 1.65 }, { from: 61, rate: 1.184 }]
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.50 }, { from: 30, rate: 0.5075 }, { from: 31, rate: 0.425 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.45 }, { from: 46, rate: 0.475 }, { from: 51, rate: 0.55 }, { from: 56, rate: 0.575 }, { from: 61, rate: 0.65 }, { from: 66, rate: 0.75 }, { from: 71, rate: 0.825 }, { from: 76, rate: 0.9 }, { from: 81, rate: 1.0 }, { from: 86, rate: 1.075 }, { from: 91, rate: 1.15 }, { from: 96, rate: 1.25 }],
+        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.65 }, { from: 30, rate: 0.9033 }, { from: 31, rate: 1.3333 }, { from: 36, rate: 1.7334 }, { from: 41, rate: 1.8 }, { from: 46, rate: 1.7333 }, { from: 51, rate: 1.6667 }, { from: 56, rate: 1.6 }, { from: 61, rate: 1.4666 }, { from: 66, rate: 1.4 }, { from: 71, rate: 1.3334 }, { from: 76, rate: 1.2 }, { from: 81, rate: 1.2 }, { from: 86, rate: 1.0666 }, { from: 91, rate: 1.0 }, { from: 96, rate: 1.0001 }],
+        speed:   [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.50 }, { from: 26, rate: 0.76 }, { from: 30, rate: 0.7575 }, { from: 31, rate: 0.625 }, { from: 36, rate: 0.6 }, { from: 41, rate: 0.625 }, { from: 46, rate: 0.65 }, { from: 51, rate: 0.675 }, { from: 56, rate: 0.7 }, { from: 61, rate: 0.725 }, { from: 66, rate: 0.75 }, { from: 71, rate: 0.775 }, { from: 76, rate: 0.775 }, { from: 81, rate: 0.825 }, { from: 86, rate: 0.85 }, { from: 91, rate: 0.875 }, { from: 96, rate: 0.9062 }],
+        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.90 }, { from: 30, rate: 0.9667 }, { from: 31, rate: 1.0667 }, { from: 36, rate: 1.2666 }, { from: 41, rate: 1.4 }, { from: 46, rate: 1.4334 }, { from: 51, rate: 1.1333 }, { from: 56, rate: 0.6667 }, { from: 61, rate: 0.6333 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.9333 }, { from: 76, rate: 1.3667 }, { from: 81, rate: 1.4 }, { from: 86, rate: 1.4 }, { from: 91, rate: 1.1 }, { from: 96, rate: 0.7917 }]
       },
       description: "光属性。尾を光らせて飛ぶ虫。暗い坑道では道しるべになるが、その光に別のモンスターが寄ってくるかもしれない。闇に弱い。",
       baseHp: 18,
@@ -564,15 +571,16 @@
       // 自分が闇の胞子（毒）を撒く側なので毒に強い。目を持たず、闇にも近い
       statusResist: { poison: 10, paralysis: 0, sleep: 0, seal: 0,
                       blind: 0, curse: 2, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.20 }, { from: 40, rate: 0.30 }, { from: 50, rate: 0.45 }, { from: 61, rate: 0.88 }],
+        hp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.20 }, { from: 30, rate: 0.2375 }, { from: 31, rate: 0.325 }, { from: 36, rate: 0.4083 }, { from: 41, rate: 0.4334 }, { from: 46, rate: 0.45 }, { from: 51, rate: 0.6083 }, { from: 56, rate: 0.85 }, { from: 61, rate: 0.9333 }, { from: 66, rate: 0.9334 }, { from: 71, rate: 0.8916 }, { from: 76, rate: 0.6917 }, { from: 81, rate: 0.5 }, { from: 86, rate: 0.3917 }, { from: 91, rate: 0.3583 }, { from: 96, rate: 0.3229 }],
         // Lv51 から +0.23（2026-10-20 作者の判断。上限で攻撃320。前は 50:0.60 のままで270）
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.25 }, { from: 40, rate: 0.40 }, { from: 50, rate: 0.60 }, { from: 51, rate: 0.83 }],
-        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.25 }, { from: 40, rate: 0.45 }, { from: 50, rate: 0.65 }, { from: 61, rate: 0.45 }],
-        speed:   [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.21 }, { from: 40, rate: 0.35 }, { from: 50, rate: 0.51 }, { from: 61, rate: 0.41 }],
-        pp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.41 }, { from: 40, rate: 1.36 }, { from: 50, rate: 1.98 }, { from: 61, rate: 1.58 }]
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.2367 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.5111 }, { from: 41, rate: 0.5111 }, { from: 46, rate: 0.5556 }, { from: 51, rate: 0.5555 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.6445 }, { from: 71, rate: 0.6444 }, { from: 76, rate: 0.6667 }, { from: 81, rate: 0.6889 }, { from: 86, rate: 0.7333 }, { from: 91, rate: 0.7333 }, { from: 96, rate: 0.75 }],
+        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.28 }, { from: 31, rate: 0.3667 }, { from: 36, rate: 0.3666 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4334 }, { from: 51, rate: 0.4333 }, { from: 56, rate: 0.4333 }, { from: 61, rate: 0.4667 }, { from: 66, rate: 0.4667 }, { from: 71, rate: 0.5 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.5333 }, { from: 86, rate: 0.5333 }, { from: 91, rate: 0.5667 }, { from: 96, rate: 0.5833 }],
+        speed:   [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.21 }, { from: 30, rate: 0.29 }, { from: 31, rate: 0.28 }, { from: 36, rate: 0.32 }, { from: 41, rate: 0.32 }, { from: 46, rate: 0.36 }, { from: 51, rate: 0.32 }, { from: 56, rate: 0.4 }, { from: 61, rate: 0.36 }, { from: 66, rate: 0.4 }, { from: 71, rate: 0.4 }, { from: 76, rate: 0.44 }, { from: 81, rate: 0.44 }, { from: 86, rate: 0.44 }, { from: 91, rate: 0.48 }, { from: 96, rate: 0.45 }],
+        pp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.41 }, { from: 30, rate: 0.43 }, { from: 31, rate: 0.72 }, { from: 36, rate: 0.92 }, { from: 41, rate: 0.96 }, { from: 46, rate: 1.0 }, { from: 51, rate: 1.36 }, { from: 56, rate: 1.88 }, { from: 61, rate: 2.08 }, { from: 66, rate: 2.08 }, { from: 71, rate: 2.0 }, { from: 76, rate: 1.52 }, { from: 81, rate: 1.12 }, { from: 86, rate: 0.88 }, { from: 91, rate: 0.8 }, { from: 96, rate: 0.7 }]
       },
       description: "闇属性。坑道の湿った隅に生えるキノコのモンスター。近づくと胞子を撒く。光に弱い。",
       baseHp: 24,
@@ -622,7 +630,7 @@
         bond:  "坑道の奥で眠っていた巨人が、今は隣を歩いている。不思議な気分だ。"
       },
       bondReward: { effects: [
-        { type: "statMultiplier", stat: "defense", value: 1.25 },
+        { type: "statMultiplier", stat: "defense", value: 1.15 },   // v1.8.3（2026-12-02）：×1.25 → ×1.15（作者の指定）
         { type: "statMultiplier", stat: "hp", value: 1.08 }
       ] },
       family: "constructKind",
@@ -636,15 +644,16 @@
       //     ほかは bosses.js の主ごとの値を使う（v1.8.0）。この値が効くのは、スカウトして仲間にしたあと
       statusResist: { poison: 8, paralysis: 7, sleep: 8, seal: 0,
                       blind: 7, curse: 0, instantDeath: 9 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 守りとHPが伸び、足は止まったまま。ヒビイワ（構造体の在来種）の上位版という形
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.125 }, { from: 31, rate: 0.14 }, { from: 41, rate: 0.28 }, { from: 51, rate: 0.312 }, { from: 61, rate: 0.625 }],
-        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.45 }, { from: 31, rate: 0.46 }, { from: 41, rate: 0.55 }, { from: 51, rate: 0.55 }, { from: 61, rate: 0.57 }],
-        defense: [{ from: 1, rate: 0.19 }, { from: 25, rate: 0.19 }, { from: 31, rate: 0.28 }, { from: 41, rate: 0.55 }, { from: 51, rate: 0.68 }, { from: 61, rate: 0.59 }],
-        speed:   [{ from: 1, rate: 0.07 }, { from: 25, rate: 0.26 }, { from: 31, rate: 0.27 }, { from: 41, rate: 0.23 }, { from: 51, rate: 0.20 }, { from: 61, rate: 0.23 }],
-        pp:      [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.30 }, { from: 31, rate: 0.30 }, { from: 41, rate: 0.96 }, { from: 51, rate: 0.94 }, { from: 61, rate: 1.00 }]
+        hp:      [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.125 }, { from: 30, rate: 0.1483 }, { from: 31, rate: 0.2533 }, { from: 36, rate: 0.34 }, { from: 41, rate: 0.36 }, { from: 46, rate: 0.3867 }, { from: 51, rate: 0.5133 }, { from: 56, rate: 0.7067 }, { from: 61, rate: 0.7867 }, { from: 66, rate: 0.7866 }, { from: 71, rate: 0.7467 }, { from: 76, rate: 0.5867 }, { from: 81, rate: 0.42 }, { from: 86, rate: 0.3266 }, { from: 91, rate: 0.3 }, { from: 96, rate: 0.2751 }],
+        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.45 }, { from: 30, rate: 0.4675 }, { from: 31, rate: 0.375 }, { from: 36, rate: 0.375 }, { from: 41, rate: 0.375 }, { from: 46, rate: 0.45 }, { from: 51, rate: 0.475 }, { from: 56, rate: 0.5 }, { from: 61, rate: 0.575 }, { from: 66, rate: 0.65 }, { from: 71, rate: 0.725 }, { from: 76, rate: 0.8 }, { from: 81, rate: 0.875 }, { from: 86, rate: 0.95 }, { from: 91, rate: 1.025 }, { from: 96, rate: 1.0938 }],
+        defense: [{ from: 1, rate: 0.19 }, { from: 25, rate: 0.19 }, { from: 30, rate: 0.18 }, { from: 31, rate: 0.2909 }, { from: 36, rate: 0.3636 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.5455 }, { from: 56, rate: 0.7636 }, { from: 61, rate: 0.8364 }, { from: 66, rate: 0.8364 }, { from: 71, rate: 0.8 }, { from: 76, rate: 0.6363 }, { from: 81, rate: 0.4364 }, { from: 86, rate: 0.3636 }, { from: 91, rate: 0.3091 }, { from: 96, rate: 0.2955 }],
+        speed:   [{ from: 1, rate: 0.07 }, { from: 25, rate: 0.26 }, { from: 30, rate: 0.2567 }, { from: 31, rate: 0.2667 }, { from: 36, rate: 0.1333 }, { from: 41, rate: 0.2 }, { from: 46, rate: 0.2667 }, { from: 51, rate: 0.2 }, { from: 56, rate: 0.2 }, { from: 61, rate: 0.2666 }, { from: 66, rate: 0.2 }, { from: 71, rate: 0.2667 }, { from: 76, rate: 0.2667 }, { from: 81, rate: 0.2666 }, { from: 86, rate: 0.2667 }, { from: 91, rate: 0.3333 }, { from: 96, rate: 0.25 }],
+        pp:      [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.30 }, { from: 30, rate: 0.325 }, { from: 31, rate: 0.55 }, { from: 36, rate: 0.65 }, { from: 41, rate: 0.7 }, { from: 46, rate: 0.7 }, { from: 51, rate: 0.8 }, { from: 56, rate: 0.75 }, { from: 61, rate: 0.85 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.9 }, { from: 76, rate: 0.9 }, { from: 81, rate: 0.9 }, { from: 86, rate: 0.95 }, { from: 91, rate: 1.0 }, { from: 96, rate: 1.0 }]
       },
       description: "地属性。探索者の間では坑道の主と呼ばれている。苔に覆われた石の巨人で、坑道の奥で長く眠っていたらしい。一撃が重い。光に弱い。",
       // 基礎値は「仲間にしたとき」の強さ。在来種の最強格（ヒビイワ 28/8/11/3）と
@@ -713,16 +722,17 @@
       // 主なので即死に強い。獣なので目は効く
       statusResist: { poison: 0, paralysis: 10, sleep: 0, seal: 9,
                       blind: 9, curse: 0, instantDeath: 6 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 攻めと速さが伸び、守りが置いていかれる。育てるほど「殴られる前に殴る」形になる
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。
       // Lv24 までは前と同じ（2026-10-20 に攻撃を Lv1〜 0.14 へ下げたまま。亀裂の主の攻撃は data/bosses.js の倍率で42）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.075 }, { from: 31, rate: 0.24 }, { from: 41, rate: 0.205 }, { from: 51, rate: 0.205 }, { from: 61, rate: 0.205 }],
-        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.09 }, { from: 31, rate: 0.19 }, { from: 41, rate: 0.35 }, { from: 51, rate: 0.50 }, { from: 61, rate: 0.56 }],
-        defense: [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.23 }, { from: 31, rate: 0.37 }, { from: 41, rate: 0.23 }, { from: 51, rate: 0.48 }, { from: 61, rate: 0.26 }],
-        speed:   [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.65 }, { from: 31, rate: 0.58 }, { from: 41, rate: 0.65 }, { from: 51, rate: 0.65 }, { from: 61, rate: 0.60 }],
-        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.13 }, { from: 31, rate: 0.15 }, { from: 41, rate: 0.90 }, { from: 51, rate: 1.16 }, { from: 61, rate: 1.16 }]
+        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.075 }, { from: 30, rate: 0.1021 }, { from: 31, rate: 0.2057 }, { from: 36, rate: 0.28 }, { from: 41, rate: 0.2972 }, { from: 46, rate: 0.3028 }, { from: 51, rate: 0.3143 }, { from: 56, rate: 0.3257 }, { from: 61, rate: 0.3429 }, { from: 66, rate: 0.3486 }, { from: 71, rate: 0.36 }, { from: 76, rate: 0.3771 }, { from: 81, rate: 0.3886 }, { from: 86, rate: 0.3943 }, { from: 91, rate: 0.4114 }, { from: 96, rate: 0.4214 }],
+        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.09 }, { from: 30, rate: 0.1113 }, { from: 31, rate: 0.2125 }, { from: 36, rate: 0.275 }, { from: 41, rate: 0.275 }, { from: 46, rate: 0.3125 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.55 }, { from: 61, rate: 0.625 }, { from: 66, rate: 0.6125 }, { from: 71, rate: 0.5875 }, { from: 76, rate: 0.4625 }, { from: 81, rate: 0.325 }, { from: 86, rate: 0.2625 }, { from: 91, rate: 0.225 }, { from: 96, rate: 0.2187 }],
+        defense: [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.23 }, { from: 30, rate: 0.2575 }, { from: 31, rate: 0.275 }, { from: 36, rate: 0.275 }, { from: 41, rate: 0.3 }, { from: 46, rate: 0.3 }, { from: 51, rate: 0.325 }, { from: 56, rate: 0.325 }, { from: 61, rate: 0.325 }, { from: 66, rate: 0.375 }, { from: 71, rate: 0.35 }, { from: 76, rate: 0.375 }, { from: 81, rate: 0.4 }, { from: 86, rate: 0.4 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.4375 }],
+        speed:   [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.65 }, { from: 30, rate: 0.6257 }, { from: 31, rate: 0.7429 }, { from: 36, rate: 0.8 }, { from: 41, rate: 0.8285 }, { from: 46, rate: 0.8 }, { from: 51, rate: 0.8 }, { from: 56, rate: 0.7429 }, { from: 61, rate: 0.6857 }, { from: 66, rate: 0.6571 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.5715 }, { from: 81, rate: 0.5428 }, { from: 86, rate: 0.5143 }, { from: 91, rate: 0.4572 }, { from: 96, rate: 0.4642 }],
+        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.13 }, { from: 30, rate: 0.11 }, { from: 31, rate: 0.4333 }, { from: 36, rate: 0.5334 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.6333 }, { from: 51, rate: 0.8667 }, { from: 56, rate: 1.1333 }, { from: 61, rate: 1.3 }, { from: 66, rate: 1.3 }, { from: 71, rate: 1.2333 }, { from: 76, rate: 0.9667 }, { from: 81, rate: 0.6667 }, { from: 86, rate: 0.5666 }, { from: 91, rate: 0.4667 }, { from: 96, rate: 0.4583 }]
       },
       description: "火属性。探索者の間では亀裂の主と呼ばれている。たてがみが燃えていて、通った跡はすべて焦げている。近づくだけで肌が焼ける。火の息には注意。水に弱い。",
       // 基礎値は「仲間にしたとき」の強さ。在来種より少し上、という程度に抑えてある。
@@ -797,17 +807,18 @@
       statusResist: { poison: 10, paralysis: 10, sleep: 0, seal: 0,
                       blind: 5, curse: 2, instantDeath: 9 },
       // 王なので上限はいちばん高い。ヨミリュウ(75)より上に置いてある
-      maxLevel: 85,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 王らしくHPと守りに寄せ、足は捨てる。
       // 立ちはだかるときの強さは data/bosses.js の statMultiplier で足す
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.19 }, { from: 25, rate: 0.25 }, { from: 45, rate: 0.37 }, { from: 55, rate: 0.60 }, { from: 61, rate: 0.15 }, { from: 80, rate: 1.05 }],
+        hp:      [{ from: 1, rate: 0.19 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.3264 }, { from: 31, rate: 0.55 }, { from: 36, rate: 0.7143 }, { from: 41, rate: 0.7143 }, { from: 46, rate: 0.7143 }, { from: 51, rate: 0.6928 }, { from: 56, rate: 0.65 }, { from: 61, rate: 0.6072 }, { from: 66, rate: 0.5642 }, { from: 71, rate: 0.5286 }, { from: 76, rate: 0.5072 }, { from: 81, rate: 0.4785 }, { from: 86, rate: 0.4429 }, { from: 91, rate: 0.4214 }, { from: 96, rate: 0.3929 }],
         // Lv51 から +0.18（2026-10-20 作者の判断。上限で攻撃319。前は 55:0.65・61:0.30 で256）
-        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.20 }, { from: 30, rate: 0.35 }, { from: 51, rate: 0.53 }, { from: 55, rate: 0.83 }, { from: 61, rate: 0.48 }],
-        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 50, rate: 0.63 }, { from: 65, rate: 0.40 }],
-        speed:   [{ from: 1, rate: 0.07 }, { from: 25, rate: 0.15 }, { from: 50, rate: 0.30 }],
-        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.25 }, { from: 40, rate: 0.80 }, { from: 50, rate: 1.10 }, { from: 61, rate: 0.70 }]
+        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.20 }, { from: 30, rate: 0.3 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.46 }, { from: 41, rate: 0.46 }, { from: 46, rate: 0.5 }, { from: 51, rate: 0.5 }, { from: 56, rate: 0.54 }, { from: 61, rate: 0.56 }, { from: 66, rate: 0.56 }, { from: 71, rate: 0.58 }, { from: 76, rate: 0.62 }, { from: 81, rate: 0.62 }, { from: 86, rate: 0.64 }, { from: 91, rate: 0.68 }, { from: 96, rate: 0.675 }],
+        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.39 }, { from: 31, rate: 0.54 }, { from: 36, rate: 0.68 }, { from: 41, rate: 0.66 }, { from: 46, rate: 0.68 }, { from: 51, rate: 0.66 }, { from: 56, rate: 0.62 }, { from: 61, rate: 0.58 }, { from: 66, rate: 0.52 }, { from: 71, rate: 0.52 }, { from: 76, rate: 0.48 }, { from: 81, rate: 0.44 }, { from: 86, rate: 0.42 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.375 }],
+        speed:   [{ from: 1, rate: 0.07 }, { from: 25, rate: 0.15 }, { from: 30, rate: 0.265 }, { from: 31, rate: 0.25 }, { from: 36, rate: 0.25 }, { from: 41, rate: 0.25 }, { from: 46, rate: 0.3 }, { from: 51, rate: 0.3 }, { from: 56, rate: 0.25 }, { from: 61, rate: 0.35 }, { from: 66, rate: 0.3 }, { from: 71, rate: 0.35 }, { from: 76, rate: 0.3 }, { from: 81, rate: 0.35 }, { from: 86, rate: 0.35 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.375 }],
+        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.26 }, { from: 31, rate: 0.5143 }, { from: 36, rate: 0.6286 }, { from: 41, rate: 0.6857 }, { from: 46, rate: 0.7143 }, { from: 51, rate: 0.9714 }, { from: 56, rate: 1.3143 }, { from: 61, rate: 1.4857 }, { from: 66, rate: 1.4571 }, { from: 71, rate: 1.4 }, { from: 76, rate: 1.0857 }, { from: 81, rate: 0.7715 }, { from: 86, rate: 0.6285 }, { from: 91, rate: 0.5715 }, { from: 96, rate: 0.5 }]
       },
       basePp: 7,
       description: "水属性。探索者の間では深層の主と呼ばれている。スライムたちの王で、頭に冠を載せている。体が大きく、体重を生かしたボディプレスは強力。闇に弱い。",
@@ -884,20 +895,21 @@
       // 体がひどく軽い鳥。空を見ているので盲目が効かないが、打たれ弱い
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 0,
                       blind: 10, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 素早さだけ突出させる。そのぶん打たれ弱い
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 62/48/11/60/22・Lv30 89/67/15/83/32・Lv40 120/110/23/139/55・Lv50 179/150/36/194/106・Lv60 225/233/51/264/166・Lv70 304/356/59/349/191（HP/攻/防/速/PP）に
       //   ちょうどなるよう、HP・攻撃・素早さ の成長率を逆算した。Lv25 で違う能力は Lv22 から変えた（第一章の Lv21 までは前のまま）
       //   そのあと作者の指定（11-13）：攻撃は Lv61 からを下げて Lv70 330（Lv60 までは表のまま）。
       //   素早さは Lv31〜40 の伸びを下げて Lv35〜50 を能力値の線の中へ（Lv50 183）、Lv51〜60 で取り戻して Lv60 264・Lv70 349 は表のまま
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.12 }, { from: 22, rate: 0.27 }, { from: 26, rate: 0.38 }, { from: 31, rate: 0.22 }, { from: 41, rate: 0.424 }, { from: 51, rate: 0.33 }, { from: 61, rate: 0.56 }],
+        hp:      [{ from: 1, rate: 0.12 }, { from: 22, rate: 0.27 }, { from: 26, rate: 0.38 }, { from: 30, rate: 0.3929 }, { from: 31, rate: 0.4286 }, { from: 36, rate: 0.4571 }, { from: 41, rate: 0.4857 }, { from: 46, rate: 0.5143 }, { from: 51, rate: 0.5143 }, { from: 56, rate: 0.5428 }, { from: 61, rate: 0.5715 }, { from: 66, rate: 0.5857 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.6286 }, { from: 81, rate: 0.6428 }, { from: 86, rate: 0.6572 }, { from: 91, rate: 0.6857 }, { from: 96, rate: 0.6964 }],
         // Lv51 から +0.49（2026-10-20 作者の判断。上限で攻撃300。前は 50:0.75 のままで231）
-        attack:  [{ from: 1, rate: 0.18 }, { from: 22, rate: 0.565 }, { from: 31, rate: 0.61 }, { from: 41, rate: 0.57 }, { from: 51, rate: 1.19 }, { from: 61, rate: 1.38 }],
-        defense: [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.25 }, { from: 40, rate: 0.45 }, { from: 50, rate: 0.50 }, { from: 61, rate: 0.25 }],
-        speed:   [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.45 }, { from: 31, rate: 0.45 }, { from: 41, rate: 0.55 }, { from: 51, rate: 0.81 }, { from: 61, rate: 0.85 }],
-        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.41 }, { from: 40, rate: 1.00 }, { from: 50, rate: 1.20 }, { from: 61, rate: 0.50 }]
+        attack:  [{ from: 1, rate: 0.18 }, { from: 22, rate: 0.565 }, { from: 30, rate: 0.5229 }, { from: 31, rate: 0.5714 }, { from: 36, rate: 0.5714 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.6572 }, { from: 51, rate: 0.8571 }, { from: 56, rate: 1.2 }, { from: 61, rate: 1.3429 }, { from: 66, rate: 1.3143 }, { from: 71, rate: 1.2857 }, { from: 76, rate: 0.9714 }, { from: 81, rate: 0.7143 }, { from: 86, rate: 0.5429 }, { from: 91, rate: 0.5142 }, { from: 96, rate: 0.4643 }],
+        defense: [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.3867 }, { from: 31, rate: 0.3333 }, { from: 36, rate: 0.2667 }, { from: 41, rate: 0.3333 }, { from: 46, rate: 0.3334 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.3333 }, { from: 61, rate: 0.4 }, { from: 66, rate: 0.4 }, { from: 71, rate: 0.4 }, { from: 76, rate: 0.4 }, { from: 81, rate: 0.4667 }, { from: 86, rate: 0.4 }, { from: 91, rate: 0.4666 }, { from: 96, rate: 0.5 }],
+        speed:   [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.45 }, { from: 30, rate: 0.5 }, { from: 31, rate: 0.62 }, { from: 36, rate: 0.8 }, { from: 41, rate: 0.88 }, { from: 46, rate: 0.88 }, { from: 51, rate: 0.7 }, { from: 56, rate: 0.42 }, { from: 61, rate: 0.4 }, { from: 66, rate: 0.38 }, { from: 71, rate: 0.58 }, { from: 76, rate: 0.84 }, { from: 81, rate: 0.9 }, { from: 86, rate: 0.86 }, { from: 91, rate: 0.68 }, { from: 96, rate: 0.5 }],
+        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.41 }, { from: 30, rate: 0.46 }, { from: 31, rate: 0.56 }, { from: 36, rate: 0.64 }, { from: 41, rate: 0.64 }, { from: 46, rate: 0.68 }, { from: 51, rate: 0.72 }, { from: 56, rate: 0.76 }, { from: 61, rate: 0.76 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.84 }, { from: 76, rate: 0.84 }, { from: 81, rate: 0.88 }, { from: 86, rate: 0.92 }, { from: 91, rate: 0.92 }, { from: 96, rate: 0.95 }]
       },
       description: "風属性。灰をまとって舞う鳥。亀裂の熱に乗って、上から来る。体は軽く脆い。水に弱い。",
       baseHp: 14,
@@ -963,7 +975,8 @@
         trust: "石をぶつけられるのを嫌う……当然だ。",
         bond:  "ひびは塞がらない。それでも、崩れずに隣にいる。"
       },
-      bondReward: { effects: [ { type: "resistBonus", element: "earth", value: 7 } ] },
+      // v1.8.3（2026-12-02）：絆の地の耐性 +7 → +4（作者の指定）。種族の地 -3 と合わせて +1（ひび割れの ×1.2 と合わせて 地の技は ×1.08）
+      bondReward: { effects: [ { type: "resistBonus", element: "earth", value: 4 } ] },
       family: "constructKind",
       element: "earth",
       // 熱で焼かれてひびだらけ。火は効きにくいが、石を打ちつけられると砕ける。
@@ -973,14 +986,15 @@
       // イワゴローと同じ岩なので、耐性もそろえてある
       statusResist: { poison: 10, paralysis: 0, sleep: 0, seal: 5,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.23 }, { from: 31, rate: 0.245 }, { from: 41, rate: 0.363 }, { from: 51, rate: 0.365 }, { from: 61, rate: 0.363 }],
-        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.29 }, { from: 31, rate: 0.27 }, { from: 41, rate: 0.38 }, { from: 51, rate: 0.62 }, { from: 61, rate: 0.63 }],
-        defense: [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.24 }, { from: 31, rate: 0.33 }, { from: 41, rate: 0.635 }, { from: 51, rate: 0.72 }, { from: 61, rate: 0.53 }],
-        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.17 }, { from: 31, rate: 0.20 }, { from: 41, rate: 0.40 }, { from: 51, rate: 0.16 }, { from: 61, rate: 0.20 }],
-        pp:      [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.18 }, { from: 31, rate: 0.20 }, { from: 41, rate: 0.50 }, { from: 51, rate: 0.54 }, { from: 61, rate: 0.60 }]
+        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.23 }, { from: 30, rate: 0.27 }, { from: 31, rate: 0.352 }, { from: 36, rate: 0.432 }, { from: 41, rate: 0.44 }, { from: 46, rate: 0.464 }, { from: 51, rate: 0.48 }, { from: 56, rate: 0.504 }, { from: 61, rate: 0.512 }, { from: 66, rate: 0.536 }, { from: 71, rate: 0.56 }, { from: 76, rate: 0.568 }, { from: 81, rate: 0.592 }, { from: 86, rate: 0.608 }, { from: 91, rate: 0.624 }, { from: 96, rate: 0.64 }],
+        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.29 }, { from: 30, rate: 0.2875 }, { from: 31, rate: 0.3 }, { from: 36, rate: 0.35 }, { from: 41, rate: 0.35 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.5 }, { from: 56, rate: 0.7 }, { from: 61, rate: 0.8 }, { from: 66, rate: 0.775 }, { from: 71, rate: 0.75 }, { from: 76, rate: 0.575 }, { from: 81, rate: 0.425 }, { from: 86, rate: 0.325 }, { from: 91, rate: 0.3 }, { from: 96, rate: 0.2812 }],
+        defense: [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.24 }, { from: 30, rate: 0.3418 }, { from: 31, rate: 0.5273 }, { from: 36, rate: 0.6727 }, { from: 41, rate: 0.6545 }, { from: 46, rate: 0.6728 }, { from: 51, rate: 0.6545 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.5637 }, { from: 66, rate: 0.5272 }, { from: 71, rate: 0.5091 }, { from: 76, rate: 0.4727 }, { from: 81, rate: 0.4364 }, { from: 86, rate: 0.4182 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.3636 }],
+        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.17 }, { from: 30, rate: 0.1433 }, { from: 31, rate: 0.1333 }, { from: 36, rate: 0.2 }, { from: 41, rate: 0.2 }, { from: 46, rate: 0.2667 }, { from: 51, rate: 0.2 }, { from: 56, rate: 0.2667 }, { from: 61, rate: 0.2 }, { from: 66, rate: 0.2666 }, { from: 71, rate: 0.2667 }, { from: 76, rate: 0.2667 }, { from: 81, rate: 0.2666 }, { from: 86, rate: 0.3334 }, { from: 91, rate: 0.2666 }, { from: 96, rate: 0.3334 }],
+        pp:      [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.18 }, { from: 30, rate: 0.175 }, { from: 31, rate: 0.35 }, { from: 36, rate: 0.35 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.45 }, { from: 56, rate: 0.45 }, { from: 61, rate: 0.45 }, { from: 66, rate: 0.5 }, { from: 71, rate: 0.45 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.55 }, { from: 86, rate: 0.55 }, { from: 91, rate: 0.55 }, { from: 96, rate: 0.5625 }]
       },
       description: "地属性。熱でひび割れた岩のモンスター。守りは固いが、同じ石をぶつけると割れる。地に弱い。",
       baseHp: 25,
@@ -1031,7 +1045,7 @@
       },
       bondReward: { effects: [
         { type: "resistBonus", element: "water", value: 3 },
-        { type: "statMultiplier", stat: "defense", value: 1.2 }
+        { type: "statMultiplier", stat: "defense", value: 1.15 }   // v1.8.3（2026-12-02）：×1.2 → ×1.15（作者の指定）
       ] },
       family: "insectKind",
       element: "fire",
@@ -1041,15 +1055,16 @@
       // 硬い殻に覆われているので毒が回らない。封印と呪いは完全に弾く
       statusResist: { poison: 0, paralysis: 5, sleep: 5, seal: 0,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
       // 防御は、特性・絆・加護が重なるとほぼ無敵になるので伸ばしすぎない（2026-09-29 作者。Lv70 で素の防御314）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.24 }, { from: 31, rate: 0.25 }, { from: 41, rate: 0.325 }, { from: 51, rate: 0.24 }, { from: 61, rate: 0.297 }],
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.41 }, { from: 31, rate: 0.41 }, { from: 41, rate: 0.40 }, { from: 51, rate: 0.46 }, { from: 61, rate: 1.08 }],
-        defense: [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.28 }, { from: 31, rate: 0.31 }, { from: 41, rate: 0.52 }, { from: 51, rate: 0.83 }, { from: 61, rate: 0.87 }],
-        speed:   [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.14 }, { from: 31, rate: 0.17 }, { from: 41, rate: 0.25 }, { from: 51, rate: 0.38 }, { from: 61, rate: 0.75 }],
-        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.22 }, { from: 31, rate: 0.32 }, { from: 41, rate: 2.04 }, { from: 51, rate: 1.08 }, { from: 61, rate: 0.84 }]
+        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.24 }, { from: 30, rate: 0.2282 }, { from: 31, rate: 0.3182 }, { from: 36, rate: 0.3636 }, { from: 41, rate: 0.3818 }, { from: 46, rate: 0.3909 }, { from: 51, rate: 0.4091 }, { from: 56, rate: 0.4273 }, { from: 61, rate: 0.4455 }, { from: 66, rate: 0.4545 }, { from: 71, rate: 0.4727 }, { from: 76, rate: 0.4909 }, { from: 81, rate: 0.5 }, { from: 86, rate: 0.5182 }, { from: 91, rate: 0.5364 }, { from: 96, rate: 0.5454 }],
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.41 }, { from: 30, rate: 0.42 }, { from: 31, rate: 0.38 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.44 }, { from: 51, rate: 0.58 }, { from: 56, rate: 0.82 }, { from: 61, rate: 0.9 }, { from: 66, rate: 0.9 }, { from: 71, rate: 0.84 }, { from: 76, rate: 0.68 }, { from: 81, rate: 0.48 }, { from: 86, rate: 0.36 }, { from: 91, rate: 0.36 }, { from: 96, rate: 0.3 }],
+        defense: [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.28 }, { from: 30, rate: 0.3 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.7 }, { from: 41, rate: 0.78 }, { from: 46, rate: 0.78 }, { from: 51, rate: 0.62 }, { from: 56, rate: 0.36 }, { from: 61, rate: 0.36 }, { from: 66, rate: 0.34 }, { from: 71, rate: 0.5 }, { from: 76, rate: 0.74 }, { from: 81, rate: 0.78 }, { from: 86, rate: 0.76 }, { from: 91, rate: 0.6 }, { from: 96, rate: 0.45 }],
+        speed:   [{ from: 1, rate: 0.10 }, { from: 25, rate: 0.14 }, { from: 30, rate: 0.125 }, { from: 31, rate: 0.2 }, { from: 36, rate: 0.3 }, { from: 41, rate: 0.35 }, { from: 46, rate: 0.35 }, { from: 51, rate: 0.35 }, { from: 56, rate: 0.35 }, { from: 61, rate: 0.4 }, { from: 66, rate: 0.35 }, { from: 71, rate: 0.45 }, { from: 76, rate: 0.4 }, { from: 81, rate: 0.4 }, { from: 86, rate: 0.45 }, { from: 91, rate: 0.45 }, { from: 96, rate: 0.5 }],
+        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.22 }, { from: 30, rate: 0.24 }, { from: 31, rate: 0.56 }, { from: 36, rate: 0.72 }, { from: 41, rate: 0.76 }, { from: 46, rate: 0.8 }, { from: 51, rate: 0.8 }, { from: 56, rate: 0.88 }, { from: 61, rate: 0.88 }, { from: 66, rate: 0.88 }, { from: 71, rate: 0.96 }, { from: 76, rate: 0.96 }, { from: 81, rate: 1.04 }, { from: 86, rate: 1.0 }, { from: 91, rate: 1.08 }, { from: 96, rate: 1.1 }]
       },
       description: "火属性。マグマの中で暮らす中型のモンスター。殻を固めてじっと動かない。動かないからといって、背を向けないこと。水に弱い。",
       baseHp: 22,
@@ -1123,14 +1138,15 @@
       // 燃えさしなので、どれもそこそこ通る。消されやすい（即死0）
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 0,
                       blind: 0, curse: 2, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.58 }, { from: 31, rate: 0.57 }, { from: 41, rate: 0.41 }, { from: 51, rate: 0.375 }, { from: 61, rate: 0.37 }],
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.47 }, { from: 31, rate: 0.49 }, { from: 41, rate: 0.68 }, { from: 51, rate: 1.32 }, { from: 61, rate: 1.54 }],
-        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.82 }, { from: 31, rate: 0.84 }, { from: 41, rate: 0.70 }, { from: 51, rate: 0.70 }, { from: 61, rate: 0.70 }],
-        speed:   [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.68 }, { from: 31, rate: 0.67 }, { from: 41, rate: 0.56 }, { from: 51, rate: 0.42 }, { from: 61, rate: 0.42 }],
-        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.39 }, { from: 31, rate: 0.38 }, { from: 41, rate: 0.64 }, { from: 51, rate: 0.50 }, { from: 61, rate: 0.46 }]
+        hp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.58 }, { from: 30, rate: 0.6767 }, { from: 31, rate: 0.7467 }, { from: 36, rate: 0.8533 }, { from: 41, rate: 0.84 }, { from: 46, rate: 0.84 }, { from: 51, rate: 0.8133 }, { from: 56, rate: 0.7734 }, { from: 61, rate: 0.7066 }, { from: 66, rate: 0.68 }, { from: 71, rate: 0.6267 }, { from: 76, rate: 0.5867 }, { from: 81, rate: 0.56 }, { from: 86, rate: 0.5333 }, { from: 91, rate: 0.4933 }, { from: 96, rate: 0.4667 }],
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.47 }, { from: 30, rate: 0.6129 }, { from: 31, rate: 0.8857 }, { from: 36, rate: 1.1714 }, { from: 41, rate: 1.1429 }, { from: 46, rate: 1.1714 }, { from: 51, rate: 1.1143 }, { from: 56, rate: 1.0286 }, { from: 61, rate: 1.0 }, { from: 66, rate: 0.9143 }, { from: 71, rate: 0.8571 }, { from: 76, rate: 0.8 }, { from: 81, rate: 0.7714 }, { from: 86, rate: 0.7429 }, { from: 91, rate: 0.6571 }, { from: 96, rate: 0.6429 }],
+        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.82 }, { from: 30, rate: 0.8467 }, { from: 31, rate: 0.7333 }, { from: 36, rate: 0.6 }, { from: 41, rate: 0.6667 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.7333 }, { from: 56, rate: 0.6667 }, { from: 61, rate: 0.7333 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.8 }, { from: 76, rate: 0.8 }, { from: 81, rate: 0.8667 }, { from: 86, rate: 0.8667 }, { from: 91, rate: 0.8666 }, { from: 96, rate: 0.9167 }],
+        speed:   [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.68 }, { from: 30, rate: 0.67 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.4333 }, { from: 41, rate: 0.4667 }, { from: 46, rate: 0.4667 }, { from: 51, rate: 0.5 }, { from: 56, rate: 0.5 }, { from: 61, rate: 0.5333 }, { from: 66, rate: 0.5333 }, { from: 71, rate: 0.5667 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.6333 }, { from: 96, rate: 0.6667 }],
+        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.39 }, { from: 30, rate: 0.395 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.55 }, { from: 41, rate: 0.65 }, { from: 46, rate: 0.65 }, { from: 51, rate: 0.5 }, { from: 56, rate: 0.35 }, { from: 61, rate: 0.25 }, { from: 66, rate: 0.3 }, { from: 71, rate: 0.4 }, { from: 76, rate: 0.65 }, { from: 81, rate: 0.65 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.5 }, { from: 96, rate: 0.375 }]
       },
       description: "火属性。燃えさしの炭が起き上がったもの。一体ずつは弱いが、群れで湧く。水に弱い。",
       baseHp: 15,
@@ -1191,14 +1207,17 @@
       statusResist: { poison: 0, paralysis: 5, sleep: 0, seal: 0,
                       blind: 5, curse: 0, instantDeath: 5 },
       // 上限99の3種のうちの1体。序盤で捕まえても最後まで通用する
-      maxLevel: 99,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.25 }, { from: 40, rate: 0.40 }, { from: 50, rate: 0.45 }, { from: 71, rate: 0.40 }],
-        attack:  [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.40 }, { from: 40, rate: 0.65 }, { from: 50, rate: 1.10 }, { from: 61, rate: 0.70 }],
-        defense: [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.30 }, { from: 40, rate: 0.50 }, { from: 50, rate: 0.67 }, { from: 95, rate: 1.30 }],
-        speed:   [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.25 }, { from: 40, rate: 0.40 }, { from: 50, rate: 0.60 }, { from: 61, rate: 0.47 }],
-        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.65 }, { from: 40, rate: 1.00 }, { from: 50, rate: 1.40 }, { from: 85, rate: 1.20 }]
+        // v1.8.3（2026-12-01）：Lv30 から先は作者の表（大器晩成3体_Lv30-99_案.md の5レベルおきの値）にちょうどなるよう逆算した。Lv29 までは前のまま
+        hp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.6616 }, { from: 31, rate: 0.5895 }, { from: 36, rate: 0.5579 }, { from: 41, rate: 0.6105 }, { from: 46, rate: 0.6316 }, { from: 51, rate: 0.8526 }, { from: 56, rate: 1.1684 }, { from: 61, rate: 1.3053 }, { from: 66, rate: 1.3052 }, { from: 71, rate: 1.2316 }, { from: 76, rate: 0.9684 }, { from: 81, rate: 0.6948 }, { from: 86, rate: 0.5474 }, { from: 91, rate: 0.4947 }, { from: 96, rate: 0.4474 }],
+        attack:  [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.6725 }, { from: 31, rate: 0.7 }, { from: 36, rate: 0.725 }, { from: 41, rate: 0.775 }, { from: 46, rate: 0.8 }, { from: 51, rate: 0.825 }, { from: 56, rate: 0.85 }, { from: 61, rate: 0.9 }, { from: 66, rate: 0.925 }, { from: 71, rate: 0.95 }, { from: 76, rate: 0.975 }, { from: 81, rate: 1.025 }, { from: 86, rate: 1.05 }, { from: 91, rate: 1.075 }, { from: 96, rate: 1.0938 }],
+        defense: [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.30 }, { from: 30, rate: 0.75 }, { from: 31, rate: 0.76 }, { from: 36, rate: 0.76 }, { from: 41, rate: 0.8 }, { from: 46, rate: 0.8 }, { from: 51, rate: 0.84 }, { from: 56, rate: 0.88 }, { from: 61, rate: 0.92 }, { from: 66, rate: 0.96 }, { from: 71, rate: 0.96 }, { from: 76, rate: 1.04 }, { from: 81, rate: 1.04 }, { from: 86, rate: 1.08 }, { from: 91, rate: 1.08 }, { from: 96, rate: 1.15 }],
+        speed:   [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.4875 }, { from: 31, rate: 0.45 }, { from: 36, rate: 0.475 }, { from: 41, rate: 0.475 }, { from: 46, rate: 0.525 }, { from: 51, rate: 0.675 }, { from: 56, rate: 0.975 }, { from: 61, rate: 1.05 }, { from: 66, rate: 1.05 }, { from: 71, rate: 1.0 }, { from: 76, rate: 0.8 }, { from: 81, rate: 0.55 }, { from: 86, rate: 0.45 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.375 }],
+        // PP は作者「フレイミンはすこしだけPP減らしてほしい、コウモリよりすこしすくなく」（12-01）：Lv40 88・Lv59 190・Lv99 518（コウモリの約95%）
+        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.65 }, { from: 30, rate: 0.89 }, { from: 31, rate: 1.0 }, { from: 36, rate: 1.16 }, { from: 41, rate: 1.16 }, { from: 46, rate: 1.24 }, { from: 51, rate: 1.28 }, { from: 56, rate: 1.32 }, { from: 61, rate: 1.4 }, { from: 66, rate: 1.4 }, { from: 71, rate: 1.48 }, { from: 76, rate: 1.52 }, { from: 81, rate: 1.56 }, { from: 86, rate: 1.6 }, { from: 91, rate: 1.68 }, { from: 96, rate: 1.7 }]
       },
       description: "火属性。体に炎をまとう獣。気性が荒く近づくと牙をむく。水に弱い。",
       baseHp: 19,
@@ -1273,16 +1292,17 @@
       // 澱みそのもの。目を持たず、闇に近いので呪いも効きにくい
       statusResist: { poison: 0, paralysis: 0, sleep: 2, seal: 0,
                       blind: 0, curse: 4, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 87/40/23/31/16・Lv30 123/62/40/55/29・Lv40 198/99/81/91/53・Lv50 294/149/114/122/93・Lv60 352/198/164/159/135・Lv70 464/266/200/208/199（HP/攻/防/速/PP）に
       //   ちょうどなるよう、HP・攻撃・防御・素早さ・PP の成長率を逆算した。Lv25 で違う能力は Lv22 から変えた（第一章の Lv21 までは前のまま）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.40 }, { from: 31, rate: 0.42 }, { from: 41, rate: 0.53 }, { from: 51, rate: 0.325 }, { from: 61, rate: 0.62 }],
-        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.56 }, { from: 31, rate: 0.46 }, { from: 41, rate: 0.622 }, { from: 61, rate: 0.85 }],
-        defense: [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.68 }, { from: 31, rate: 0.82 }, { from: 41, rate: 0.66 }, { from: 51, rate: 1.00 }, { from: 61, rate: 0.72 }],
-        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.56 }, { from: 26, rate: 0.68 }, { from: 31, rate: 0.51 }, { from: 41, rate: 0.44 }, { from: 51, rate: 0.53 }, { from: 61, rate: 0.70 }],
-        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.64 }, { from: 31, rate: 0.60 }, { from: 41, rate: 1.00 }, { from: 51, rate: 1.05 }, { from: 61, rate: 1.60 }]
+        hp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.4111 }, { from: 31, rate: 0.3667 }, { from: 36, rate: 0.3889 }, { from: 41, rate: 0.4333 }, { from: 46, rate: 0.4667 }, { from: 51, rate: 0.5111 }, { from: 56, rate: 0.5555 }, { from: 61, rate: 0.6222 }, { from: 66, rate: 0.7112 }, { from: 71, rate: 0.7777 }, { from: 76, rate: 0.8667 }, { from: 81, rate: 0.9556 }, { from: 86, rate: 1.0333 }, { from: 91, rate: 1.1111 }, { from: 96, rate: 1.1806 }],
+        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.56 }, { from: 30, rate: 0.5625 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.55 }, { from: 41, rate: 0.55 }, { from: 46, rate: 0.55 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.625 }, { from: 61, rate: 0.625 }, { from: 66, rate: 0.675 }, { from: 71, rate: 0.675 }, { from: 76, rate: 0.725 }, { from: 81, rate: 0.725 }, { from: 86, rate: 0.75 }, { from: 91, rate: 0.775 }, { from: 96, rate: 0.7812 }],
+        defense: [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.68 }, { from: 30, rate: 0.71 }, { from: 31, rate: 0.68 }, { from: 36, rate: 0.68 }, { from: 41, rate: 0.68 }, { from: 46, rate: 0.72 }, { from: 51, rate: 0.72 }, { from: 56, rate: 0.76 }, { from: 61, rate: 0.8 }, { from: 66, rate: 0.84 }, { from: 71, rate: 0.84 }, { from: 76, rate: 0.88 }, { from: 81, rate: 0.92 }, { from: 86, rate: 0.92 }, { from: 91, rate: 0.96 }, { from: 96, rate: 1.0 }],
+        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.56 }, { from: 26, rate: 0.68 }, { from: 30, rate: 0.6586 }, { from: 31, rate: 0.5429 }, { from: 36, rate: 0.4571 }, { from: 41, rate: 0.4571 }, { from: 46, rate: 0.5143 }, { from: 51, rate: 0.5143 }, { from: 56, rate: 0.5429 }, { from: 61, rate: 0.5428 }, { from: 66, rate: 0.5715 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.6285 }, { from: 86, rate: 0.6572 }, { from: 91, rate: 0.6857 }, { from: 96, rate: 0.6785 }],
+        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.64 }, { from: 30, rate: 0.645 }, { from: 31, rate: 0.6 }, { from: 36, rate: 0.6 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.7 }, { from: 51, rate: 0.8 }, { from: 56, rate: 0.8 }, { from: 61, rate: 0.95 }, { from: 66, rate: 1.05 }, { from: 71, rate: 1.15 }, { from: 76, rate: 1.3 }, { from: 81, rate: 1.4 }, { from: 86, rate: 1.55 }, { from: 91, rate: 1.65 }, { from: 96, rate: 1.75 }]
       },
       description: "闇属性。底に溜まった闇が形を持ったもの。一体では頼りないが、群れで湧く。光に弱い。",
       baseHp: 18,
@@ -1355,14 +1375,15 @@
       // 目を持たず、植物なので眠らない。ただし毒は素通りする
       statusResist: { poison: 0, paralysis: 0, sleep: 10, seal: 0,
                       blind: 7, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.26 }, { from: 31, rate: 0.28 }, { from: 41, rate: 0.475 }, { from: 51, rate: 0.62 }, { from: 61, rate: 0.52 }],
-        attack:  [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.19 }, { from: 31, rate: 0.20 }, { from: 41, rate: 0.36 }, { from: 51, rate: 0.60 }, { from: 61, rate: 0.58 }],
-        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.28 }, { from: 31, rate: 0.31 }, { from: 41, rate: 0.52 }, { from: 51, rate: 0.74 }, { from: 61, rate: 0.74 }],
-        speed:   [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.27 }, { from: 31, rate: 0.27 }, { from: 41, rate: 0.45 }, { from: 51, rate: 0.63 }, { from: 61, rate: 0.60 }],
-        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.35 }, { from: 31, rate: 0.37 }, { from: 41, rate: 1.16 }, { from: 51, rate: 1.60 }, { from: 61, rate: 1.56 }]
+        hp:      [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.26 }, { from: 30, rate: 0.2465 }, { from: 31, rate: 0.313 }, { from: 36, rate: 0.3653 }, { from: 41, rate: 0.4087 }, { from: 46, rate: 0.4434 }, { from: 51, rate: 0.4783 }, { from: 56, rate: 0.5304 }, { from: 61, rate: 0.5826 }, { from: 66, rate: 0.6609 }, { from: 71, rate: 0.7391 }, { from: 76, rate: 0.8174 }, { from: 81, rate: 0.8957 }, { from: 86, rate: 0.9739 }, { from: 91, rate: 1.0435 }, { from: 96, rate: 1.1195 }],
+        attack:  [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.19 }, { from: 30, rate: 0.19 }, { from: 31, rate: 0.32 }, { from: 36, rate: 0.36 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.44 }, { from: 61, rate: 0.44 }, { from: 66, rate: 0.48 }, { from: 71, rate: 0.48 }, { from: 76, rate: 0.48 }, { from: 81, rate: 0.52 }, { from: 86, rate: 0.52 }, { from: 91, rate: 0.56 }, { from: 96, rate: 0.55 }],
+        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.28 }, { from: 30, rate: 0.2771 }, { from: 31, rate: 0.3714 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.4286 }, { from: 46, rate: 0.4857 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.8572 }, { from: 61, rate: 0.9428 }, { from: 66, rate: 0.9429 }, { from: 71, rate: 0.9143 }, { from: 76, rate: 0.7143 }, { from: 81, rate: 0.4857 }, { from: 86, rate: 0.4 }, { from: 91, rate: 0.3714 }, { from: 96, rate: 0.3214 }],
+        speed:   [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.245 }, { from: 31, rate: 0.35 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.45 }, { from: 46, rate: 0.45 }, { from: 51, rate: 0.45 }, { from: 56, rate: 0.5 }, { from: 61, rate: 0.5 }, { from: 66, rate: 0.55 }, { from: 71, rate: 0.5 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.55 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.6 }, { from: 96, rate: 0.625 }],
+        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.35 }, { from: 30, rate: 0.3433 }, { from: 31, rate: 0.6333 }, { from: 36, rate: 0.8334 }, { from: 41, rate: 0.8666 }, { from: 46, rate: 0.9 }, { from: 51, rate: 1.2334 }, { from: 56, rate: 1.7 }, { from: 61, rate: 1.8666 }, { from: 66, rate: 1.9 }, { from: 71, rate: 1.7667 }, { from: 76, rate: 1.4 }, { from: 81, rate: 1.0 }, { from: 86, rate: 0.8 }, { from: 91, rate: 0.7 }, { from: 96, rate: 0.6667 }]
       },
       description: "闇属性。闇の底で根を張る蔦。絡みつかれると、少しずつ力を吸われる。足元に注意すること。火に弱い。",
       baseHp: 23,
@@ -1446,18 +1467,20 @@
       statusResist: { poison: 0, paralysis: 10, sleep: 0, seal: 2,
                       blind: 0, curse: 0, instantDeath: 0 },
       // 仲間にする価値を持たせたいので、上限は高めにしてある
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 64/41/16/59/24・Lv30 84/52/21/81/43・Lv40 148/87/42/118/86・Lv50 240/128/87/170/178・Lv60 341/243/102/229/289・Lv70 399/330/134/319/354（HP/攻/防/速/PP）に
       //   ちょうどなるよう、HP・攻撃・防御・素早さ の成長率を逆算した。Lv25 で違う能力は Lv22 から変えた（第一章の Lv21 までは前のまま）
       //   そのあと作者の指定（11-13）：攻撃を Lv51 から少し下げて Lv60 236・Lv70 318（Lv50 までは表のまま）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
+      // v1.8.3（2026-12-02）：HP・攻・速・PPは、中盤が強すぎたので型の形を3割だけ「普通」に寄せた（作者「すこしだけ」。Lv29・Lv99 は同じ）
       growthRate: {
-        hp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.25 }, { from: 35, rate: 0.50 }, { from: 45, rate: 0.63 }, { from: 61, rate: 0.36 }],
+        hp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.3338 }, { from: 31, rate: 0.575 }, { from: 36, rate: 0.7375 }, { from: 41, rate: 0.7625 }, { from: 46, rate: 0.75 }, { from: 51, rate: 0.75 }, { from: 56, rate: 0.725 }, { from: 61, rate: 0.6875 }, { from: 66, rate: 0.675 }, { from: 71, rate: 0.6375 }, { from: 76, rate: 0.6375 }, { from: 81, rate: 0.6125 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.5875 }, { from: 96, rate: 0.5625 }],
         // Lv51 から +0.66（2026-10-20 作者の判断。上限で攻撃300。前は 45:0.65・61:0.30 で194）
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.28 }, { from: 31, rate: 0.43 }, { from: 41, rate: 0.52 }, { from: 51, rate: 1.35 }, { from: 61, rate: 1.02 }],
-        defense: [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.45 }, { from: 31, rate: 0.52 }, { from: 41, rate: 1.12 }, { from: 51, rate: 0.38 }, { from: 61, rate: 0.80 }],
-        speed:   [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.27 }, { from: 26, rate: 0.37 }, { from: 31, rate: 0.31 }, { from: 41, rate: 0.43 }, { from: 51, rate: 0.49 }, { from: 61, rate: 0.75 }],
-        pp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.75 }, { from: 40, rate: 1.80 }, { from: 50, rate: 2.22 }, { from: 61, rate: 1.30 }]
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.28 }, { from: 30, rate: 0.3775 }, { from: 31, rate: 0.55 }, { from: 36, rate: 0.8 }, { from: 41, rate: 0.9 }, { from: 46, rate: 0.9 }, { from: 51, rate: 0.775 }, { from: 56, rate: 0.55 }, { from: 61, rate: 0.525 }, { from: 66, rate: 0.55 }, { from: 71, rate: 0.7 }, { from: 76, rate: 0.925 }, { from: 81, rate: 0.95 }, { from: 86, rate: 0.95 }, { from: 91, rate: 0.8 }, { from: 96, rate: 0.6875 }],
+        defense: [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.365 }, { from: 31, rate: 0.45 }, { from: 36, rate: 0.5 }, { from: 41, rate: 0.55 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.65 }, { from: 66, rate: 0.7 }, { from: 71, rate: 0.65 }, { from: 76, rate: 0.75 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.8 }, { from: 91, rate: 0.75 }, { from: 96, rate: 0.8125 }],
+        speed:   [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.27 }, { from: 26, rate: 0.37 }, { from: 30, rate: 0.3617 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.6 }, { from: 41, rate: 0.5833 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.5667 }, { from: 61, rate: 0.55 }, { from: 66, rate: 0.5333 }, { from: 71, rate: 0.5 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.4834 }, { from: 86, rate: 0.4833 }, { from: 91, rate: 0.45 }, { from: 96, rate: 0.4583 }],
+        pp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.75 }, { from: 30, rate: 0.73 }, { from: 31, rate: 1.08 }, { from: 36, rate: 1.44 }, { from: 41, rate: 1.56 }, { from: 46, rate: 1.56 }, { from: 51, rate: 1.32 }, { from: 56, rate: 0.96 }, { from: 61, rate: 0.96 }, { from: 66, rate: 0.92 }, { from: 71, rate: 1.2 }, { from: 76, rate: 1.6 }, { from: 81, rate: 1.68 }, { from: 86, rate: 1.64 }, { from: 91, rate: 1.4 }, { from: 96, rate: 1.2 }]
       },
       description: "雷属性。小さな体に電気をためこんだ虫。触れると弾ける。素手で触らないこと。地に弱い。",
       baseHp: 16,
@@ -1516,7 +1539,8 @@
         trust: "水たまりのふりをして、踏まれるのを待つ遊びが好きだ。",
         bond:  "重い水の腕は、今は仲間を守るために振り上げられる。"
       },
-      bondReward: { effects: [ { type: "statMultiplier", stat: "attack", value: 1.2 } ] },
+      // v1.8.3（2026-12-02）：絆の攻撃 ×1.2 → ×1.15（作者の指定。全員 Lv99 で、絆まで育てると攻撃が3強のフレイミンを大きく超えたため）
+      bondReward: { effects: [ { type: "statMultiplier", stat: "attack", value: 1.15 } ] },
       family: "slimeKind",
       element: "water",
       // 水そのものなので火は通らない。電気を流されるといちばん効く
@@ -1528,17 +1552,18 @@
       //   「電気は通すが、しびれる神経が無い」と読めば通る。意図した組み合わせ
       statusResist: { poison: 3, paralysis: 10, sleep: 0, seal: 0,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 80,   // v1.4.2：70 → 80（作者の指定）
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 87/59/22/17/17・Lv30 111/77/30/22/23・Lv40 162/113/46/31/36・Lv50 242/152/69/43/73・Lv60 322/245/94/59/117・Lv70 394/319/139/93/157・Lv80 474/359/199/167/199（HP/攻/防/速/PP）に
       //   ちょうどなるよう、HP・攻撃・防御・素早さ・PP の成長率を逆算した。Lv25 で違う能力は Lv22 から変えた（第一章の Lv21 までは前のまま）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.30 }, { from: 40, rate: 0.50 }, { from: 61, rate: 0.45 }, { from: 71, rate: 0.50 }],
+        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.30 }, { from: 30, rate: 0.3288 }, { from: 31, rate: 0.3875 }, { from: 36, rate: 0.4375 }, { from: 41, rate: 0.4875 }, { from: 46, rate: 0.5375 }, { from: 51, rate: 0.5875 }, { from: 56, rate: 0.6375 }, { from: 61, rate: 0.7125 }, { from: 66, rate: 0.8125 }, { from: 71, rate: 0.9 }, { from: 76, rate: 0.9875 }, { from: 81, rate: 1.0875 }, { from: 86, rate: 1.175 }, { from: 91, rate: 1.275 }, { from: 96, rate: 1.3594 }],
         // Lv51 から +0.22（2026-10-20 作者の判断。上限で攻撃319。前は 50:0.55・61:0.40 で266）
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.30 }, { from: 50, rate: 0.55 }, { from: 51, rate: 0.77 }, { from: 61, rate: 0.62 }, { from: 71, rate: 0.33 }],
-        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.31 }, { from: 40, rate: 0.45 }, { from: 55, rate: 0.55 }, { from: 63, rate: 0.99 }, { from: 71, rate: 1.20 }],
-        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.15 }, { from: 40, rate: 0.20 }, { from: 55, rate: 0.30 }, { from: 61, rate: 0.57 }, { from: 71, rate: 1.23 }],
-        pp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.27 }, { from: 40, rate: 0.90 }, { from: 50, rate: 1.10 }, { from: 61, rate: 1.00 }, { from: 71, rate: 1.05 }]
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.30 }, { from: 30, rate: 0.2783 }, { from: 31, rate: 0.3667 }, { from: 36, rate: 0.4333 }, { from: 41, rate: 0.4333 }, { from: 46, rate: 0.4667 }, { from: 51, rate: 0.4833 }, { from: 56, rate: 0.5 }, { from: 61, rate: 0.5167 }, { from: 66, rate: 0.55 }, { from: 71, rate: 0.55 }, { from: 76, rate: 0.5667 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.6333 }, { from: 96, rate: 0.6458 }],
+        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.31 }, { from: 30, rate: 0.33 }, { from: 31, rate: 0.56 }, { from: 36, rate: 0.64 }, { from: 41, rate: 0.68 }, { from: 46, rate: 0.68 }, { from: 51, rate: 0.72 }, { from: 56, rate: 0.76 }, { from: 61, rate: 0.76 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.84 }, { from: 76, rate: 0.84 }, { from: 81, rate: 0.88 }, { from: 86, rate: 0.92 }, { from: 91, rate: 0.96 }, { from: 96, rate: 0.95 }],
+        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.15 }, { from: 30, rate: 0.3267 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.7333 }, { from: 41, rate: 0.7 }, { from: 46, rate: 0.7334 }, { from: 51, rate: 0.7 }, { from: 56, rate: 0.6333 }, { from: 61, rate: 0.6333 }, { from: 66, rate: 0.5667 }, { from: 71, rate: 0.5333 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.4667 }, { from: 86, rate: 0.4667 }, { from: 91, rate: 0.4333 }, { from: 96, rate: 0.375 }],
+        pp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.305 }, { from: 31, rate: 0.65 }, { from: 36, rate: 0.8 }, { from: 41, rate: 0.85 }, { from: 46, rate: 0.9 }, { from: 51, rate: 0.95 }, { from: 56, rate: 0.95 }, { from: 61, rate: 1.0 }, { from: 66, rate: 1.05 }, { from: 71, rate: 1.05 }, { from: 76, rate: 1.15 }, { from: 81, rate: 1.1 }, { from: 86, rate: 1.2 }, { from: 91, rate: 1.2 }, { from: 96, rate: 1.25 }]
       },
       description: "水属性。底の水が集まって形を取ったもの。重い水の塊で叩き潰してくる。水たまりに見えても踏まないこと。雷に弱い。",
       // 攻撃特化。壁役ではないので、HP・防御・PPは低く抑えてある。
@@ -1623,19 +1648,20 @@
       statusResist: { poison: 5, paralysis: 10, sleep: 0, seal: 5,
                       blind: 3, curse: 0, instantDeath: 7 },
       // 上限99の3種より低いのは、そちらが「長く付き合う枠」で格とは別軸だから
-      maxLevel: 75,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 基礎値は在来種の目安内に収め、格は成長率の配分と耐性で出している
       // 成長率（v1.4.2・2026-11-13 作者の表で下方修正。個体値0・素直で
       //   Lv25 128/61/58/39/28・Lv30 150/76/64/44/35・Lv40 231/102/89/70/56・Lv50 330/153/137/101/79・
       //   Lv60 453/218/189/136/103・Lv75 571/309/244/164/134（HP/攻/防/速/PP）にちょうどなるよう逆算した。
       //   HP・攻撃・防御・素早さは Lv25 まで前のまま。PP は Lv25 で 28 にするため Lv1 から下げた。
       //   PP は作者の表のまま（全種の「Lv40 から PP の伸び2倍」は入れない。作者の指定）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.25 }, { from: 26, rate: 0.17 }, { from: 31, rate: 0.312 }, { from: 41, rate: 0.38 }, { from: 51, rate: 0.474 }, { from: 61, rate: 0.303 }],
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 26, rate: 0.24 }, { from: 31, rate: 0.22 }, { from: 41, rate: 0.42 }, { from: 51, rate: 0.545 }, { from: 61, rate: 0.505 }],
-        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.20 }, { from: 26, rate: 0.10 }, { from: 31, rate: 0.21 }, { from: 41, rate: 0.40 }, { from: 51, rate: 0.43 }, { from: 61, rate: 0.306 }],
-        speed:   [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.20 }, { from: 26, rate: 0.10 }, { from: 31, rate: 0.26 }, { from: 41, rate: 0.31 }, { from: 51, rate: 0.35 }, { from: 61, rate: 0.186 }],
-        pp:      [{ from: 1, rate: 0.107 }, { from: 26, rate: 0.17 }, { from: 31, rate: 0.26 }, { from: 41, rate: 0.29 }, { from: 51, rate: 0.30 }, { from: 61, rate: 0.26 }]
+        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.25 }, { from: 26, rate: 0.17 }, { from: 30, rate: 0.2169 }, { from: 31, rate: 0.3769 }, { from: 36, rate: 0.477 }, { from: 41, rate: 0.5 }, { from: 46, rate: 0.523 }, { from: 51, rate: 0.5462 }, { from: 56, rate: 0.5615 }, { from: 61, rate: 0.5846 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.6231 }, { from: 76, rate: 0.6462 }, { from: 81, rate: 0.6615 }, { from: 86, rate: 0.6846 }, { from: 91, rate: 0.7077 }, { from: 96, rate: 0.7212 }],
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 26, rate: 0.24 }, { from: 30, rate: 0.255 }, { from: 31, rate: 0.3 }, { from: 36, rate: 0.35 }, { from: 41, rate: 0.3667 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.5166 }, { from: 56, rate: 0.7167 }, { from: 61, rate: 0.8 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.7667 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.4166 }, { from: 86, rate: 0.3334 }, { from: 91, rate: 0.3166 }, { from: 96, rate: 0.2709 }],
+        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.20 }, { from: 26, rate: 0.10 }, { from: 30, rate: 0.095 }, { from: 31, rate: 0.25 }, { from: 36, rate: 0.3167 }, { from: 41, rate: 0.3333 }, { from: 46, rate: 0.35 }, { from: 51, rate: 0.3667 }, { from: 56, rate: 0.3833 }, { from: 61, rate: 0.4 }, { from: 66, rate: 0.4 }, { from: 71, rate: 0.4167 }, { from: 76, rate: 0.4333 }, { from: 81, rate: 0.45 }, { from: 86, rate: 0.4667 }, { from: 91, rate: 0.4833 }, { from: 96, rate: 0.4792 }],
+        speed:   [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.20 }, { from: 26, rate: 0.10 }, { from: 30, rate: 0.09 }, { from: 31, rate: 0.22 }, { from: 36, rate: 0.26 }, { from: 41, rate: 0.28 }, { from: 46, rate: 0.3 }, { from: 51, rate: 0.3 }, { from: 56, rate: 0.32 }, { from: 61, rate: 0.32 }, { from: 66, rate: 0.34 }, { from: 71, rate: 0.34 }, { from: 76, rate: 0.36 }, { from: 81, rate: 0.38 }, { from: 86, rate: 0.38 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.4 }],
+        pp:      [{ from: 1, rate: 0.107 }, { from: 26, rate: 0.17 }, { from: 30, rate: 0.1895 }, { from: 31, rate: 0.3 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.45 }, { from: 46, rate: 0.425 }, { from: 51, rate: 0.35 }, { from: 56, rate: 0.2 }, { from: 61, rate: 0.2 }, { from: 66, rate: 0.2 }, { from: 71, rate: 0.275 }, { from: 76, rate: 0.425 }, { from: 81, rate: 0.425 }, { from: 86, rate: 0.425 }, { from: 91, rate: 0.35 }, { from: 96, rate: 0.25 }]
       },
       description: "闇属性。揺籃の穴にいるはずのない竜。鱗は光を通さず吐く息は闇そのもの。勝てる相手とは思えない。見かけたら逃げること。光に弱い。",
       baseHp: 26,
@@ -1745,14 +1771,15 @@
       // 自分が毒を使う側なので毒は完全に効かない。羽音で眠らないが、体は脆い
       statusResist: { poison: 10, paralysis: 0, sleep: 0, seal: 2,
                       blind: 2, curse: 6, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.32 }, { from: 31, rate: 0.335 }, { from: 41, rate: 0.455 }, { from: 51, rate: 0.51 }, { from: 61, rate: 0.265 }],
-        attack:  [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.57 }, { from: 31, rate: 0.59 }, { from: 41, rate: 0.32 }, { from: 51, rate: 0.92 }, { from: 61, rate: 0.65 }],
-        defense: [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.40 }, { from: 31, rate: 0.38 }, { from: 41, rate: 0.54 }, { from: 51, rate: 0.72 }, { from: 61, rate: 0.38 }],
-        speed:   [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.15 }, { from: 31, rate: 0.29 }, { from: 41, rate: 0.50 }, { from: 51, rate: 0.67 }, { from: 61, rate: 0.85 }],
-        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.42 }, { from: 31, rate: 0.40 }, { from: 41, rate: 1.00 }, { from: 51, rate: 1.08 }, { from: 61, rate: 0.68 }]
+        hp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.32 }, { from: 30, rate: 0.3806 }, { from: 31, rate: 0.5529 }, { from: 36, rate: 0.7059 }, { from: 41, rate: 0.6941 }, { from: 46, rate: 0.7059 }, { from: 51, rate: 0.6706 }, { from: 56, rate: 0.6353 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.5529 }, { from: 71, rate: 0.5177 }, { from: 76, rate: 0.4941 }, { from: 81, rate: 0.4706 }, { from: 86, rate: 0.4353 }, { from: 91, rate: 0.4118 }, { from: 96, rate: 0.3823 }],
+        attack:  [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.57 }, { from: 30, rate: 0.5725 }, { from: 31, rate: 0.55 }, { from: 36, rate: 0.525 }, { from: 41, rate: 0.55 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.65 }, { from: 66, rate: 0.675 }, { from: 71, rate: 0.675 }, { from: 76, rate: 0.725 }, { from: 81, rate: 0.725 }, { from: 86, rate: 0.75 }, { from: 91, rate: 0.775 }, { from: 96, rate: 0.8125 }],
+        defense: [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.37 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.44 }, { from: 51, rate: 0.48 }, { from: 56, rate: 0.48 }, { from: 61, rate: 0.48 }, { from: 66, rate: 0.48 }, { from: 71, rate: 0.52 }, { from: 76, rate: 0.56 }, { from: 81, rate: 0.56 }, { from: 86, rate: 0.56 }, { from: 91, rate: 0.6 }, { from: 96, rate: 0.6 }],
+        speed:   [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.15 }, { from: 30, rate: 0.215 }, { from: 31, rate: 0.5333 }, { from: 36, rate: 0.75 }, { from: 41, rate: 0.7334 }, { from: 46, rate: 0.75 }, { from: 51, rate: 0.7166 }, { from: 56, rate: 0.6667 }, { from: 61, rate: 0.6333 }, { from: 66, rate: 0.5834 }, { from: 71, rate: 0.55 }, { from: 76, rate: 0.5333 }, { from: 81, rate: 0.4833 }, { from: 86, rate: 0.4667 }, { from: 91, rate: 0.4333 }, { from: 96, rate: 0.4167 }],
+        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.42 }, { from: 30, rate: 0.44 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.44 }, { from: 41, rate: 0.48 }, { from: 46, rate: 0.52 }, { from: 51, rate: 0.56 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.68 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.84 }, { from: 76, rate: 0.96 }, { from: 81, rate: 1.08 }, { from: 86, rate: 1.12 }, { from: 91, rate: 1.24 }, { from: 96, rate: 1.3 }]
       },
       description: "闇属性。毒沼の上を群れで飛ぶ蜂。刺された傷より、あとに残る毒のほうが長く効く。解毒草を持って入ること。光に弱い。",
       baseHp: 17,
@@ -1809,7 +1836,7 @@
       },
       bondReward: { effects: [
         { type: "resistBonus", element: "thunder", value: 3 },
-        { type: "statMultiplier", stat: "defense", value: 1.3 }
+        { type: "statMultiplier", stat: "defense", value: 1.18 }   // v1.8.3（2026-12-02）：×1.3 → ×1.18（作者の指定。絆まで育てると防御がほかを大きく超えていたため）
       ] },
       family: "beastKind",
       element: "earth",
@@ -1818,14 +1845,15 @@
       // 甲羅に覆われているので毒と麻痺が通りにくい。ただし呪いと即死には無防備
       statusResist: { poison: 8, paralysis: 0, sleep: 0, seal: 5,
                       blind: 5, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.29 }, { from: 31, rate: 0.305 }, { from: 41, rate: 0.43 }, { from: 51, rate: 0.43 }, { from: 61, rate: 0.335 }],
-        attack:  [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.24 }, { from: 31, rate: 0.27 }, { from: 41, rate: 0.35 }, { from: 51, rate: 0.35 }, { from: 61, rate: 0.35 }],
-        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.29 }, { from: 31, rate: 0.40 }, { from: 41, rate: 0.67 }, { from: 51, rate: 0.63 }, { from: 61, rate: 0.51 }],
-        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.22 }, { from: 31, rate: 0.20 }, { from: 41, rate: 0.20 }, { from: 51, rate: 0.23 }, { from: 61, rate: 0.14 }],
-        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.26 }, { from: 31, rate: 0.28 }, { from: 41, rate: 1.04 }, { from: 51, rate: 0.60 }, { from: 61, rate: 0.52 }]
+        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.29 }, { from: 30, rate: 0.27 }, { from: 31, rate: 0.288 }, { from: 36, rate: 0.312 }, { from: 41, rate: 0.344 }, { from: 46, rate: 0.376 }, { from: 51, rate: 0.416 }, { from: 56, rate: 0.448 }, { from: 61, rate: 0.504 }, { from: 66, rate: 0.56 }, { from: 71, rate: 0.632 }, { from: 76, rate: 0.704 }, { from: 81, rate: 0.76 }, { from: 86, rate: 0.832 }, { from: 91, rate: 0.896 }, { from: 96, rate: 0.95 }],
+        attack:  [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.24 }, { from: 30, rate: 0.2267 }, { from: 31, rate: 0.2667 }, { from: 36, rate: 0.3 }, { from: 41, rate: 0.3333 }, { from: 46, rate: 0.3333 }, { from: 51, rate: 0.3667 }, { from: 56, rate: 0.3667 }, { from: 61, rate: 0.3666 }, { from: 66, rate: 0.4 }, { from: 71, rate: 0.4 }, { from: 76, rate: 0.4334 }, { from: 81, rate: 0.4333 }, { from: 86, rate: 0.4333 }, { from: 91, rate: 0.4667 }, { from: 96, rate: 0.4583 }],
+        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.29 }, { from: 30, rate: 0.29 }, { from: 31, rate: 0.36 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.44 }, { from: 46, rate: 0.46 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.86 }, { from: 61, rate: 0.92 }, { from: 66, rate: 0.94 }, { from: 71, rate: 0.9 }, { from: 76, rate: 0.7 }, { from: 81, rate: 0.48 }, { from: 86, rate: 0.4 }, { from: 91, rate: 0.36 }, { from: 96, rate: 0.325 }],
+        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.22 }, { from: 30, rate: 0.2267 }, { from: 31, rate: 0.2 }, { from: 36, rate: 0.2 }, { from: 41, rate: 0.1333 }, { from: 46, rate: 0.2 }, { from: 51, rate: 0.2 }, { from: 56, rate: 0.2 }, { from: 61, rate: 0.2 }, { from: 66, rate: 0.2 }, { from: 71, rate: 0.2 }, { from: 76, rate: 0.2 }, { from: 81, rate: 0.2667 }, { from: 86, rate: 0.2 }, { from: 91, rate: 0.2667 }, { from: 96, rate: 0.2499 }],
+        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.26 }, { from: 30, rate: 0.24 }, { from: 31, rate: 0.28 }, { from: 36, rate: 0.36 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.44 }, { from: 51, rate: 0.48 }, { from: 56, rate: 0.52 }, { from: 61, rate: 0.56 }, { from: 66, rate: 0.64 }, { from: 71, rate: 0.76 }, { from: 76, rate: 0.8 }, { from: 81, rate: 0.88 }, { from: 86, rate: 0.92 }, { from: 91, rate: 1.04 }, { from: 96, rate: 1.1 }]
       },
       description: "地属性。沼底の泥をかぶった亀。甲羅に溜めた泥から、たえず毒の息を漏らしている。風下に立たないこと。雷に弱い。",
       baseHp: 25,
@@ -1885,15 +1913,16 @@
       //   毒だけで押す戦い方に、この階で一度ブレーキをかける相手
       statusResist: { poison: 8, paralysis: 0, sleep: 0, seal: 0,
                       blind: 0, curse: 5, instantDeath: 10 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.20 }, { from: 40, rate: 0.30 }, { from: 55, rate: 0.40 }, { from: 65, rate: 0.30 }],
+        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.20 }, { from: 30, rate: 0.245 }, { from: 31, rate: 0.46 }, { from: 36, rate: 0.6 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.58 }, { from: 56, rate: 0.54 }, { from: 61, rate: 0.51 }, { from: 66, rate: 0.47 }, { from: 71, rate: 0.45 }, { from: 76, rate: 0.42 }, { from: 81, rate: 0.4 }, { from: 86, rate: 0.38 }, { from: 91, rate: 0.35 }, { from: 96, rate: 0.325 }],
         // Lv51 から +0.37（2026-10-20 作者の判断。上限で攻撃300。前は 54:0.88・61:0.35 で219）
-        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.20 }, { from: 51, rate: 0.57 }, { from: 54, rate: 1.25 }, { from: 61, rate: 0.72 }],
-        defense: [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.33 }, { from: 44, rate: 0.44 }, { from: 50, rate: 0.50 }],
-        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.15 }, { from: 40, rate: 0.30 }, { from: 50, rate: 0.40 }, { from: 61, rate: 0.35 }],
-        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.30 }, { from: 40, rate: 1.00 }, { from: 50, rate: 1.50 }, { from: 61, rate: 1.20 }]
+        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.20 }, { from: 30, rate: 0.2318 }, { from: 31, rate: 0.3455 }, { from: 36, rate: 0.3818 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4363 }, { from: 51, rate: 0.5637 }, { from: 56, rate: 0.8 }, { from: 61, rate: 0.8727 }, { from: 66, rate: 0.8909 }, { from: 71, rate: 0.8364 }, { from: 76, rate: 0.6545 }, { from: 81, rate: 0.4727 }, { from: 86, rate: 0.3637 }, { from: 91, rate: 0.3454 }, { from: 96, rate: 0.2955 }],
+        defense: [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.33 }, { from: 30, rate: 0.2767 }, { from: 31, rate: 0.4667 }, { from: 36, rate: 0.5666 }, { from: 41, rate: 0.5667 }, { from: 46, rate: 0.5333 }, { from: 51, rate: 0.5334 }, { from: 56, rate: 0.5 }, { from: 61, rate: 0.4666 }, { from: 66, rate: 0.4334 }, { from: 71, rate: 0.4333 }, { from: 76, rate: 0.4 }, { from: 81, rate: 0.3667 }, { from: 86, rate: 0.3333 }, { from: 91, rate: 0.3333 }, { from: 96, rate: 0.2917 }],
+        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.15 }, { from: 30, rate: 0.1975 }, { from: 31, rate: 0.275 }, { from: 36, rate: 0.275 }, { from: 41, rate: 0.3 }, { from: 46, rate: 0.3 }, { from: 51, rate: 0.325 }, { from: 56, rate: 0.325 }, { from: 61, rate: 0.325 }, { from: 66, rate: 0.375 }, { from: 71, rate: 0.35 }, { from: 76, rate: 0.375 }, { from: 81, rate: 0.4 }, { from: 86, rate: 0.4 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.4375 }],
+        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.30 }, { from: 30, rate: 0.2643 }, { from: 31, rate: 0.4286 }, { from: 36, rate: 0.5143 }, { from: 41, rate: 0.5714 }, { from: 46, rate: 0.6571 }, { from: 51, rate: 0.6857 }, { from: 56, rate: 0.7429 }, { from: 61, rate: 0.8286 }, { from: 66, rate: 0.9714 }, { from: 71, rate: 1.0571 }, { from: 76, rate: 1.1429 }, { from: 81, rate: 1.2857 }, { from: 86, rate: 1.4 }, { from: 91, rate: 1.4857 }, { from: 96, rate: 1.6072 }]
       },
       description: "闇属性。沼に沈んだ骨が、泥に浮いたまま動いている。眼窩の奥だけが青く光る。長く見ていたいものではない。光に弱い。",
       baseHp: 20,
@@ -1966,17 +1995,18 @@
       // 大きく鈍いので麻痺・眠りは意外と通る
       statusResist: { poison: 10, paralysis: 0, sleep: 0, seal: 10,
                       blind: 0, curse: 0, instantDeath: 9 },
-      maxLevel: 80,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（α-10・作者が決めたもの。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは α-9 と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
         // HP は 2026-11-03 に下げた（作者「HP役のまま、2位との差を約5%に」）。Lv30 200・Lv50 380・Lv70 610・Lv80 690 にちょうどなる値。
         // 区切りはそのまま。Lv24 までは変えていないので、主のとき（Lv21）の HP531 は変わらない
-        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.257 }, { from: 40, rate: 0.335 }, { from: 55, rate: 0.473 }, { from: 65, rate: 0.267 }],
+        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.257 }, { from: 30, rate: 0.2917 }, { from: 31, rate: 0.44 }, { from: 36, rate: 0.6267 }, { from: 41, rate: 0.7 }, { from: 46, rate: 0.7 }, { from: 51, rate: 0.5533 }, { from: 56, rate: 0.3333 }, { from: 61, rate: 0.3067 }, { from: 66, rate: 0.3067 }, { from: 71, rate: 0.4533 }, { from: 76, rate: 0.6667 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.68 }, { from: 91, rate: 0.54 }, { from: 96, rate: 0.4 }],
         // Lv51 から +0.15（2026-10-20 作者の判断。上限で攻撃321。前は 45:0.55・55:0.30 で271）
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 35, rate: 0.40 }, { from: 45, rate: 0.55 }, { from: 51, rate: 0.70 }, { from: 55, rate: 0.45 }],
-        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.30 }, { from: 40, rate: 0.25 }, { from: 50, rate: 0.45 }, { from: 61, rate: 0.35 }],
-        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.25 }, { from: 50, rate: 0.40 }, { from: 61, rate: 0.20 }],
-        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.20 }, { from: 40, rate: 0.60 }, { from: 50, rate: 0.90 }, { from: 61, rate: 0.50 }, { from: 75, rate: 1.50 }]
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.2491 }, { from: 31, rate: 0.2727 }, { from: 36, rate: 0.3091 }, { from: 41, rate: 0.3455 }, { from: 46, rate: 0.3636 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.4364 }, { from: 61, rate: 0.4909 }, { from: 66, rate: 0.5454 }, { from: 71, rate: 0.6182 }, { from: 76, rate: 0.6909 }, { from: 81, rate: 0.7455 }, { from: 86, rate: 0.8 }, { from: 91, rate: 0.8727 }, { from: 96, rate: 0.9318 }],
+        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.30 }, { from: 30, rate: 0.3425 }, { from: 31, rate: 0.375 }, { from: 36, rate: 0.35 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.425 }, { from: 56, rate: 0.425 }, { from: 61, rate: 0.45 }, { from: 66, rate: 0.475 }, { from: 71, rate: 0.475 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.5 }, { from: 86, rate: 0.525 }, { from: 91, rate: 0.55 }, { from: 96, rate: 0.5625 }],
+        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.21 }, { from: 31, rate: 0.24 }, { from: 36, rate: 0.24 }, { from: 41, rate: 0.28 }, { from: 46, rate: 0.28 }, { from: 51, rate: 0.28 }, { from: 56, rate: 0.32 }, { from: 61, rate: 0.32 }, { from: 66, rate: 0.32 }, { from: 71, rate: 0.32 }, { from: 76, rate: 0.36 }, { from: 81, rate: 0.36 }, { from: 86, rate: 0.36 }, { from: 91, rate: 0.36 }, { from: 96, rate: 0.4 }],
+        pp:      [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.20 }, { from: 30, rate: 0.2243 }, { from: 31, rate: 0.4571 }, { from: 36, rate: 0.5429 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.6286 }, { from: 51, rate: 0.8285 }, { from: 56, rate: 1.1429 }, { from: 61, rate: 1.2857 }, { from: 66, rate: 1.2572 }, { from: 71, rate: 1.2285 }, { from: 76, rate: 0.9429 }, { from: 81, rate: 0.6857 }, { from: 86, rate: 0.5429 }, { from: 91, rate: 0.4857 }, { from: 96, rate: 0.4285 }]
       },
       description: "水属性。探索者の間では沼の主と呼ばれている。動かずに口だけを開けて待ち、近づいたものを丸ごと呑む。間合いを測ってから近づくこと。雷に弱い。",
       baseHp: 30,
@@ -2046,14 +2076,15 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 0,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.33 }, { from: 31, rate: 0.41 }, { from: 41, rate: 0.43 }, { from: 51, rate: 0.34 }, { from: 61, rate: 0.59 }],
-        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.45 }, { from: 31, rate: 0.47 }, { from: 41, rate: 0.78 }, { from: 51, rate: 0.75 }, { from: 61, rate: 0.52 }],
-        defense: [{ from: 1, rate: 0.22 }, { from: 25, rate: 0.56 }, { from: 31, rate: 0.50 }, { from: 41, rate: 0.67 }, { from: 51, rate: 1.15 }, { from: 61, rate: 1.20 }],
-        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.44 }, { from: 31, rate: 0.44 }, { from: 41, rate: 0.56 }, { from: 51, rate: 0.70 }, { from: 61, rate: 0.37 }],
-        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.43 }, { from: 31, rate: 0.75 }, { from: 41, rate: 0.80 }, { from: 51, rate: 1.56 }, { from: 61, rate: 1.54 }]
+        hp:      [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.33 }, { from: 30, rate: 0.4173 }, { from: 31, rate: 0.6091 }, { from: 36, rate: 0.7818 }, { from: 41, rate: 0.7727 }, { from: 46, rate: 0.7818 }, { from: 51, rate: 0.7455 }, { from: 56, rate: 0.7091 }, { from: 61, rate: 0.6636 }, { from: 66, rate: 0.6182 }, { from: 71, rate: 0.5727 }, { from: 76, rate: 0.5546 }, { from: 81, rate: 0.5182 }, { from: 86, rate: 0.4818 }, { from: 91, rate: 0.4545 }, { from: 96, rate: 0.4319 }],
+        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.45 }, { from: 30, rate: 0.4467 }, { from: 31, rate: 0.5333 }, { from: 36, rate: 0.5334 }, { from: 41, rate: 0.5666 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6334 }, { from: 56, rate: 0.6333 }, { from: 61, rate: 0.6667 }, { from: 66, rate: 0.7 }, { from: 71, rate: 0.7 }, { from: 76, rate: 0.7333 }, { from: 81, rate: 0.7667 }, { from: 86, rate: 0.7666 }, { from: 91, rate: 0.8 }, { from: 96, rate: 0.8334 }],
+        defense: [{ from: 1, rate: 0.22 }, { from: 25, rate: 0.56 }, { from: 30, rate: 0.5567 }, { from: 31, rate: 0.7667 }, { from: 36, rate: 1.0666 }, { from: 41, rate: 1.2 }, { from: 46, rate: 1.1667 }, { from: 51, rate: 0.9667 }, { from: 56, rate: 0.5666 }, { from: 61, rate: 0.5 }, { from: 66, rate: 0.5334 }, { from: 71, rate: 0.7666 }, { from: 76, rate: 1.1334 }, { from: 81, rate: 1.2 }, { from: 86, rate: 1.1333 }, { from: 91, rate: 0.9333 }, { from: 96, rate: 0.6667 }],
+        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.44 }, { from: 30, rate: 0.46 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.4667 }, { from: 46, rate: 0.4666 }, { from: 51, rate: 0.4667 }, { from: 56, rate: 0.5333 }, { from: 61, rate: 0.5334 }, { from: 66, rate: 0.5333 }, { from: 71, rate: 0.5333 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.6 }, { from: 96, rate: 0.6667 }],
+        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.43 }, { from: 30, rate: 0.445 }, { from: 31, rate: 0.75 }, { from: 36, rate: 0.9 }, { from: 41, rate: 0.95 }, { from: 46, rate: 1.0 }, { from: 51, rate: 1.05 }, { from: 56, rate: 1.05 }, { from: 61, rate: 1.1 }, { from: 66, rate: 1.15 }, { from: 71, rate: 1.15 }, { from: 76, rate: 1.25 }, { from: 81, rate: 1.25 }, { from: 86, rate: 1.3 }, { from: 91, rate: 1.3 }, { from: 96, rate: 1.375 }]
       },
       // 図鑑の説明・記録・絆の報酬は、私の案を作者が直して決めたもの（2026-10-13。若葉の洞_図鑑と絆.md）
       description: "地属性。頭に双葉を生やした芋虫。古い皮を脱ぎ捨てるたびに、毒やしびれも一緒に落としてしまう。体は見た目より硬い。火に弱い。",
@@ -2119,15 +2150,16 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 7, seal: 3,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
       // v1.4.2（2026-11-13 作者の指定「全体的に HP を上げる」）：HP の成長率を Lv1 からぜんぶ 1.2 倍（Lv30 130→153・Lv50 251→298・Lv70 389→463）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.564 }, { from: 31, rate: 0.408 }, { from: 41, rate: 0.396 }, { from: 51, rate: 0.462 }, { from: 61, rate: 0.456 }],
-        attack:  [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.36 }, { from: 31, rate: 0.58 }, { from: 41, rate: 0.66 }, { from: 51, rate: 1.12 }, { from: 61, rate: 1.10 }],
-        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.28 }, { from: 31, rate: 0.42 }, { from: 41, rate: 0.48 }, { from: 51, rate: 0.60 }, { from: 61, rate: 0.62 }],
-        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.49 }, { from: 31, rate: 0.72 }, { from: 41, rate: 0.48 }, { from: 51, rate: 0.52 }, { from: 61, rate: 0.50 }],
-        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.68 }, { from: 31, rate: 0.56 }, { from: 41, rate: 1.20 }, { from: 51, rate: 2.24 }, { from: 61, rate: 2.24 }]
+        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.564 }, { from: 30, rate: 0.5678 }, { from: 31, rate: 0.5444 }, { from: 36, rate: 0.5556 }, { from: 41, rate: 0.5778 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6222 }, { from: 56, rate: 0.6556 }, { from: 61, rate: 0.6666 }, { from: 66, rate: 0.7 }, { from: 71, rate: 0.7111 }, { from: 76, rate: 0.7445 }, { from: 81, rate: 0.7666 }, { from: 86, rate: 0.7889 }, { from: 91, rate: 0.8111 }, { from: 96, rate: 0.8334 }],
+        attack:  [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.36 }, { from: 30, rate: 0.34 }, { from: 31, rate: 0.6 }, { from: 36, rate: 0.72 }, { from: 41, rate: 0.76 }, { from: 46, rate: 0.76 }, { from: 51, rate: 0.8 }, { from: 56, rate: 0.84 }, { from: 61, rate: 0.88 }, { from: 66, rate: 0.88 }, { from: 71, rate: 0.92 }, { from: 76, rate: 0.96 }, { from: 81, rate: 1.0 }, { from: 86, rate: 1.0 }, { from: 91, rate: 1.08 }, { from: 96, rate: 1.05 }],
+        defense: [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.28 }, { from: 30, rate: 0.3086 }, { from: 31, rate: 0.3429 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4285 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.8 }, { from: 61, rate: 0.8857 }, { from: 66, rate: 0.8858 }, { from: 71, rate: 0.8571 }, { from: 76, rate: 0.6571 }, { from: 81, rate: 0.4572 }, { from: 86, rate: 0.3714 }, { from: 91, rate: 0.3429 }, { from: 96, rate: 0.3214 }],
+        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.49 }, { from: 30, rate: 0.46 }, { from: 31, rate: 0.44 }, { from: 36, rate: 0.44 }, { from: 41, rate: 0.52 }, { from: 46, rate: 0.48 }, { from: 51, rate: 0.52 }, { from: 56, rate: 0.56 }, { from: 61, rate: 0.56 }, { from: 66, rate: 0.56 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.64 }, { from: 81, rate: 0.64 }, { from: 86, rate: 0.64 }, { from: 91, rate: 0.68 }, { from: 96, rate: 0.7 }],
+        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.68 }, { from: 30, rate: 0.65 }, { from: 31, rate: 0.68 }, { from: 36, rate: 0.8 }, { from: 41, rate: 0.88 }, { from: 46, rate: 0.96 }, { from: 51, rate: 1.08 }, { from: 56, rate: 1.12 }, { from: 61, rate: 1.28 }, { from: 66, rate: 1.44 }, { from: 71, rate: 1.6 }, { from: 76, rate: 1.8 }, { from: 81, rate: 1.96 }, { from: 86, rate: 2.08 }, { from: 91, rate: 2.28 }, { from: 96, rate: 2.45 }]
       },
       // 図鑑の説明・記録・絆の報酬は、私の案を作者が直して決めたもの（2026-10-13。若葉の洞_図鑑と絆.md）
       description: "光属性。ゆらゆらと揺れるつぼみのモンスター。その揺れを眺めていると、まぶたが重くなってくる。傷ついた仲間を治すので、放っておくと戦いが長引く。闇に弱い。",
@@ -2203,16 +2235,17 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 0,
                       blind: 0, curse: 5, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 52/42/22/42/20・Lv30 74/58/29/57/29・Lv40 138/104/45/108/48・Lv50 192/151/99/169/96・Lv60 265/241/140/222/150・Lv70 343/320/204/278/194（HP/攻/防/速/PP）に
       //   ちょうどなるよう、5つとも成長率を逆算した。Lv25 で違う HP は Lv22 から変えた
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.12 }, { from: 22, rate: 0.24 }, { from: 26, rate: 0.37 }, { from: 31, rate: 0.53 }, { from: 41, rate: 0.45 }, { from: 51, rate: 0.61 }, { from: 61, rate: 0.65 }],
+        hp:      [{ from: 1, rate: 0.12 }, { from: 22, rate: 0.24 }, { from: 26, rate: 0.37 }, { from: 30, rate: 0.4517 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.6167 }, { from: 41, rate: 0.65 }, { from: 46, rate: 0.6666 }, { from: 51, rate: 0.7 }, { from: 56, rate: 0.7334 }, { from: 61, rate: 0.75 }, { from: 66, rate: 0.7833 }, { from: 71, rate: 0.8 }, { from: 76, rate: 0.8333 }, { from: 81, rate: 0.85 }, { from: 86, rate: 0.8834 }, { from: 91, rate: 0.9 }, { from: 96, rate: 0.9375 }],
         // Lv51 から +0.26（2026-10-20 作者の判断。上限で攻撃320。前は 51:0.86・61:0.73 で278）
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.40 }, { from: 31, rate: 0.58 }, { from: 51, rate: 1.13 }, { from: 61, rate: 0.99 }],
-        defense: [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.23 }, { from: 31, rate: 0.27 }, { from: 41, rate: 0.90 }, { from: 51, rate: 0.68 }, { from: 61, rate: 1.07 }],
-        speed:   [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.37 }, { from: 31, rate: 0.64 }, { from: 41, rate: 0.77 }, { from: 51, rate: 0.66 }, { from: 61, rate: 0.70 }],
-        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.34 }, { from: 31, rate: 0.38 }, { from: 41, rate: 0.96 }, { from: 51, rate: 1.08 }, { from: 61, rate: 0.89 }]
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.4025 }, { from: 31, rate: 0.475 }, { from: 36, rate: 0.525 }, { from: 41, rate: 0.575 }, { from: 46, rate: 0.575 }, { from: 51, rate: 0.8 }, { from: 56, rate: 1.1 }, { from: 61, rate: 1.225 }, { from: 66, rate: 1.225 }, { from: 71, rate: 1.175 }, { from: 76, rate: 0.9 }, { from: 81, rate: 0.65 }, { from: 86, rate: 0.525 }, { from: 91, rate: 0.45 }, { from: 96, rate: 0.4375 }],
+        defense: [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.23 }, { from: 30, rate: 0.2367 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.5667 }, { from: 41, rate: 0.5333 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.6333 }, { from: 61, rate: 0.6667 }, { from: 66, rate: 0.6667 }, { from: 71, rate: 0.7 }, { from: 76, rate: 0.7333 }, { from: 81, rate: 0.7333 }, { from: 86, rate: 0.7667 }, { from: 91, rate: 0.8 }, { from: 96, rate: 0.7917 }],
+        speed:   [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.37 }, { from: 30, rate: 0.5525 }, { from: 31, rate: 0.75 }, { from: 36, rate: 0.95 }, { from: 41, rate: 0.95 }, { from: 46, rate: 0.95 }, { from: 51, rate: 0.925 }, { from: 56, rate: 0.875 }, { from: 61, rate: 0.8 }, { from: 66, rate: 0.75 }, { from: 71, rate: 0.725 }, { from: 76, rate: 0.675 }, { from: 81, rate: 0.625 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.55 }, { from: 96, rate: 0.5312 }],
+        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.34 }, { from: 30, rate: 0.44 }, { from: 31, rate: 0.48 }, { from: 36, rate: 0.56 }, { from: 41, rate: 0.56 }, { from: 46, rate: 0.64 }, { from: 51, rate: 0.8 }, { from: 56, rate: 1.12 }, { from: 61, rate: 1.28 }, { from: 66, rate: 1.24 }, { from: 71, rate: 1.2 }, { from: 76, rate: 0.92 }, { from: 81, rate: 0.68 }, { from: 86, rate: 0.52 }, { from: 91, rate: 0.48 }, { from: 96, rate: 0.45 }]
       },
       // 図鑑の説明・記録・絆の報酬は、私の案を作者が直して決めたもの（2026-10-13。若葉の洞_図鑑と絆.md）
       description: "風属性。若葉色の羽を持つ小鳥。追い風に乗って飛び、気づいたときには先に嘴を当てられている。起こした風は群れごとなぎ払う。体は軽く脆い。地に弱い。",
@@ -2282,14 +2315,15 @@
       immunities: [],
       statusResist: { poison: 5, paralysis: 0, sleep: 0, seal: 0,
                       blind: 0, curse: 3, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率の段階（作者が決めたもの。2026-10-28 上限70に合わせて Lv25 から先を作り直した。早見表/能力値と成長.txt の「成長率の段階」）。Lv24 までは前と同じ
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.38 }, { from: 31, rate: 0.35 }, { from: 41, rate: 0.47 }, { from: 51, rate: 0.455 }, { from: 61, rate: 0.455 }],
-        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.44 }, { from: 31, rate: 0.41 }, { from: 41, rate: 0.35 }, { from: 51, rate: 0.40 }, { from: 61, rate: 0.39 }],
-        defense: [{ from: 1, rate: 0.19 }, { from: 25, rate: 0.25 }, { from: 31, rate: 0.72 }, { from: 41, rate: 0.54 }, { from: 51, rate: 0.55 }, { from: 61, rate: 0.56 }],
-        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.21 }, { from: 31, rate: 0.20 }, { from: 41, rate: 0.16 }, { from: 51, rate: 0.12 }, { from: 61, rate: 0.12 }],
-        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.64 }, { from: 31, rate: 0.60 }, { from: 41, rate: 1.06 }, { from: 51, rate: 1.30 }, { from: 61, rate: 1.24 }]
+        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.38 }, { from: 30, rate: 0.4463 }, { from: 31, rate: 0.4842 }, { from: 36, rate: 0.579 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.621 }, { from: 51, rate: 0.6421 }, { from: 56, rate: 0.6737 }, { from: 61, rate: 0.6947 }, { from: 66, rate: 0.7158 }, { from: 71, rate: 0.7369 }, { from: 76, rate: 0.7684 }, { from: 81, rate: 0.7895 }, { from: 86, rate: 0.821 }, { from: 91, rate: 0.8421 }, { from: 96, rate: 0.8553 }],
+        attack:  [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.44 }, { from: 30, rate: 0.4125 }, { from: 31, rate: 0.35 }, { from: 36, rate: 0.375 }, { from: 41, rate: 0.375 }, { from: 46, rate: 0.375 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.425 }, { from: 61, rate: 0.45 }, { from: 66, rate: 0.45 }, { from: 71, rate: 0.45 }, { from: 76, rate: 0.475 }, { from: 81, rate: 0.5 }, { from: 86, rate: 0.525 }, { from: 91, rate: 0.525 }, { from: 96, rate: 0.5312 }],
+        defense: [{ from: 1, rate: 0.19 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.23 }, { from: 31, rate: 0.34 }, { from: 36, rate: 0.44 }, { from: 41, rate: 0.44 }, { from: 46, rate: 0.48 }, { from: 51, rate: 0.64 }, { from: 56, rate: 0.88 }, { from: 61, rate: 1.0 }, { from: 66, rate: 0.98 }, { from: 71, rate: 0.92 }, { from: 76, rate: 0.74 }, { from: 81, rate: 0.52 }, { from: 86, rate: 0.42 }, { from: 91, rate: 0.36 }, { from: 96, rate: 0.35 }],
+        speed:   [{ from: 1, rate: 0.08 }, { from: 25, rate: 0.21 }, { from: 30, rate: 0.21 }, { from: 31, rate: 0.16 }, { from: 36, rate: 0.12 }, { from: 41, rate: 0.16 }, { from: 46, rate: 0.16 }, { from: 51, rate: 0.16 }, { from: 56, rate: 0.16 }, { from: 61, rate: 0.16 }, { from: 66, rate: 0.2 }, { from: 71, rate: 0.16 }, { from: 76, rate: 0.2 }, { from: 81, rate: 0.2 }, { from: 86, rate: 0.2 }, { from: 91, rate: 0.2 }, { from: 96, rate: 0.2 }],
+        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.64 }, { from: 30, rate: 0.645 }, { from: 31, rate: 0.7 }, { from: 36, rate: 0.75 }, { from: 41, rate: 0.75 }, { from: 46, rate: 0.85 }, { from: 51, rate: 1.1 }, { from: 56, rate: 1.5 }, { from: 61, rate: 1.7 }, { from: 66, rate: 1.65 }, { from: 71, rate: 1.6 }, { from: 76, rate: 1.25 }, { from: 81, rate: 0.9 }, { from: 86, rate: 0.7 }, { from: 91, rate: 0.65 }, { from: 96, rate: 0.5625 }]
       },
       // 図鑑の説明・記録・絆の報酬は、私の案を作者が直して決めたもの（2026-10-13。若葉の洞_図鑑と絆.md）
       description: "水属性。苔と若草を背負った亀。甲羅はとても硬く、生半可な攻撃は通らない。毒を受けた仲間を治すこともある。闇に弱い。",
@@ -2301,7 +2335,7 @@
       // 作者が決めたもの（2026-10-13）
       bondReward: { effects: [
         { type: "resistBonus", element: "thunder", value: 3 },
-        { type: "statMultiplier", stat: "defense", value: 1.17 }
+        { type: "statMultiplier", stat: "defense", value: 1.12 }   // v1.8.3（2026-12-02）：×1.17 → ×1.12（作者の指定）
       ] },
       baseHp: 19,
       baseAttack: 8,
@@ -2361,14 +2395,15 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 3, seal: 0,
                       blind: 5, curse: 0, instantDeath: 3 },
-      maxLevel: 80,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.27 }, { from: 31, rate: 0.27 }, { from: 41, rate: 0.45 }, { from: 51, rate: 0.86 }, { from: 61, rate: 0.39 }],
+        hp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3418 }, { from: 31, rate: 0.4588 }, { from: 36, rate: 0.553 }, { from: 41, rate: 0.5882 }, { from: 46, rate: 0.6118 }, { from: 51, rate: 0.6235 }, { from: 56, rate: 0.6588 }, { from: 61, rate: 0.6824 }, { from: 66, rate: 0.6941 }, { from: 71, rate: 0.7294 }, { from: 76, rate: 0.7529 }, { from: 81, rate: 0.7647 }, { from: 86, rate: 0.8 }, { from: 91, rate: 0.8236 }, { from: 96, rate: 0.8382 }],
         // Lv51 から +0.36（2026-10-20 作者の判断。上限で攻撃300。前は 51:1.13・61:0.58 で235）
-        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.36 }, { from: 31, rate: 0.38 }, { from: 41, rate: 0.62 }, { from: 51, rate: 1.49 }, { from: 61, rate: 0.94 }],
-        defense: [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.31 }, { from: 31, rate: 0.32 }, { from: 41, rate: 0.52 }, { from: 51, rate: 0.66 }, { from: 61, rate: 0.64 }],
-        speed:   [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.28 }, { from: 31, rate: 0.30 }, { from: 41, rate: 0.49 }, { from: 51, rate: 0.68 }, { from: 61, rate: 0.43 }],
-        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.93 }, { from: 31, rate: 0.92 }, { from: 41, rate: 2.16 }, { from: 51, rate: 0.98 }, { from: 61, rate: 0.98 }]
+        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.36 }, { from: 30, rate: 0.3967 }, { from: 31, rate: 0.6333 }, { from: 36, rate: 0.7667 }, { from: 41, rate: 0.8 }, { from: 46, rate: 0.8667 }, { from: 51, rate: 0.8666 }, { from: 56, rate: 0.9 }, { from: 61, rate: 0.9667 }, { from: 66, rate: 0.9667 }, { from: 71, rate: 1.0 }, { from: 76, rate: 1.0333 }, { from: 81, rate: 1.1 }, { from: 86, rate: 1.1 }, { from: 91, rate: 1.1333 }, { from: 96, rate: 1.1667 }],
+        defense: [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.31 }, { from: 30, rate: 0.3767 }, { from: 31, rate: 0.4667 }, { from: 36, rate: 0.5666 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6334 }, { from: 56, rate: 0.6666 }, { from: 61, rate: 0.7 }, { from: 66, rate: 0.7 }, { from: 71, rate: 0.7334 }, { from: 76, rate: 0.7333 }, { from: 81, rate: 0.8 }, { from: 86, rate: 0.8 }, { from: 91, rate: 0.8333 }, { from: 96, rate: 0.8334 }],
+        speed:   [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.28 }, { from: 30, rate: 0.42 }, { from: 31, rate: 0.6 }, { from: 36, rate: 0.7778 }, { from: 41, rate: 0.7555 }, { from: 46, rate: 0.7778 }, { from: 51, rate: 0.7333 }, { from: 56, rate: 0.6889 }, { from: 61, rate: 0.6667 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.5778 }, { from: 76, rate: 0.5333 }, { from: 81, rate: 0.5111 }, { from: 86, rate: 0.4889 }, { from: 91, rate: 0.4445 }, { from: 96, rate: 0.4166 }],
+        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.93 }, { from: 30, rate: 0.9833 }, { from: 31, rate: 1.3667 }, { from: 36, rate: 1.5 }, { from: 41, rate: 1.5333 }, { from: 46, rate: 1.5333 }, { from: 51, rate: 1.4667 }, { from: 56, rate: 1.3667 }, { from: 61, rate: 1.3 }, { from: 66, rate: 1.2 }, { from: 71, rate: 1.1333 }, { from: 76, rate: 1.0667 }, { from: 81, rate: 1.0333 }, { from: 86, rate: 0.9333 }, { from: 91, rate: 0.9 }, { from: 96, rate: 0.8334 }]
       },
       // 図鑑の説明・記録・絆の報酬は、私の案を作者が直して決めたもの（2026-10-13。若葉の洞_図鑑と絆.md）
       description: "光属性。芽吹いたばかりの森に宿るという精。めったに姿を見せない。そばの仲間に守りを分け、強い光で目をくらませてくる。雷に弱い。",
@@ -2444,15 +2479,16 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 9, sleep: 0, seal: 0,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 80,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 基礎値・成長率は作者が決めたもの（2026-10-08）。区切りは Lv25・27・31・41・51・61
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.36 }, { from: 27, rate: 0.30 }, { from: 31, rate: 0.31 }, { from: 41, rate: 0.46 }, { from: 51, rate: 0.38 }, { from: 61, rate: 0.40 }],
+        hp:      [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.36 }, { from: 27, rate: 0.30 }, { from: 30, rate: 0.29 }, { from: 31, rate: 0.312 }, { from: 36, rate: 0.336 }, { from: 41, rate: 0.384 }, { from: 46, rate: 0.416 }, { from: 51, rate: 0.464 }, { from: 56, rate: 0.488 }, { from: 61, rate: 0.552 }, { from: 66, rate: 0.632 }, { from: 71, rate: 0.696 }, { from: 76, rate: 0.768 }, { from: 81, rate: 0.848 }, { from: 86, rate: 0.912 }, { from: 91, rate: 0.992 }, { from: 96, rate: 1.05 }],
         // Lv51 から +0.15（2026-10-20 作者の判断。上限で攻撃320。前は 51:0.54・61:0.31 で270）
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.30 }, { from: 27, rate: 0.18 }, { from: 31, rate: 0.32 }, { from: 41, rate: 0.38 }, { from: 51, rate: 0.69 }, { from: 61, rate: 0.46 }],
-        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.26 }, { from: 27, rate: 0.33 }, { from: 31, rate: 0.24 }, { from: 41, rate: 0.39 }, { from: 51, rate: 0.49 }, { from: 61, rate: 0.21 }],
-        speed:   [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.27 }, { from: 27, rate: 0.30 }, { from: 31, rate: 0.28 }, { from: 41, rate: 0.27 }, { from: 51, rate: 0.68 }, { from: 61, rate: 0.24 }],
-        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.21 }, { from: 27, rate: 0.36 }, { from: 31, rate: 0.35 }, { from: 41, rate: 0.36 }, { from: 51, rate: 0.94 }, { from: 61, rate: 0.86 }]
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.30 }, { from: 27, rate: 0.18 }, { from: 30, rate: 0.3164 }, { from: 31, rate: 0.4364 }, { from: 36, rate: 0.6727 }, { from: 41, rate: 0.7636 }, { from: 46, rate: 0.7455 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.3636 }, { from: 61, rate: 0.3273 }, { from: 66, rate: 0.3273 }, { from: 71, rate: 0.4909 }, { from: 76, rate: 0.7272 }, { from: 81, rate: 0.7637 }, { from: 86, rate: 0.7272 }, { from: 91, rate: 0.5819 }, { from: 96, rate: 0.4318 }],
+        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.26 }, { from: 27, rate: 0.33 }, { from: 30, rate: 0.3657 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4286 }, { from: 51, rate: 0.4285 }, { from: 56, rate: 0.4572 }, { from: 61, rate: 0.4857 }, { from: 66, rate: 0.4857 }, { from: 71, rate: 0.5143 }, { from: 76, rate: 0.5143 }, { from: 81, rate: 0.5428 }, { from: 86, rate: 0.5429 }, { from: 91, rate: 0.6 }, { from: 96, rate: 0.5714 }],
+        speed:   [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.27 }, { from: 27, rate: 0.30 }, { from: 30, rate: 0.3 }, { from: 31, rate: 0.3429 }, { from: 36, rate: 0.3428 }, { from: 41, rate: 0.3714 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.4286 }, { from: 61, rate: 0.4286 }, { from: 66, rate: 0.4286 }, { from: 71, rate: 0.4857 }, { from: 76, rate: 0.4571 }, { from: 81, rate: 0.5143 }, { from: 86, rate: 0.5143 }, { from: 91, rate: 0.5143 }, { from: 96, rate: 0.5357 }],
+        pp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.21 }, { from: 27, rate: 0.36 }, { from: 30, rate: 0.4071 }, { from: 31, rate: 0.5429 }, { from: 36, rate: 0.6 }, { from: 41, rate: 0.6285 }, { from: 46, rate: 0.6572 }, { from: 51, rate: 0.6857 }, { from: 56, rate: 0.6857 }, { from: 61, rate: 0.7429 }, { from: 66, rate: 0.7428 }, { from: 71, rate: 0.7715 }, { from: 76, rate: 0.8285 }, { from: 81, rate: 0.8286 }, { from: 86, rate: 0.8571 }, { from: 91, rate: 0.8858 }, { from: 96, rate: 0.8928 }]
       },
       // 図鑑の説明・記録・絆の報酬は、私の案を作者が直して決めたもの（2026-10-13。若葉の洞_図鑑と絆.md）
       description: "地属性。探索者の間では若葉の洞の主と呼ばれている。切り株の若芽が、根を手足にして歩き出したもの。傷の無い相手ほど強く打ちすえる。火に弱い。",
@@ -2545,14 +2581,15 @@
       // 機械なので毒と麻痺に強い（毒10は効かない。主のあいだは data/bosses.js の immuneToStatus で毒・麻痺が効かない）
       statusResist: { poison: 10, paralysis: 8, sleep: 0, seal: 0,
                       blind: 0, curse: 8, instantDeath: 3 },
-      maxLevel: 80,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 区切りは Lv30・50・70 の目標値のところ（遅くて硬い。防御は Lv50 から大きく伸びる）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.21 },  { from: 31, rate: 0.384 }, { from: 51, rate: 0.395 }, { from: 71, rate: 0.327 }],
-        attack:  [{ from: 1, rate: 0.161 }, { from: 31, rate: 0.319 }, { from: 51, rate: 0.595 }, { from: 71, rate: 0.437 }],
-        defense: [{ from: 1, rate: 0.239 }, { from: 31, rate: 0.384 }, { from: 51, rate: 0.589 }, { from: 71, rate: 0.489 }],
-        speed:   [{ from: 1, rate: 0.124 }, { from: 31, rate: 0.216 }, { from: 51, rate: 0.192 }, { from: 71, rate: 0.383 }],
-        pp:      [{ from: 1, rate: 0.14 }, { from: 31, rate: 0.293 }, { from: 40, rate: 0.586 }, { from: 51, rate: 0.644 }, { from: 71, rate: 0.886 }]
+        hp:      [{ from: 1, rate: 0.21 }, { from: 30, rate: 0.2658 }, { from: 31, rate: 0.3833 }, { from: 36, rate: 0.4834 }, { from: 41, rate: 0.5083 }, { from: 46, rate: 0.525 }, { from: 51, rate: 0.55 }, { from: 56, rate: 0.5667 }, { from: 61, rate: 0.5916 }, { from: 66, rate: 0.6084 }, { from: 71, rate: 0.6333 }, { from: 76, rate: 0.65 }, { from: 81, rate: 0.6667 }, { from: 86, rate: 0.6916 }, { from: 91, rate: 0.7167 }, { from: 96, rate: 0.7292 }],
+        attack:  [{ from: 1, rate: 0.161 }, { from: 30, rate: 0.1738 }, { from: 31, rate: 0.3455 }, { from: 36, rate: 0.4181 }, { from: 41, rate: 0.4364 }, { from: 46, rate: 0.4545 }, { from: 51, rate: 0.4728 }, { from: 56, rate: 0.4909 }, { from: 61, rate: 0.5091 }, { from: 66, rate: 0.5272 }, { from: 71, rate: 0.5455 }, { from: 76, rate: 0.5636 }, { from: 81, rate: 0.5819 }, { from: 86, rate: 0.5818 }, { from: 91, rate: 0.6182 }, { from: 96, rate: 0.6363 }],
+        defense: [{ from: 1, rate: 0.239 }, { from: 30, rate: 0.2524 }, { from: 31, rate: 0.3111 }, { from: 36, rate: 0.3778 }, { from: 41, rate: 0.3778 }, { from: 46, rate: 0.4222 }, { from: 51, rate: 0.5556 }, { from: 56, rate: 0.7555 }, { from: 61, rate: 0.8667 }, { from: 66, rate: 0.8444 }, { from: 71, rate: 0.8 }, { from: 76, rate: 0.6445 }, { from: 81, rate: 0.4444 }, { from: 86, rate: 0.3556 }, { from: 91, rate: 0.3111 }, { from: 96, rate: 0.3055 }],
+        speed:   [{ from: 1, rate: 0.124 }, { from: 30, rate: 0.1113 }, { from: 31, rate: 0.2333 }, { from: 36, rate: 0.2667 }, { from: 41, rate: 0.2667 }, { from: 46, rate: 0.3 }, { from: 51, rate: 0.2666 }, { from: 56, rate: 0.3334 }, { from: 61, rate: 0.3 }, { from: 66, rate: 0.3333 }, { from: 71, rate: 0.3333 }, { from: 76, rate: 0.3667 }, { from: 81, rate: 0.3667 }, { from: 86, rate: 0.3666 }, { from: 91, rate: 0.4 }, { from: 96, rate: 0.375 }],
+        pp:      [{ from: 1, rate: 0.14 }, { from: 30, rate: 0.1514 }, { from: 31, rate: 0.2857 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.4572 }, { from: 46, rate: 0.4571 }, { from: 51, rate: 0.5429 }, { from: 56, rate: 0.5714 }, { from: 61, rate: 0.6286 }, { from: 66, rate: 0.7142 }, { from: 71, rate: 0.8 }, { from: 76, rate: 0.8858 }, { from: 81, rate: 0.9714 }, { from: 86, rate: 1.0286 }, { from: 91, rate: 1.1428 }, { from: 96, rate: 1.2143 }]
       },
       description: "雷属性。千年樹の根底の主と呼ばれている。千年樹を守るために置かれた古いからくりで、胸の琥珀の光で動き続けている。地に弱い。",
       records: {
@@ -2653,16 +2690,17 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 3,
                       blind: 0, curse: 3, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // もとはキノコンと同じ成長率（亜種なので伸び方をそろえた。作者が了承）。防御だけ Lv51 から +0.19（作者の指定 2026-10-21）。
       // v1.4.2（2026-11-13 作者の指定「全ステータス少しだけ上げる」）：5つとも成長率を Lv1 からぜんぶ 1.08 倍。Lv70 で 484/207/223/120/246 → 521/223/240/129/265。
       //   回廊の敵のコケキノコも少し（Lv30 で 5% ほど）強くなる
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.162 }, { from: 25, rate: 0.216 }, { from: 40, rate: 0.324 }, { from: 50, rate: 0.486 }, { from: 61, rate: 0.95 }],
-        attack:  [{ from: 1, rate: 0.173 }, { from: 25, rate: 0.27 }, { from: 40, rate: 0.432 }, { from: 50, rate: 0.648 }, { from: 51, rate: 0.896 }],
-        defense: [{ from: 1, rate: 0.151 }, { from: 25, rate: 0.27 }, { from: 40, rate: 0.486 }, { from: 50, rate: 0.702 }, { from: 51, rate: 0.907 }, { from: 61, rate: 0.691 }],
-        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.227 }, { from: 40, rate: 0.378 }, { from: 50, rate: 0.551 }, { from: 61, rate: 0.443 }],
-        pp:      [{ from: 1, rate: 0.151 }, { from: 25, rate: 0.443 }, { from: 40, rate: 1.469 }, { from: 50, rate: 2.138 }, { from: 61, rate: 1.706 }]
+        hp:      [{ from: 1, rate: 0.162 }, { from: 25, rate: 0.216 }, { from: 30, rate: 0.269 }, { from: 31, rate: 0.36 }, { from: 36, rate: 0.47 }, { from: 41, rate: 0.5 }, { from: 46, rate: 0.53 }, { from: 51, rate: 0.71 }, { from: 56, rate: 0.97 }, { from: 61, rate: 1.09 }, { from: 66, rate: 1.08 }, { from: 71, rate: 1.03 }, { from: 76, rate: 0.81 }, { from: 81, rate: 0.57 }, { from: 86, rate: 0.46 }, { from: 91, rate: 0.41 }, { from: 96, rate: 0.375 }],
+        attack:  [{ from: 1, rate: 0.173 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3139 }, { from: 31, rate: 0.4571 }, { from: 36, rate: 0.5429 }, { from: 41, rate: 0.5714 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6286 }, { from: 56, rate: 0.6286 }, { from: 61, rate: 0.6857 }, { from: 66, rate: 0.6857 }, { from: 71, rate: 0.7143 }, { from: 76, rate: 0.7428 }, { from: 81, rate: 0.7429 }, { from: 86, rate: 0.8 }, { from: 91, rate: 0.8 }, { from: 96, rate: 0.8214 }],
+        defense: [{ from: 1, rate: 0.151 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3645 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.775 }, { from: 41, rate: 0.875 }, { from: 46, rate: 0.85 }, { from: 51, rate: 0.7 }, { from: 56, rate: 0.4 }, { from: 61, rate: 0.4 }, { from: 66, rate: 0.375 }, { from: 71, rate: 0.55 }, { from: 76, rate: 0.825 }, { from: 81, rate: 0.875 }, { from: 86, rate: 0.85 }, { from: 91, rate: 0.65 }, { from: 96, rate: 0.5 }],
+        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.227 }, { from: 30, rate: 0.2917 }, { from: 31, rate: 0.3333 }, { from: 36, rate: 0.3667 }, { from: 41, rate: 0.3667 }, { from: 46, rate: 0.3666 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.4 }, { from: 61, rate: 0.4334 }, { from: 66, rate: 0.4333 }, { from: 71, rate: 0.4667 }, { from: 76, rate: 0.4666 }, { from: 81, rate: 0.4667 }, { from: 86, rate: 0.5 }, { from: 91, rate: 0.5 }, { from: 96, rate: 0.5417 }],
+        pp:      [{ from: 1, rate: 0.151 }, { from: 25, rate: 0.443 }, { from: 30, rate: 0.437 }, { from: 31, rate: 0.95 }, { from: 36, rate: 1.15 }, { from: 41, rate: 1.2 }, { from: 46, rate: 1.3 }, { from: 51, rate: 1.3 }, { from: 56, rate: 1.35 }, { from: 61, rate: 1.45 }, { from: 66, rate: 1.45 }, { from: 71, rate: 1.5 }, { from: 76, rate: 1.55 }, { from: 81, rate: 1.65 }, { from: 86, rate: 1.65 }, { from: 91, rate: 1.7 }, { from: 96, rate: 1.75 }]
       },
       // 説明は私の案を作者が確定（2026-10-28）。
       // 図鑑の決まり：属性 → 見た目・生態 → 注意書き → 弱い属性（1つ）
@@ -2794,18 +2832,19 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 0,
                       blind: 0, curse: 0, instantDeath: 7 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // Lv25〜50 は私の案。Lv70 の値は作者の指定（2026-10-22。376/257/178/343/203、素早さは俊足込み）に、
       // Lv51 から先の成長率で合わせた（Lv50 までは変えていない）。
       // 個体値0・素直で Lv26 84/33/30/50/36、Lv50 203/115/70/180/122、Lv60 301/180/136/272/170、Lv70 376/257/178/343/203
       // v1.4.2（2026-11-13 作者の表）：個体値0・素直で Lv25 99/31/29/38/33・Lv30 121/52/36/54/47・Lv40 178/88/59/98/80・Lv50 233/127/99/150/164・Lv60 311/190/146/226/260・Lv70 426/277/218/296/326（HP/攻/防/速/PP）に
       //   ちょうどなるよう、HP・攻撃・防御・素早さ の成長率を逆算した。Lv25 で違う能力は Lv22 から変えた（第一章の Lv21 までは前のまま）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.15 }, { from: 22, rate: 0.46 }, { from: 26, rate: 0.26 }, { from: 31, rate: 0.336 }, { from: 41, rate: 0.324 }, { from: 51, rate: 0.46 }, { from: 61, rate: 0.675 }],
-        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.30 }, { from: 26, rate: 0.60 }, { from: 31, rate: 0.51 }, { from: 41, rate: 0.56 }, { from: 51, rate: 0.90 }, { from: 61, rate: 1.24 }],
-        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.22 }, { from: 31, rate: 0.39 }, { from: 41, rate: 0.67 }, { from: 51, rate: 0.78 }, { from: 61, rate: 1.20 }],
-        speed:   [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.40 }, { from: 31, rate: 0.55 }, { from: 41, rate: 0.65 }, { from: 51, rate: 0.95 }, { from: 61, rate: 0.87 }],
-        pp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.45 }, { from: 31, rate: 0.55 }, { from: 41, rate: 1.40 }, { from: 51, rate: 1.60 }, { from: 61, rate: 1.10 }]
+        hp:      [{ from: 1, rate: 0.15 }, { from: 22, rate: 0.46 }, { from: 26, rate: 0.26 }, { from: 30, rate: 0.3259 }, { from: 31, rate: 0.4118 }, { from: 36, rate: 0.4823 }, { from: 41, rate: 0.5059 }, { from: 46, rate: 0.5294 }, { from: 51, rate: 0.5529 }, { from: 56, rate: 0.5765 }, { from: 61, rate: 0.5883 }, { from: 66, rate: 0.6117 }, { from: 71, rate: 0.6353 }, { from: 76, rate: 0.6471 }, { from: 81, rate: 0.6706 }, { from: 86, rate: 0.6941 }, { from: 91, rate: 0.7176 }, { from: 96, rate: 0.7353 }],
+        attack:  [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.30 }, { from: 26, rate: 0.60 }, { from: 30, rate: 0.58 }, { from: 31, rate: 0.6286 }, { from: 36, rate: 0.6571 }, { from: 41, rate: 0.6572 }, { from: 46, rate: 0.7142 }, { from: 51, rate: 0.7429 }, { from: 56, rate: 0.7714 }, { from: 61, rate: 0.8 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.8572 }, { from: 76, rate: 0.8857 }, { from: 81, rate: 0.8857 }, { from: 86, rate: 0.9429 }, { from: 91, rate: 0.9428 }, { from: 96, rate: 1.0 }],
+        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.22 }, { from: 30, rate: 0.3033 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.5667 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.6333 }, { from: 51, rate: 0.6667 }, { from: 56, rate: 0.6666 }, { from: 61, rate: 0.7334 }, { from: 66, rate: 0.7333 }, { from: 71, rate: 0.7333 }, { from: 76, rate: 0.8 }, { from: 81, rate: 0.8 }, { from: 86, rate: 0.8 }, { from: 91, rate: 0.8667 }, { from: 96, rate: 0.875 }],
+        speed:   [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.4875 }, { from: 31, rate: 0.775 }, { from: 36, rate: 1.0 }, { from: 41, rate: 1.025 }, { from: 46, rate: 1.0 }, { from: 51, rate: 0.975 }, { from: 56, rate: 0.9 }, { from: 61, rate: 0.85 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.75 }, { from: 76, rate: 0.725 }, { from: 81, rate: 0.65 }, { from: 86, rate: 0.65 }, { from: 91, rate: 0.575 }, { from: 96, rate: 0.5625 }],
+        pp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.45 }, { from: 30, rate: 0.5267 }, { from: 31, rate: 0.6667 }, { from: 36, rate: 0.7666 }, { from: 41, rate: 0.8 }, { from: 46, rate: 0.8667 }, { from: 51, rate: 1.1333 }, { from: 56, rate: 1.5667 }, { from: 61, rate: 1.7667 }, { from: 66, rate: 1.7333 }, { from: 71, rate: 1.6667 }, { from: 76, rate: 1.3 }, { from: 81, rate: 0.9333 }, { from: 86, rate: 0.7333 }, { from: 91, rate: 0.6667 }, { from: 96, rate: 0.625 }]
       },
       // 図鑑の説明・記録・絆の報酬は作者が確定（2026-10-28。私の案を作者が直した）。
       // 弱い属性は火（-2）を書く（雷 -1 は書かない。図鑑の弱点は1つ）
@@ -2888,13 +2927,14 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 7, sleep: 3, seal: 0,
                       blind: 3, curse: 0, instantDeath: 7 },
-      maxLevel: 75,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.255 }, { from: 31, rate: 0.41 }, { from: 41, rate: 0.28 }, { from: 51, rate: 0.427 }, { from: 61, rate: 0.36 }],
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.40 },  { from: 31, rate: 0.46 }, { from: 41, rate: 0.41 }, { from: 51, rate: 0.61 },  { from: 61, rate: 0.81 }],
-        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.23 },  { from: 31, rate: 0.33 }, { from: 41, rate: 0.41 }, { from: 51, rate: 0.51 },  { from: 61, rate: 0.45 }],
-        speed:   [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.29 },  { from: 31, rate: 0.21 }, { from: 41, rate: 0.35 }, { from: 51, rate: 0.30 },  { from: 61, rate: 0.59 }],
-        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.49 }, { from: 31, rate: 0.26 }, { from: 41, rate: 0.68 }, { from: 51, rate: 0.92 }, { from: 61, rate: 1.04 }]
+        hp:      [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.255 }, { from: 30, rate: 0.2967 }, { from: 31, rate: 0.4087 }, { from: 36, rate: 0.4957 }, { from: 41, rate: 0.5217 }, { from: 46, rate: 0.5391 }, { from: 51, rate: 0.5565 }, { from: 56, rate: 0.5827 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.626 }, { from: 71, rate: 0.6435 }, { from: 76, rate: 0.6696 }, { from: 81, rate: 0.6869 }, { from: 86, rate: 0.7044 }, { from: 91, rate: 0.7304 }, { from: 96, rate: 0.75 }],
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.44 }, { from: 31, rate: 0.42 }, { from: 36, rate: 0.44 }, { from: 41, rate: 0.46 }, { from: 46, rate: 0.5 }, { from: 51, rate: 0.66 }, { from: 56, rate: 0.9 }, { from: 61, rate: 1.02 }, { from: 66, rate: 1.0 }, { from: 71, rate: 0.96 }, { from: 76, rate: 0.76 }, { from: 81, rate: 0.54 }, { from: 86, rate: 0.42 }, { from: 91, rate: 0.38 }, { from: 96, rate: 0.35 }],
+        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.23 }, { from: 30, rate: 0.2325 }, { from: 31, rate: 0.375 }, { from: 36, rate: 0.45 }, { from: 41, rate: 0.45 }, { from: 46, rate: 0.475 }, { from: 51, rate: 0.5 }, { from: 56, rate: 0.525 }, { from: 61, rate: 0.525 }, { from: 66, rate: 0.55 }, { from: 71, rate: 0.575 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.625 }, { from: 91, rate: 0.65 }, { from: 96, rate: 0.6562 }],
+        speed:   [{ from: 1, rate: 0.15 }, { from: 25, rate: 0.29 }, { from: 30, rate: 0.2667 }, { from: 31, rate: 0.2889 }, { from: 36, rate: 0.3333 }, { from: 41, rate: 0.3556 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.4444 }, { from: 56, rate: 0.4889 }, { from: 61, rate: 0.5333 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.6667 }, { from: 76, rate: 0.7556 }, { from: 81, rate: 0.8222 }, { from: 86, rate: 0.8666 }, { from: 91, rate: 0.9556 }, { from: 96, rate: 1.0278 }],
+        pp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.49 }, { from: 30, rate: 0.49 }, { from: 31, rate: 0.6 }, { from: 36, rate: 0.72 }, { from: 41, rate: 0.72 }, { from: 46, rate: 0.76 }, { from: 51, rate: 0.8 }, { from: 56, rate: 0.84 }, { from: 61, rate: 0.84 }, { from: 66, rate: 0.88 }, { from: 71, rate: 0.92 }, { from: 76, rate: 0.96 }, { from: 81, rate: 0.96 }, { from: 86, rate: 1.0 }, { from: 91, rate: 1.04 }, { from: 96, rate: 1.05 }]
       },
       // 図鑑の説明・記録・絆の報酬は作者が確定（2026-10-28。私の案を作者が直した）。
       // 弱い属性は闇・光が同じ -2 なので、闇を書く（図鑑の弱点は1つ）
@@ -2907,7 +2947,7 @@
       // 作者が決めたもの（2026-10-28）
       bondReward: { effects: [
         { type: "resistBonus", element: "light", value: 2 },
-        { type: "statMultiplier", stat: "attack", value: 1.15 },
+        { type: "statMultiplier", stat: "attack", value: 1.13 },   // v1.8.3（2026-12-02）：×1.15 → ×1.13（作者の指定）
         { type: "statMultiplier", stat: "speed", value: 1.07 }
       ] },
       baseHp: 23,
@@ -2992,14 +3032,15 @@
       immunities: [],
       statusResist: { poison: 10, paralysis: 5, sleep: 0, seal: 0,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 80,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率は、作者の表（Lv30・40・50・60・70・80 の値）にぴったり合うように逆算したもの（2026-11-05）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.19 }, { from: 31, rate: 0.385 }, { from: 41, rate: 0.37 }, { from: 51, rate: 0.315 }, { from: 61, rate: 0.395 }, { from: 71, rate: 0.43 }],
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.35 }, { from: 31, rate: 0.32 }, { from: 41, rate: 0.37 }, { from: 51, rate: 0.80 }, { from: 61, rate: 0.50 }, { from: 71, rate: 0.43 }],
-        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.19 }, { from: 31, rate: 0.25 }, { from: 41, rate: 0.43 }, { from: 51, rate: 0.67 }, { from: 61, rate: 0.65 }, { from: 71, rate: 0.40 }],
-        speed:   [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.44 }, { from: 41, rate: 0.42 }, { from: 51, rate: 0.57 }, { from: 61, rate: 0.80 }, { from: 71, rate: 1.35 }],
-        pp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.20 }, { from: 31, rate: 0.15 }, { from: 41, rate: 1.00 }, { from: 51, rate: 1.38 }, { from: 61, rate: 1.22 }, { from: 71, rate: 0.84 }]
+        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.19 }, { from: 30, rate: 0.2521 }, { from: 31, rate: 0.3684 }, { from: 36, rate: 0.4632 }, { from: 41, rate: 0.4842 }, { from: 46, rate: 0.5053 }, { from: 51, rate: 0.5157 }, { from: 56, rate: 0.5474 }, { from: 61, rate: 0.5579 }, { from: 66, rate: 0.5895 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.621 }, { from: 81, rate: 0.6421 }, { from: 86, rate: 0.6527 }, { from: 91, rate: 0.6842 }, { from: 96, rate: 0.6973 }],
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.35 }, { from: 30, rate: 0.3855 }, { from: 31, rate: 0.4909 }, { from: 36, rate: 0.6545 }, { from: 41, rate: 0.7273 }, { from: 46, rate: 0.7455 }, { from: 51, rate: 0.5636 }, { from: 56, rate: 0.3636 }, { from: 61, rate: 0.3091 }, { from: 66, rate: 0.3273 }, { from: 71, rate: 0.4727 }, { from: 76, rate: 0.6909 }, { from: 81, rate: 0.7455 }, { from: 86, rate: 0.7091 }, { from: 91, rate: 0.5636 }, { from: 96, rate: 0.4091 }],
+        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.19 }, { from: 30, rate: 0.2025 }, { from: 31, rate: 0.35 }, { from: 36, rate: 0.425 }, { from: 41, rate: 0.45 }, { from: 46, rate: 0.45 }, { from: 51, rate: 0.475 }, { from: 56, rate: 0.475 }, { from: 61, rate: 0.5 }, { from: 66, rate: 0.525 }, { from: 71, rate: 0.55 }, { from: 76, rate: 0.55 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.575 }, { from: 91, rate: 0.625 }, { from: 96, rate: 0.625 }],
+        speed:   [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.44 }, { from: 30, rate: 0.4525 }, { from: 31, rate: 0.55 }, { from: 36, rate: 0.575 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.65 }, { from: 51, rate: 0.875 }, { from: 56, rate: 1.2 }, { from: 61, rate: 1.325 }, { from: 66, rate: 1.325 }, { from: 71, rate: 1.275 }, { from: 76, rate: 0.975 }, { from: 81, rate: 0.725 }, { from: 86, rate: 0.55 }, { from: 91, rate: 0.5 }, { from: 96, rate: 0.4688 }],
+        pp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.20 }, { from: 30, rate: 0.4033 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.7333 }, { from: 41, rate: 0.7667 }, { from: 46, rate: 0.7667 }, { from: 51, rate: 0.8333 }, { from: 56, rate: 0.8333 }, { from: 61, rate: 0.9 }, { from: 66, rate: 0.9 }, { from: 71, rate: 0.9334 }, { from: 76, rate: 1.0 }, { from: 81, rate: 1.0 }, { from: 86, rate: 1.0333 }, { from: 91, rate: 1.0667 }, { from: 96, rate: 1.0833 }]
       },
       description: "火属性。何かを守るために造られた機械。不完全な箇所は多いが、両刃に属性をまとわせて攻撃する。水に弱い。",
       records: {
@@ -3061,14 +3102,15 @@
                       blind: 5, curse: 10, instantDeath: 10 },
       // 弱体への耐性 0（ジュエルだけ。ふつうは 1）。仲間のときは弱体が必ず入る。敵のときは出現の表で 10
       debuffResist: 0,
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
       // 成長率は、作者の表（Lv30・40・50・60・70 の値）にぴったり合うように逆算したもの（2026-11-05）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.21 }, { from: 31, rate: 0.50 }, { from: 41, rate: 0.75 }, { from: 51, rate: 0.50 }, { from: 61, rate: 0.75 }],
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 31, rate: 0.70 }, { from: 41, rate: 0.46 }, { from: 51, rate: 0.84 }, { from: 61, rate: 0.58 }],
-        defense: [{ from: 1, rate: 0.50 }, { from: 25, rate: 0.70 }, { from: 31, rate: 1.125 }, { from: 41, rate: 1.235 }, { from: 51, rate: 1.225 }, { from: 61, rate: 1.68 }],
-        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.24 }, { from: 31, rate: 0.335 }, { from: 41, rate: 0.42 }, { from: 51, rate: 0.455 }, { from: 61, rate: 0.79 }],
-        pp:      [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.25 }, { from: 31, rate: 0.48 }, { from: 41, rate: 1.12 }, { from: 51, rate: 1.32 }, { from: 61, rate: 1.68 }]
+        hp:      [{ from: 1, rate: 0.12 }, { from: 25, rate: 0.21 }, { from: 30, rate: 0.44 }, { from: 31, rate: 0.5 }, { from: 36, rate: 0.5 }, { from: 41, rate: 0.6 }, { from: 46, rate: 0.6 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.7 }, { from: 71, rate: 0.7 }, { from: 76, rate: 0.7 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.8 }, { from: 91, rate: 0.8 }, { from: 96, rate: 0.75 }],
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.34 }, { from: 31, rate: 0.48 }, { from: 36, rate: 0.56 }, { from: 41, rate: 0.56 }, { from: 46, rate: 0.56 }, { from: 51, rate: 0.64 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.68 }, { from: 66, rate: 0.68 }, { from: 71, rate: 0.68 }, { from: 76, rate: 0.72 }, { from: 81, rate: 0.76 }, { from: 86, rate: 0.76 }, { from: 91, rate: 0.8 }, { from: 96, rate: 0.8 }],
+        defense: [{ from: 1, rate: 0.50 }, { from: 25, rate: 0.70 }, { from: 30, rate: 0.7083 }, { from: 31, rate: 1.1333 }, { from: 36, rate: 1.35 }, { from: 41, rate: 1.35 }, { from: 46, rate: 1.3334 }, { from: 51, rate: 1.3166 }, { from: 56, rate: 1.2167 }, { from: 61, rate: 1.15 }, { from: 66, rate: 1.0667 }, { from: 71, rate: 1.0 }, { from: 76, rate: 0.95 }, { from: 81, rate: 0.9 }, { from: 86, rate: 0.85 }, { from: 91, rate: 0.7833 }, { from: 96, rate: 0.75 }],
+        speed:   [{ from: 1, rate: 0.13 }, { from: 25, rate: 0.24 }, { from: 30, rate: 0.2683 }, { from: 31, rate: 0.5833 }, { from: 36, rate: 0.75 }, { from: 41, rate: 0.75 }, { from: 46, rate: 0.7334 }, { from: 51, rate: 0.7166 }, { from: 56, rate: 0.6834 }, { from: 61, rate: 0.6333 }, { from: 66, rate: 0.5833 }, { from: 71, rate: 0.5667 }, { from: 76, rate: 0.5167 }, { from: 81, rate: 0.5 }, { from: 86, rate: 0.4666 }, { from: 91, rate: 0.4334 }, { from: 96, rate: 0.4166 }],
+        pp:      [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.25 }, { from: 31, rate: 0.68 }, { from: 36, rate: 0.92 }, { from: 41, rate: 0.96 }, { from: 46, rate: 1.0 }, { from: 51, rate: 1.04 }, { from: 56, rate: 1.08 }, { from: 61, rate: 1.12 }, { from: 66, rate: 1.16 }, { from: 71, rate: 1.16 }, { from: 76, rate: 1.24 }, { from: 81, rate: 1.28 }, { from: 86, rate: 1.32 }, { from: 91, rate: 1.32 }, { from: 96, rate: 1.4 }]
       },
       description: "無属性。宝石の体に悪魔が棲みついたもの、と言われるモンスター。とても硬く、攻撃はほとんど通らない。人を見るとすぐに逃げる。倒せれば多くの経験を得られる。",
       records: {
@@ -3126,13 +3168,14 @@
       statusResist: { poison: 0, paralysis: 3, sleep: 3, seal: 0,
                       blind: 0, curse: 0, instantDeath: 0 },
       debuffResist: 5,
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.32 }, { from: 31, rate: 0.288 }, { from: 41, rate: 0.296 }, { from: 51, rate: 0.432 }, { from: 61, rate: 0.328 }],
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.36 }, { from: 31, rate: 0.615 }, { from: 51, rate: 0.81 }, { from: 61, rate: 1.39 }],
-        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.27 }, { from: 31, rate: 0.33 }, { from: 41, rate: 0.65 }, { from: 51, rate: 0.70 }, { from: 61, rate: 0.73 }],
-        speed:   [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.22 }, { from: 31, rate: 0.26 }, { from: 41, rate: 0.50 }, { from: 51, rate: 0.37 }, { from: 61, rate: 0.565 }],
-        pp:      [{ from: 1, rate: 0.30 }, { from: 25, rate: 0.45 }, { from: 31, rate: 0.46 }, { from: 41, rate: 1.20 }, { from: 51, rate: 1.80 }, { from: 61, rate: 2.20 }]
+        hp:      [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.32 }, { from: 30, rate: 0.32 }, { from: 31, rate: 0.376 }, { from: 36, rate: 0.416 }, { from: 41, rate: 0.432 }, { from: 46, rate: 0.448 }, { from: 51, rate: 0.464 }, { from: 56, rate: 0.488 }, { from: 61, rate: 0.496 }, { from: 66, rate: 0.52 }, { from: 71, rate: 0.536 }, { from: 76, rate: 0.552 }, { from: 81, rate: 0.576 }, { from: 86, rate: 0.584 }, { from: 91, rate: 0.608 }, { from: 96, rate: 0.62 }],
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.36 }, { from: 30, rate: 0.3614 }, { from: 31, rate: 0.4286 }, { from: 36, rate: 0.4285 }, { from: 41, rate: 0.4858 }, { from: 46, rate: 0.5428 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.6286 }, { from: 61, rate: 0.7143 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.9143 }, { from: 76, rate: 1.0 }, { from: 81, rate: 1.0857 }, { from: 86, rate: 1.1714 }, { from: 91, rate: 1.2857 }, { from: 96, rate: 1.3572 }],
+        defense: [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3791 }, { from: 31, rate: 0.5455 }, { from: 36, rate: 0.709 }, { from: 41, rate: 0.7091 }, { from: 46, rate: 0.7091 }, { from: 51, rate: 0.6728 }, { from: 56, rate: 0.6545 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.5455 }, { from: 71, rate: 0.5272 }, { from: 76, rate: 0.5091 }, { from: 81, rate: 0.4727 }, { from: 86, rate: 0.4364 }, { from: 91, rate: 0.4182 }, { from: 96, rate: 0.3863 }],
+        speed:   [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.22 }, { from: 30, rate: 0.1767 }, { from: 31, rate: 0.3 }, { from: 36, rate: 0.3667 }, { from: 41, rate: 0.3666 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.4334 }, { from: 61, rate: 0.4333 }, { from: 66, rate: 0.4333 }, { from: 71, rate: 0.4667 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.5 }, { from: 86, rate: 0.5 }, { from: 91, rate: 0.5333 }, { from: 96, rate: 0.5417 }],
+        pp:      [{ from: 1, rate: 0.30 }, { from: 25, rate: 0.45 }, { from: 30, rate: 0.6 }, { from: 31, rate: 1.0 }, { from: 36, rate: 1.2 }, { from: 41, rate: 1.3 }, { from: 46, rate: 1.4 }, { from: 51, rate: 1.4 }, { from: 56, rate: 1.4 }, { from: 61, rate: 1.6 }, { from: 66, rate: 1.5 }, { from: 71, rate: 1.6 }, { from: 76, rate: 1.7 }, { from: 81, rate: 1.7 }, { from: 86, rate: 1.8 }, { from: 91, rate: 1.8 }, { from: 96, rate: 1.875 }]
       },
       description: "地属性。千年のあいだ琥珀の中で眠っていた甲虫。背の琥珀がそのまま硬い殻になっている。正面からは刃が通りにくい。火に弱い。",
       records: {
@@ -3200,13 +3243,14 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 0,
                       blind: 8, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.28 }, { from: 31, rate: 0.25 }, { from: 41, rate: 0.38 }, { from: 51, rate: 0.362 }, { from: 61, rate: 0.495 }],
-        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.30 }, { from: 31, rate: 0.37 }, { from: 41, rate: 0.47 }, { from: 51, rate: 0.58 }, { from: 61, rate: 0.78 }],
-        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 31, rate: 0.54 }, { from: 41, rate: 0.67 }, { from: 51, rate: 0.81 }, { from: 61, rate: 0.845 }],
-        speed:   [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.40 }, { from: 31, rate: 0.41 }, { from: 41, rate: 0.56 }, { from: 51, rate: 0.60 }, { from: 61, rate: 0.64 }],
-        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.30 }, { from: 31, rate: 0.46 }, { from: 41, rate: 0.88 }, { from: 51, rate: 0.97 }, { from: 61, rate: 1.13 }]
+        hp:      [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.28 }, { from: 30, rate: 0.3409 }, { from: 31, rate: 0.4182 }, { from: 36, rate: 0.5091 }, { from: 41, rate: 0.5272 }, { from: 46, rate: 0.5455 }, { from: 51, rate: 0.5727 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.6091 }, { from: 66, rate: 0.6364 }, { from: 71, rate: 0.6636 }, { from: 76, rate: 0.6727 }, { from: 81, rate: 0.7091 }, { from: 86, rate: 0.7182 }, { from: 91, rate: 0.7455 }, { from: 96, rate: 0.7613 }],
+        attack:  [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.30 }, { from: 30, rate: 0.34 }, { from: 31, rate: 0.4333 }, { from: 36, rate: 0.5 }, { from: 41, rate: 0.5 }, { from: 46, rate: 0.5334 }, { from: 51, rate: 0.5666 }, { from: 56, rate: 0.5667 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.6333 }, { from: 71, rate: 0.6334 }, { from: 76, rate: 0.6666 }, { from: 81, rate: 0.6667 }, { from: 86, rate: 0.7 }, { from: 91, rate: 0.7333 }, { from: 96, rate: 0.75 }],
+        defense: [{ from: 1, rate: 0.17 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.1971 }, { from: 31, rate: 0.2857 }, { from: 36, rate: 0.4 }, { from: 41, rate: 0.4286 }, { from: 46, rate: 0.4571 }, { from: 51, rate: 0.5143 }, { from: 56, rate: 0.5429 }, { from: 61, rate: 0.6286 }, { from: 66, rate: 0.6857 }, { from: 71, rate: 0.7714 }, { from: 76, rate: 0.8857 }, { from: 81, rate: 0.9429 }, { from: 86, rate: 1.0 }, { from: 91, rate: 1.1143 }, { from: 96, rate: 1.1785 }],
+        speed:   [{ from: 1, rate: 0.20 }, { from: 25, rate: 0.40 }, { from: 30, rate: 0.5 }, { from: 31, rate: 0.44 }, { from: 36, rate: 0.44 }, { from: 41, rate: 0.48 }, { from: 46, rate: 0.48 }, { from: 51, rate: 0.48 }, { from: 56, rate: 0.52 }, { from: 61, rate: 0.56 }, { from: 66, rate: 0.56 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.64 }, { from: 91, rate: 0.68 }, { from: 96, rate: 0.65 }],
+        pp:      [{ from: 1, rate: 0.11 }, { from: 25, rate: 0.30 }, { from: 30, rate: 0.2825 }, { from: 31, rate: 0.475 }, { from: 36, rate: 0.6 }, { from: 41, rate: 0.65 }, { from: 46, rate: 0.675 }, { from: 51, rate: 0.9 }, { from: 56, rate: 1.275 }, { from: 61, rate: 1.375 }, { from: 66, rate: 1.4 }, { from: 71, rate: 1.325 }, { from: 76, rate: 1.025 }, { from: 81, rate: 0.75 }, { from: 86, rate: 0.575 }, { from: 91, rate: 0.55 }, { from: 96, rate: 0.4688 }]
       },
       description: "水属性。千年樹の傷から流れた樹液が固まって動き出したもの。仲間の傷を塞ぎ、ねばる体で足を止める。雷に弱い。",
       records: {
@@ -3273,13 +3317,14 @@
       immunities: [],
       statusResist: { poison: 3, paralysis: 0, sleep: 0, seal: 5,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 75,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.164 }, { from: 25, rate: 0.33 }, { from: 31, rate: 0.321 }, { from: 41, rate: 0.465 }, { from: 51, rate: 0.47 }, { from: 61, rate: 0.56 }, { from: 71, rate: 0.25 }],
-        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.27 }, { from: 31, rate: 0.35 }, { from: 41, rate: 0.34 }, { from: 51, rate: 0.71 }, { from: 61, rate: 0.73 }, { from: 71, rate: 0.71 }],
-        defense: [{ from: 1, rate: 0.145 }, { from: 25, rate: 0.28 }, { from: 31, rate: 0.45 }, { from: 41, rate: 0.63 }, { from: 51, rate: 0.69 }, { from: 61, rate: 0.69 }, { from: 71, rate: 0.55 }],
-        speed:   [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.31 }, { from: 31, rate: 0.4 }, { from: 41, rate: 0.46 }, { from: 51, rate: 0.5 }, { from: 61, rate: 0.84 }, { from: 71, rate: 0.88 }],
-        pp:      [{ from: 1, rate: 0.147 }, { from: 25, rate: 0.25 }, { from: 31, rate: 0.43 }, { from: 41, rate: 0.57 }, { from: 51, rate: 0.7 }, { from: 61, rate: 0.4 }, { from: 71, rate: 0.4 }]
+        hp:      [{ from: 1, rate: 0.164 }, { from: 25, rate: 0.33 }, { from: 30, rate: 0.3823 }, { from: 31, rate: 0.4435 }, { from: 36, rate: 0.513 }, { from: 41, rate: 0.5305 }, { from: 46, rate: 0.5565 }, { from: 51, rate: 0.5826 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.6174 }, { from: 66, rate: 0.6435 }, { from: 71, rate: 0.6695 }, { from: 76, rate: 0.6783 }, { from: 81, rate: 0.713 }, { from: 86, rate: 0.7305 }, { from: 91, rate: 0.7478 }, { from: 96, rate: 0.7717 }],
+        attack:  [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3271 }, { from: 31, rate: 0.4572 }, { from: 36, rate: 0.5142 }, { from: 41, rate: 0.5715 }, { from: 46, rate: 0.5714 }, { from: 51, rate: 0.6286 }, { from: 56, rate: 0.6285 }, { from: 61, rate: 0.6286 }, { from: 66, rate: 0.6857 }, { from: 71, rate: 0.6857 }, { from: 76, rate: 0.7143 }, { from: 81, rate: 0.7429 }, { from: 86, rate: 0.7714 }, { from: 91, rate: 0.7714 }, { from: 96, rate: 0.8215 }],
+        defense: [{ from: 1, rate: 0.145 }, { from: 25, rate: 0.28 }, { from: 30, rate: 0.3206 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.4444 }, { from: 41, rate: 0.4667 }, { from: 46, rate: 0.4889 }, { from: 51, rate: 0.6667 }, { from: 56, rate: 0.9333 }, { from: 61, rate: 1.0222 }, { from: 66, rate: 1.0 }, { from: 71, rate: 0.9778 }, { from: 76, rate: 0.7555 }, { from: 81, rate: 0.5556 }, { from: 86, rate: 0.4222 }, { from: 91, rate: 0.3778 }, { from: 96, rate: 0.3611 }],
+        speed:   [{ from: 1, rate: 0.18 }, { from: 25, rate: 0.31 }, { from: 30, rate: 0.41 }, { from: 31, rate: 0.44 }, { from: 36, rate: 0.44 }, { from: 41, rate: 0.48 }, { from: 46, rate: 0.52 }, { from: 51, rate: 0.52 }, { from: 56, rate: 0.52 }, { from: 61, rate: 0.56 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.64 }, { from: 86, rate: 0.64 }, { from: 91, rate: 0.68 }, { from: 96, rate: 0.7 }],
+        pp:      [{ from: 1, rate: 0.147 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.3065 }, { from: 31, rate: 0.3 }, { from: 36, rate: 0.325 }, { from: 41, rate: 0.375 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.425 }, { from: 56, rate: 0.475 }, { from: 61, rate: 0.55 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.675 }, { from: 76, rate: 0.75 }, { from: 81, rate: 0.8 }, { from: 86, rate: 0.875 }, { from: 91, rate: 0.95 }, { from: 96, rate: 1.0312 }]
       },
       // 図鑑と記録は作者が確定（2026-11-26。私の案を作者が直した）
       description: "水属性。殻の奥でいつも水の音が鳴っている巻貝。動きは遅いが、殻に溜めた水を響かせて、波や水流を何度も放つ。雷に弱い。",
@@ -3340,13 +3385,15 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 5,
                       blind: 3, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
+      // v1.8.3（2026-12-02）：速は、中盤が強すぎたので型の形を3割だけ「普通」に寄せた（作者「すこしだけ」）。Lv99 の速も 560 → 555（作者「シズクドリの素早さをさげつつ」。絆まで育てたとき、俊足と絆の ×1.15 が重なってコウモリを抜いていたため）
       growthRate: {
-        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.3 }, { from: 31, rate: 0.37 }, { from: 41, rate: 0.41 }, { from: 51, rate: 0.41 }, { from: 61, rate: 0.32 }],
-        attack:  [{ from: 1, rate: 0.148 }, { from: 25, rate: 0.3 }, { from: 31, rate: 0.43 }, { from: 41, rate: 0.41 }, { from: 51, rate: 0.69 }, { from: 61, rate: 0.73 }],
-        defense: [{ from: 1, rate: 0.131 }, { from: 25, rate: 0.26 }, { from: 31, rate: 0.3 }, { from: 41, rate: 0.53 }, { from: 51, rate: 0.62 }, { from: 61, rate: 0.58 }],
-        speed:   [{ from: 1, rate: 0.163 }, { from: 25, rate: 0.37 }, { from: 31, rate: 0.38 }, { from: 41, rate: 0.46 }, { from: 51, rate: 0.5 }, { from: 61, rate: 0.85 }],
-        pp:      [{ from: 1, rate: 0.143 }, { from: 25, rate: 0.29 }, { from: 31, rate: 0.44 }, { from: 41, rate: 0.56 }, { from: 51, rate: 0.7 }, { from: 61, rate: 0.4 }]
+        hp:      [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.3 }, { from: 30, rate: 0.32 }, { from: 31, rate: 0.3684 }, { from: 36, rate: 0.4105 }, { from: 41, rate: 0.4316 }, { from: 46, rate: 0.4421 }, { from: 51, rate: 0.4632 }, { from: 56, rate: 0.4737 }, { from: 61, rate: 0.4947 }, { from: 66, rate: 0.5158 }, { from: 71, rate: 0.5263 }, { from: 76, rate: 0.5474 }, { from: 81, rate: 0.5684 }, { from: 86, rate: 0.579 }, { from: 91, rate: 0.6 }, { from: 96, rate: 0.6184 }],
+        attack:  [{ from: 1, rate: 0.148 }, { from: 25, rate: 0.3 }, { from: 30, rate: 0.3233 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.4364 }, { from: 41, rate: 0.4545 }, { from: 46, rate: 0.4545 }, { from: 51, rate: 0.491 }, { from: 56, rate: 0.509 }, { from: 61, rate: 0.5273 }, { from: 66, rate: 0.5455 }, { from: 71, rate: 0.5454 }, { from: 76, rate: 0.5818 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.6182 }, { from: 91, rate: 0.6182 }, { from: 96, rate: 0.6591 }],
+        defense: [{ from: 1, rate: 0.131 }, { from: 25, rate: 0.26 }, { from: 30, rate: 0.3299 }, { from: 31, rate: 0.3714 }, { from: 36, rate: 0.4286 }, { from: 41, rate: 0.4286 }, { from: 46, rate: 0.4857 }, { from: 51, rate: 0.4571 }, { from: 56, rate: 0.5143 }, { from: 61, rate: 0.5143 }, { from: 66, rate: 0.5143 }, { from: 71, rate: 0.5714 }, { from: 76, rate: 0.5714 }, { from: 81, rate: 0.5715 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.6285 }, { from: 96, rate: 0.6429 }],
+        speed:   [{ from: 1, rate: 0.163 }, { from: 25, rate: 0.37 }, { from: 30, rate: 0.4427 }, { from: 31, rate: 0.5167 }, { from: 36, rate: 0.6333 }, { from: 41, rate: 0.65 }, { from: 46, rate: 0.6333 }, { from: 51, rate: 0.6334 }, { from: 56, rate: 0.6166 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.5667 }, { from: 71, rate: 0.55 }, { from: 76, rate: 0.5333 }, { from: 81, rate: 0.5167 }, { from: 86, rate: 0.5167 }, { from: 91, rate: 0.5 }, { from: 96, rate: 0.4791 }],
+        pp:      [{ from: 1, rate: 0.143 }, { from: 25, rate: 0.29 }, { from: 30, rate: 0.3443 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.4333 }, { from: 41, rate: 0.4667 }, { from: 46, rate: 0.4667 }, { from: 51, rate: 0.5 }, { from: 56, rate: 0.5333 }, { from: 61, rate: 0.5333 }, { from: 66, rate: 0.5667 }, { from: 71, rate: 0.5667 }, { from: 76, rate: 0.5666 }, { from: 81, rate: 0.6334 }, { from: 86, rate: 0.6333 }, { from: 91, rate: 0.6333 }, { from: 96, rate: 0.6667 }]
       },
       // 図鑑と記録は作者が確定（2026-11-26。私の案を作者が直した）
       description: "水属性。鍾乳洞の雫の下をくぐって飛ぶ小鳥。雫が落ちるより速く、気づけば先に動かれている。大きな渦を起こして、足を鈍らせてくる。雷に弱い。",
@@ -3377,7 +3424,7 @@
       // 絆の報酬（作者が確定 2026-11-26）：水の与ダメージ ×1.15・素早さ ×1.15
       bondReward: { effects: [
         { type: "damageDealt", value: 1.15, element: "water" },
-        { type: "statMultiplier", stat: "speed", value: 1.15 }
+        { type: "statMultiplier", stat: "speed", value: 1.11 }   // v1.8.3（2026-12-02）：×1.15 → ×1.11（作者の指定。絆まで育てると速さがコウモリを抜いていたため）
       ] },
       abilities: ["swiftFoot"],
       expReward: 42,
@@ -3406,13 +3453,14 @@
       immunities: [],
       statusResist: { poison: 10, paralysis: 4, sleep: 0, seal: 0,
                       blind: 0, curse: 0, instantDeath: 0 },
-      maxLevel: 70,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.167 }, { from: 25, rate: 0.33 }, { from: 31, rate: 0.326 }, { from: 41, rate: 0.41 }, { from: 51, rate: 0.415 }, { from: 61, rate: 0.395 }],
-        attack:  [{ from: 1, rate: 0.143 }, { from: 25, rate: 0.31 }, { from: 31, rate: 0.34 }, { from: 41, rate: 0.32 }, { from: 51, rate: 0.67 }, { from: 61, rate: 0.7 }],
-        defense: [{ from: 1, rate: 0.134 }, { from: 25, rate: 0.32 }, { from: 31, rate: 0.33 }, { from: 41, rate: 0.565 }, { from: 51, rate: 0.51 }, { from: 61, rate: 0.515 }],
-        speed:   [{ from: 1, rate: 0.135 }, { from: 25, rate: 0.2 }, { from: 31, rate: 0.27 }, { from: 41, rate: 0.35 }, { from: 51, rate: 0.38 }, { from: 61, rate: 0.62 }],
-        pp:      [{ from: 1, rate: 0.133 }, { from: 25, rate: 0.3 }, { from: 31, rate: 0.42 }, { from: 41, rate: 0.54 }, { from: 51, rate: 0.68 }, { from: 61, rate: 0.38 }]
+        hp:      [{ from: 1, rate: 0.167 }, { from: 25, rate: 0.33 }, { from: 30, rate: 0.329 }, { from: 31, rate: 0.296 }, { from: 36, rate: 0.312 }, { from: 41, rate: 0.344 }, { from: 46, rate: 0.384 }, { from: 51, rate: 0.408 }, { from: 56, rate: 0.448 }, { from: 61, rate: 0.504 }, { from: 66, rate: 0.568 }, { from: 71, rate: 0.632 }, { from: 76, rate: 0.696 }, { from: 81, rate: 0.76 }, { from: 86, rate: 0.832 }, { from: 91, rate: 0.896 }, { from: 96, rate: 0.95 }],
+        attack:  [{ from: 1, rate: 0.143 }, { from: 25, rate: 0.31 }, { from: 30, rate: 0.311 }, { from: 31, rate: 0.38 }, { from: 36, rate: 0.42 }, { from: 41, rate: 0.44 }, { from: 46, rate: 0.46 }, { from: 51, rate: 0.48 }, { from: 56, rate: 0.5 }, { from: 61, rate: 0.52 }, { from: 66, rate: 0.54 }, { from: 71, rate: 0.54 }, { from: 76, rate: 0.58 }, { from: 81, rate: 0.58 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.62 }, { from: 96, rate: 0.65 }],
+        defense: [{ from: 1, rate: 0.134 }, { from: 25, rate: 0.32 }, { from: 30, rate: 0.3597 }, { from: 31, rate: 0.2833 }, { from: 36, rate: 0.2834 }, { from: 41, rate: 0.3166 }, { from: 46, rate: 0.35 }, { from: 51, rate: 0.3667 }, { from: 56, rate: 0.4 }, { from: 61, rate: 0.4667 }, { from: 66, rate: 0.5166 }, { from: 71, rate: 0.5667 }, { from: 76, rate: 0.6333 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.75 }, { from: 91, rate: 0.8 }, { from: 96, rate: 0.875 }],
+        speed:   [{ from: 1, rate: 0.135 }, { from: 25, rate: 0.2 }, { from: 30, rate: 0.27 }, { from: 31, rate: 0.35 }, { from: 36, rate: 0.35 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.45 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.45 }, { from: 61, rate: 0.45 }, { from: 66, rate: 0.5 }, { from: 71, rate: 0.5 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.55 }, { from: 86, rate: 0.55 }, { from: 91, rate: 0.55 }, { from: 96, rate: 0.5625 }],
+        pp:      [{ from: 1, rate: 0.133 }, { from: 25, rate: 0.3 }, { from: 30, rate: 0.341 }, { from: 31, rate: 0.44 }, { from: 36, rate: 0.44 }, { from: 41, rate: 0.48 }, { from: 46, rate: 0.48 }, { from: 51, rate: 0.52 }, { from: 56, rate: 0.52 }, { from: 61, rate: 0.52 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.56 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.64 }, { from: 86, rate: 0.64 }, { from: 91, rate: 0.64 }, { from: 96, rate: 0.7 }]
       },
       // 図鑑と記録は作者が確定（2026-11-26。私の案を作者が直した）
       description: "地属性。千年かけて伸びた石筍が、ある日歩き出したもの。じっとしているあいだにも体が育ち、戦いが長引くほど硬くなる。水に弱い。",
@@ -3472,13 +3520,14 @@
       immunities: [],
       statusResist: { poison: 0, paralysis: 0, sleep: 3, seal: 0,
                       blind: 7, curse: 0, instantDeath: 0 },
-      maxLevel: 75,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.168 }, { from: 25, rate: 0.27 }, { from: 31, rate: 0.315 }, { from: 41, rate: 0.395 }, { from: 51, rate: 0.49 }, { from: 61, rate: 0.4 }, { from: 71, rate: 0.335 }],
-        attack:  [{ from: 1, rate: 0.157 }, { from: 25, rate: 0.26 }, { from: 31, rate: 0.33 }, { from: 41, rate: 0.33 }, { from: 51, rate: 0.43 }, { from: 61, rate: 0.705 }, { from: 71, rate: 0.58 }],
-        defense: [{ from: 1, rate: 0.147 }, { from: 25, rate: 0.27 }, { from: 31, rate: 0.32 }, { from: 41, rate: 0.4 }, { from: 51, rate: 0.41 }, { from: 61, rate: 0.37 }, { from: 71, rate: 0.35 }],
-        speed:   [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.27 }, { from: 31, rate: 0.35 }, { from: 41, rate: 0.415 }, { from: 51, rate: 0.455 }, { from: 61, rate: 0.77 }, { from: 71, rate: 0.78 }],
-        pp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.11 }, { from: 31, rate: 0.35 }, { from: 41, rate: 0.47 }, { from: 51, rate: 0.71 }, { from: 61, rate: 0.55 }, { from: 71, rate: 0.54 }]
+        hp:      [{ from: 1, rate: 0.168 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3087 }, { from: 31, rate: 0.3909 }, { from: 36, rate: 0.4546 }, { from: 41, rate: 0.4909 }, { from: 46, rate: 0.5 }, { from: 51, rate: 0.5182 }, { from: 56, rate: 0.5454 }, { from: 61, rate: 0.5546 }, { from: 66, rate: 0.5818 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.6182 }, { from: 81, rate: 0.6454 }, { from: 86, rate: 0.6546 }, { from: 91, rate: 0.6818 }, { from: 96, rate: 0.6931 }],
+        attack:  [{ from: 1, rate: 0.157 }, { from: 25, rate: 0.26 }, { from: 30, rate: 0.2973 }, { from: 31, rate: 0.35 }, { from: 36, rate: 0.3667 }, { from: 41, rate: 0.3833 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.55 }, { from: 56, rate: 0.7667 }, { from: 61, rate: 0.8333 }, { from: 66, rate: 0.85 }, { from: 71, rate: 0.7833 }, { from: 76, rate: 0.6334 }, { from: 81, rate: 0.45 }, { from: 86, rate: 0.35 }, { from: 91, rate: 0.3166 }, { from: 96, rate: 0.2917 }],
+        defense: [{ from: 1, rate: 0.147 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3315 }, { from: 31, rate: 0.375 }, { from: 36, rate: 0.35 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.425 }, { from: 56, rate: 0.425 }, { from: 61, rate: 0.45 }, { from: 66, rate: 0.475 }, { from: 71, rate: 0.475 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.5 }, { from: 86, rate: 0.525 }, { from: 91, rate: 0.55 }, { from: 96, rate: 0.5625 }],
+        speed:   [{ from: 1, rate: 0.16 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3791 }, { from: 31, rate: 0.6 }, { from: 36, rate: 0.7636 }, { from: 41, rate: 0.7819 }, { from: 46, rate: 0.7636 }, { from: 51, rate: 0.7454 }, { from: 56, rate: 0.7091 }, { from: 61, rate: 0.6546 }, { from: 66, rate: 0.6182 }, { from: 71, rate: 0.5636 }, { from: 76, rate: 0.5455 }, { from: 81, rate: 0.5272 }, { from: 86, rate: 0.4728 }, { from: 91, rate: 0.4545 }, { from: 96, rate: 0.4318 }],
+        pp:      [{ from: 1, rate: 0.14 }, { from: 25, rate: 0.11 }, { from: 30, rate: 0.1467 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.5 }, { from: 41, rate: 0.5 }, { from: 46, rate: 0.5333 }, { from: 51, rate: 0.5667 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.6 }, { from: 66, rate: 0.6333 }, { from: 71, rate: 0.6334 }, { from: 76, rate: 0.6666 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.7 }, { from: 91, rate: 0.7334 }, { from: 96, rate: 0.75 }]
       },
       // 図鑑と記録は作者が確定（2026-11-26。私の案を作者が直した）
       description: "水属性。水の音に紛れて近づき、一息に斬りかかる狼。水をまとった爪で斬りつけ、ときに先手を取り、爪を振り回して何度も斬る。雷に弱い。",
@@ -3561,13 +3610,14 @@
       // 仲間のときの値（作者の表）。主のあいだは data/bosses.js の immuneToStatus・statusResist
       statusResist: { poison: 10, paralysis: 5, sleep: 5, seal: 0,
                       blind: 0, curse: 0, instantDeath: 3 },
-      maxLevel: 80,
+      maxLevel: 99,  // v1.8.3：全員 Lv99（シニガミを除く。作者 2026-12-01）
+      // v1.8.3（2026-12-02）：Lv30 から先は 全モンスター_Lv30-99_案.md の値（区画ごとに作者と決めた Lv99 と伸び方の型）に、Lv30・35・40…95・99 でちょうどなるよう逆算した。Lv29 までは前のまま
       growthRate: {
-        hp:      [{ from: 1, rate: 0.187 }, { from: 25, rate: 0.25 }, { from: 31, rate: 0.292 }, { from: 41, rate: 0.411 }, { from: 51, rate: 0.385 }, { from: 61, rate: 0.41 }, { from: 71, rate: 0.295 }],
-        attack:  [{ from: 1, rate: 0.198 }, { from: 25, rate: 0.26 }, { from: 31, rate: 0.32 }, { from: 41, rate: 0.42 }, { from: 51, rate: 0.72 }, { from: 61, rate: 0.78 }, { from: 71, rate: 0.5 }],
-        defense: [{ from: 1, rate: 0.2 }, { from: 25, rate: 0.27 }, { from: 31, rate: 0.36 }, { from: 41, rate: 0.57 }, { from: 51, rate: 0.55 }, { from: 61, rate: 0.55 }, { from: 71, rate: 0.55 }],
-        speed:   [{ from: 1, rate: 0.174 }, { from: 25, rate: 0.25 }, { from: 31, rate: 0.25 }, { from: 41, rate: 0.35 }, { from: 51, rate: 0.35 }, { from: 61, rate: 0.4 }, { from: 71, rate: 0.5 }],
-        pp:      [{ from: 1, rate: 0.174 }, { from: 25, rate: 0.23 }, { from: 31, rate: 0.37 }, { from: 41, rate: 0.55 }, { from: 51, rate: 0.58 }, { from: 61, rate: 0.37 }, { from: 71, rate: 0.41 }]
+        hp:      [{ from: 1, rate: 0.187 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.2526 }, { from: 31, rate: 0.2643 }, { from: 36, rate: 0.2857 }, { from: 41, rate: 0.3143 }, { from: 46, rate: 0.35 }, { from: 51, rate: 0.3857 }, { from: 56, rate: 0.4071 }, { from: 61, rate: 0.4643 }, { from: 66, rate: 0.5215 }, { from: 71, rate: 0.5857 }, { from: 76, rate: 0.6428 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.7643 }, { from: 91, rate: 0.8286 }, { from: 96, rate: 0.875 }],
+        attack:  [{ from: 1, rate: 0.198 }, { from: 25, rate: 0.26 }, { from: 30, rate: 0.3127 }, { from: 31, rate: 0.5555 }, { from: 36, rate: 0.8 }, { from: 41, rate: 0.8889 }, { from: 46, rate: 0.8667 }, { from: 51, rate: 0.7111 }, { from: 56, rate: 0.4222 }, { from: 61, rate: 0.3778 }, { from: 66, rate: 0.3778 }, { from: 71, rate: 0.5778 }, { from: 76, rate: 0.8444 }, { from: 81, rate: 0.8889 }, { from: 86, rate: 0.8444 }, { from: 91, rate: 0.6889 }, { from: 96, rate: 0.5 }],
+        defense: [{ from: 1, rate: 0.2 }, { from: 25, rate: 0.27 }, { from: 30, rate: 0.3 }, { from: 31, rate: 0.32 }, { from: 36, rate: 0.36 }, { from: 41, rate: 0.36 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.52 }, { from: 56, rate: 0.72 }, { from: 61, rate: 0.82 }, { from: 66, rate: 0.8 }, { from: 71, rate: 0.76 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.44 }, { from: 86, rate: 0.34 }, { from: 91, rate: 0.3 }, { from: 96, rate: 0.275 }],
+        speed:   [{ from: 1, rate: 0.174 }, { from: 25, rate: 0.25 }, { from: 30, rate: 0.373 }, { from: 31, rate: 0.4 }, { from: 36, rate: 0.45 }, { from: 41, rate: 0.45 }, { from: 46, rate: 0.5 }, { from: 51, rate: 0.55 }, { from: 56, rate: 0.5 }, { from: 61, rate: 0.55 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.65 }, { from: 86, rate: 0.65 }, { from: 91, rate: 0.65 }, { from: 96, rate: 0.6875 }],
+        pp:      [{ from: 1, rate: 0.174 }, { from: 25, rate: 0.23 }, { from: 30, rate: 0.2647 }, { from: 31, rate: 0.4667 }, { from: 36, rate: 0.5 }, { from: 41, rate: 0.5333 }, { from: 46, rate: 0.5667 }, { from: 51, rate: 0.6 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.6333 }, { from: 66, rate: 0.6333 }, { from: 71, rate: 0.6667 }, { from: 76, rate: 0.7 }, { from: 81, rate: 0.7 }, { from: 86, rate: 0.7667 }, { from: 91, rate: 0.7333 }, { from: 96, rate: 0.7917 }]
       },
       description: "水属性。鍾乳洞の主と呼ばれている。ぬめる厚い皮に覆われた、大きな山椒魚。普段動きは鈍いが、瞬発的な攻撃をしてくる。雷に弱い。",
       records: {
