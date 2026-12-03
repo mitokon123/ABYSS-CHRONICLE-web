@@ -181,6 +181,12 @@
   ShopSystem.prototype.getFromName = function (from) {
     if (!from) return null;
     var def = this._fromDef(from);
+    // まだ開いていない場所の名前は伏せる（v1.8.4）。game を渡していないとき（開発用の道具）はそのまま
+    var dungeon = (this.data.dungeons || {})[from];
+    if (dungeon && this.game && NS.DungeonCatalog &&
+        !NS.DungeonCatalog.isDungeonKnown(dungeon, this.game.clearedDungeons || {}, this.data)) {
+      return ((this.data.messages || {}).dex || {}).unknownName || "???";
+    }
     return (def && def.name) || from;
   };
 

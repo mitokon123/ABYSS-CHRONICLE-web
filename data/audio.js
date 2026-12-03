@@ -322,7 +322,7 @@
      */
     credits: [
       { label: "音楽", name: "ユーフルカ", url: "https://youfulca.com/", note: "タイトル・拠点・探索・戦闘・主との戦いのBGM" },
-      { label: "音楽", name: "音楽の卵", url: "https://ontama-m.com/", note: "勝利・敗北・萌芽の穴の戦闘・大会の戦闘のBGM" },
+      { label: "音楽", name: "音楽の卵", url: "https://ontama-m.com/", note: "勝利・敗北・一部の戦闘・大会の戦闘のBGM" },   // v1.8.4：遊び方に出るので、まだ行っていない穴の名前を書かない
       { label: "効果音", name: "ポケットサウンド", url: "https://pocket-se.info/", note: "決定・宝箱・階段など" },
       // se_*.wav（技の音・毒以外の状態異常・外れ）はすべて自作なのでクレジット不要。
       // 打撃・斬撃・回復・強化・弱体・泉・帰還（dageki1/2・zangeki1・heal・buff・debuff・izumi・kikan.mp3）は

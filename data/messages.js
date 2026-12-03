@@ -457,7 +457,7 @@
         nextDungeonNoLevel: "次は {name}",                    // name
         allCleared:         "開いている区画は、すべてクリアした",
         nextQualifier:      "次は クロニクル杯 予選（推奨Lv{level}）",   // level（v1.5.0。v1.6.2 から 大会 の項目）
-        qualifierLocked:    "千年樹の根底をクリアすると予選に挑める",
+        qualifierLocked:    "{name}をクリアすると予選に挑める",   // name … 予選が開く条件の場所（まだ開いていなければ ？？？。v1.8.4）
         qualifierPassed:    "予選は勝ち抜いた。本戦は準備中",
         party:              "連れている仲間 {n}/{max}　預かり所 {stored}",  // n, max, stored
         craft:              "いまの素材で作れるもの {n}",       // n, total

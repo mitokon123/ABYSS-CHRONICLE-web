@@ -62,6 +62,20 @@
       return this.isConditionMet(region.unlockedBy, cleared, gameData);
     },
 
+    /**
+     * その場所の名前を見せてよいか（v1.8.4）：ダンジョンも、その地方も開いている。
+     * まだ開いていない場所の名前は、図鑑・工房・持ち物・お店・拠点のひと言で「？？？」にする。
+     * ダンジョンを選ぶ画面の「〇〇をクリアすると開く」と同じ決まり
+     * @param {object|string} dungeon ダンジョンか、その id
+     */
+    isDungeonKnown: function (dungeon, cleared, gameData) {
+      if (typeof dungeon === "string") dungeon = this.get(gameData, dungeon);
+      if (!dungeon) return false;
+      var region = dungeon.region ? ((gameData && gameData.regions) || {})[dungeon.region] : null;
+      return this.isUnlocked(dungeon, cleared || {}, gameData) &&
+             (!dungeon.region || this.isRegionUnlocked(region, cleared || {}, gameData));
+    },
+
     /** その地方の区画のうち、クリアした数と全体の数 { cleared, total } */
     regionProgress: function (gameData, regionId, cleared) {
       var ids = this.idsInRegion(gameData, regionId);
@@ -171,7 +185,7 @@
 
     /**
      * 解放条件が指している場所の名前（無ければ null）。
-     * 店の「まだ開いていない」案内にも使う。
+     * 店の「まだ開いていない」案内にも使う。まだ開いていない場所は「？？？」（v1.8.4）
      */
     conditionName: function (gameData, condition, cleared) {
       if (!condition) return null;
@@ -182,7 +196,9 @@
       for (var i = 0; i < ids.length; i++) {
         if (cleared && cleared[ids[i]]) continue;   // 済んだものは出さない
         var required = this.get(gameData, ids[i]);
-        names.push(required ? required.name : ids[i]);
+        // まだ開いていない場所は名前を伏せる（v1.8.4。拠点の「加護は 〇〇 をクリアすると使える」で見えていた）
+        var known = required && this.isDungeonKnown(required, cleared || {}, gameData);
+        names.push(known ? required.name : (((gameData && gameData.messages) || {}).dungeonSelect || {}).unknownName || "？？？");
       }
 
       if (names.length === 0) return null;

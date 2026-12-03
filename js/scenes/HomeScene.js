@@ -989,7 +989,15 @@
       var Q = NS.Qualifier;
       if (!Q) return "";
       if (Q.isPassed(game)) return T.qualifierPassed || "";
-      if (!Q.isOpen(game)) return T.qualifierLocked || "";
+      if (!Q.isOpen(game)) {
+        // 条件の場所がまだ開いていなければ名前を伏せる（v1.8.4）
+        var need = NS.DungeonCatalog._conditionIds((Q.def(game) || {}).unlockedBy, data);
+        var place = need.map(function (id) {
+          var d = NS.DungeonCatalog.get(data, id);
+          return (d && NS.DungeonCatalog.isDungeonKnown(d, game.clearedDungeons, data)) ? d.name : "？？？";
+        }).join("、");
+        return fill(T.qualifierLocked || "", { name: place });
+      }
       return fill(T.nextQualifier || "", { level: (Q.def(game) || {}).recommendedLevel });
     }
     if (value === "party") {

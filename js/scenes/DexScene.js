@@ -465,9 +465,12 @@
       if (Object.prototype.hasOwnProperty.call(slotDefs, slot)) defs[slot] = slotDefs[slot];
     }
     var dungeons = data.dungeons || {};
+    var clearedNow = this.game.clearedDungeons || {};
     for (var dungeonId in dungeons) {
       if (!Object.prototype.hasOwnProperty.call(dungeons, dungeonId)) continue;
-      defs[dungeonId] = { name: dungeons[dungeonId].name, order: dungeons[dungeonId].order };
+      // まだ開いていない場所の小見出しは「？？？」（v1.8.4。素材は手に入れる前から並ぶので、名前が先に見えていた）
+      var placeKnown = NS.DungeonCatalog.isDungeonKnown(dungeons[dungeonId], clearedNow, data);
+      defs[dungeonId] = { name: placeKnown ? dungeons[dungeonId].name : (this.texts.unknownName || "???"), order: dungeons[dungeonId].order };
     }
     // ダンジョンではない小見出し（恒常素材など。data/categories.js の materialSource）
     var sources = (data.categories || {}).materialSource || {};
@@ -1944,7 +1947,10 @@
       var tables = dungeons[id].featureTables || {};
       var openChest = (tables.chest || []).filter(function (e) { return self._entryOpen(e); });   // 予選の前の書は出さない
       if (tableHas(openChest, itemId)) {
-        lines.push({ text: fillText(texts.sourceChestAt || "宝箱（{name}）", { name: dungeons[id].name }) });
+        // まだ開いていない場所の名前は伏せる（v1.8.4。作者の指定）
+        var known = NS.DungeonCatalog.isDungeonKnown(dungeons[id], cleared, data);
+        lines.push({ text: fillText(texts.sourceChestAt || "宝箱（{name}）", { name: known ? dungeons[id].name : (texts.unknownName || "???") }),
+                     dim: !known });
       }
     }
 
