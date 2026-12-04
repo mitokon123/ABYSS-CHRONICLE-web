@@ -63,8 +63,15 @@
     // 枠を埋めるのはこのときだけ。以後は交代（replaceSlot）でしか変わらない
     this._resetFieldMarks();
     this.slots = aliveMembers(this.allies, this.fieldSize);
-    // 最初から場に出ている仲間に印を付ける（勝ったときの愛情度に使う）
-    for (var i = 0; i < this.slots.length; i++) this.slots[i]._appeared = true;
+    // 戦える仲間が枠より少ないときは、空いた枠を倒れた仲間で埋める（v1.8.5。作者の指定）。
+    // 戦闘の途中で倒れた仲間が枠に残るのと同じ見え方にする（前は枠ごと消えていた）
+    for (var f = 0; f < this.allies.length && this.slots.length < this.fieldSize; f++) {
+      if (this.allies[f].isFainted() && this.slots.indexOf(this.allies[f]) < 0) this.slots.push(this.allies[f]);
+    }
+    // 最初から場に出ている仲間に印を付ける（勝ったときの愛情度に使う）。倒れたまま始まった仲間は付けない
+    for (var i = 0; i < this.slots.length; i++) {
+      if (!this.slots[i].isFainted()) this.slots[i]._appeared = true;
+    }
   };
 
   /**
@@ -4044,7 +4051,9 @@
 
     for (var i = 0; i < this.allies.length; i++) {
       var ally = this.allies[i];
-      if (!ally._appeared || !ally.gainAffection) continue;
+      // 倒れたまま始まって、途中で起こされて立っている仲間も数える（v1.8.5）
+      var standing = this.slots.indexOf(ally) >= 0 && !ally.isFainted();
+      if (!(ally._appeared || standing) || !ally.gainAffection) continue;
 
       var result = ally.gainAffection(amount);
       if (result.to <= result.from) continue;
