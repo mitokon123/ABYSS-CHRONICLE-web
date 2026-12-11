@@ -90,11 +90,19 @@
 
     // 見出しごとにまとめる（分類 → 装備の枠）
     var groups = {};
+    // 前に工房を開いたときには無かったレシピは、いちばん上の「新しいレシピ」の枠へ（1.9.0。HomeScene._markSeen が控える）
+    var newIds = this.game.craftNewIds || {}, newRows = [];
     for (var i = 0; i < recipes.length; i++) {
       var item = data.getItem(recipes[i].result.item);
       if (!item) continue;
       var ready = this.craftSystem.canCraft(this.game, recipes[i]).ok;
       if (!matchesFilter(filter, item, ready)) continue;
+      if (newIds[recipes[i].id]) {
+        newRows.push({ type: "entry", label: item.name, icon: item.icon,
+          right: (recipes[i].gold || 0) > 0 ? (recipes[i].gold + "G") : "",
+          color: ready ? t.textColor : t.hintColor, value: recipes[i] });
+        continue;
+      }
       var categoryId = item.category || "other";
       var slot = item.equip ? NS.EffectSystem.slotOf(item) : null;
       var key = categoryId + (slot ? "/" + slot : "");
@@ -108,6 +116,10 @@
 
     var ordered = Object.keys(groups).sort(function (a, b) { return groups[a].order - groups[b].order; });
     var rows = [];
+    if (newRows.length > 0) {
+      rows.push({ type: "header", label: "- " + (this.texts.newHeader || "新しいレシピ") + " -", color: t.cursorColor || "#ffd75e" });
+      rows = rows.concat(newRows);
+    }
     var lastCategory = null;
 
     for (var g = 0; g < ordered.length; g++) {

@@ -24,6 +24,11 @@
  *                 運だけで一気に崩れる回ができてしまうため）。ブレスは書かなくても false
  * evadable      : false と書くと、相手の回避率（monsters.js の evasion）で
  *                 かわされなくなる。省略すると かわされる（ブレスは書かなくても false）
+ *                 決まり（1.9.0・2026-12-10 作者）：
+ *                   弱体・状態異常だけの技（ダメージなし）… false
+ *                   属性の共鳴 … 1・2段目は全体でも かわされる／3段目は false（朧羽の命中の弱体は通る）／4段目は sureHit
+ *                   体技・斬撃のダメージ技は、毒などが付いていても かわされる（烈火崩地斬だけ false）
+ *                   彗星のサンバ・不動のボレロは false
  * target        : 対象。次の3つが書ける
  *     "enemy"      … 相手を1体選ぶ
  *     "self"       … 自分。相手を選ばずに出せる
@@ -52,7 +57,8 @@
  *                 ★ 攻撃力では変わらない固定値にすること。
  *                   攻撃力に比例させると、育てるほど回復量まで伸びて手がつけられなくなる
  * ▼ modifier : 一時的な強化・弱体（バフ／デバフ）。書かなければ何も掛からない
- *     duration : 何ターン続くか。かけたターンを含めて数える
+ *     duration : 何ターン続くか。かけたターンは数えず、次のターンから数える（1.9.0 から。1.8.5 までは、かけたターンを含めて数えた）
+ *     thisTurnOnly : true なら、かけたターンも数える（立ち塞がるのように、そのターンだけ効くもの）
  *     effects  : 掛かる効果。書き方は data/abilities.js の特性とまったく同じ
  *                （statMultiplier / statBonus / damageDealt / damageTaken）
  *     message  : かかったときの文（省略時は messages.js の modifierUp / modifierDown）
@@ -88,7 +94,7 @@
  *                 演出の色と技の並べ替えは element を使う
  * hits          : 何回当てるか（二連斬り＝2）。1回ずつ命中を判定する
  * randomTargets : true なら hits の1回ごとに、向かい側の盤面からでたらめに1体選ぶ（歯車投げ。v1.3.0）
- * maxDamage     : 1回あたりのダメージの上限（二連斬り＝200。何回か当てる技は1回ずつに掛かる）。書かなければ上限なし
+ * maxDamage     : 1回あたりのダメージの上限（二連斬り＝200。何回か当てる技は1回ずつに掛かる）。書かなければ data/battle.js の damage.maxDamage（999）だけ
  * modifierSe    : 強化・弱体が掛かった瞬間の音を変えたいときだけ書く（null で鳴らさない。エレメントバリア）。
  *                 書かなければ buff / debuff が鳴る（BattleScene._playModifierSe）
  * description   : 技を選ぶときに出る説明文
@@ -396,7 +402,7 @@
       power: 0,
       pp: 2,
       accuracy: 1.0,
-      target: "enemy",
+      target: "enemy", evadable: false,
       // こうかと同じく無属性。耐性で効いたり効かなかったりすると分かりにくいため
       element: "none",
       effect: "drainAway",
@@ -535,7 +541,7 @@
      * 光の2段目のシャインが、もう同じ帯で釣り合っているため）。
      * 覚えるのは同じ属性の1段目を覚える種族で、Lv18 前後（data/monsters.js の learnset）。
      * いまの敵（深層 Lv10〜15・毒沼 Lv14〜19）は、ほとんど使ってこない高さに置いてある。
-     * 全体の技は、今の全体技と同じく「よけられない・クリティカルなし」。
+     * 全体の技はクリティカルなし。よけられる（1.9.0 から。作者の指定）。
      * 音は2段目専用の se_*_2.wav（data/audio.js の flame〜volt）
      */
     flame: {
@@ -580,7 +586,6 @@
       effect: "galeSweep",
       effectAt: "center",
       se: "gale",
-      evadable: false,
       canCritical: false,
       description: "吹き荒れる風で、相手全体を切り裂く。"
     },
@@ -603,7 +608,7 @@
         popup: "被ダメージ上昇",
         effects: [ { type: "damageTaken", value: 1.10 } ]
       },
-      description: "岩の棘で突き上げる。当たった相手は2ターンのあいだ、受けるダメージが少し増える。"
+      description: "岩の棘で突き上げる。当たった相手は2ターンのあいだ、受けるダメージが少し増える（共鳴とブレスは増えない）。"
     },
 
     darkNebula: {
@@ -618,7 +623,6 @@
       effect: "darkNebula",
       effectAt: "center",
       se: "darkNebula",
-      evadable: false,
       canCritical: false,
       description: "闇の雲を広げ、相手全体を呑み込む。"
     },
@@ -636,7 +640,6 @@
       effect: "thunderstorm",
       effectAt: "center",
       se: "volt",
-      evadable: false,
       canCritical: false,
       status: { id: "paralysis", chance: 0.15 },
       description: "雷を降らせ、相手全体を撃つ。麻痺させることがある。"
@@ -666,6 +669,7 @@
       cover: true,
       modifier: {
         duration: 1,
+        thisTurnOnly: true,   // そのターンだけ（1.9.0 から強化はかけたターンを数えないので、書いておく）
         message: "{target} は 仲間の前に立ち塞がった!",
         popup: "全ダメージ引き受け",
         effects: [ { type: "damageTaken", value: 0.75 } ]
@@ -785,7 +789,7 @@
       power: 0,
       pp: 7,
       accuracy: 1.0,
-      target: "enemy",
+      target: "enemy", evadable: false,
       element: "dark",
       effect: "blueGlare",
       se: "dark",
@@ -806,7 +810,7 @@
       power: 0,
       pp: 4,
       accuracy: 1.0,
-      target: "enemy",
+      target: "enemy", evadable: false,
       element: "none",
       effect: "lullaby",
       status: { id: "sleep", chance: 0.75 },
@@ -822,7 +826,7 @@
       power: 0,
       pp: 4,
       accuracy: 1.0,
-      target: "enemy",
+      target: "enemy", evadable: false,
       element: "light",
       effect: "glareBeam",
       se: "light",
@@ -890,7 +894,7 @@
       // v1.5.1（作者の指定 2026-11-22）：攻撃 ×1.15 → 与えるダメージ ×1.15（ハウリングと同じ種類）
       modifier: { duration: 3, message: "{target} の 攻める力が 上がった!", popup: "与ダメージ上昇", exclusive: "powerUp",
         effects: [ { type: "damageDealt", value: 1.15 } ] },
-      description: "仲間を鼓舞する舞で、味方全体の与えるダメージを3ターンのあいだ少し上げる。"
+      description: "仲間を鼓舞する舞で、味方全体の与えるダメージを3ターンのあいだ少し上げる。共鳴とブレスには効かない。"
     },
     fortressForm: {
       id: "fortressForm", name: "堅守の陣", kind: "dance", power: 0, pp: 12, accuracy: 1.0,
@@ -907,7 +911,7 @@
       // 2026-11-18 作者の指定で ×1.35 → ×1.20。鼓舞の舞とは重ならない（exclusive。強いほうだけ効く。説明には書かない＝作者の指定）
       modifier: { duration: 3, message: "{target} の 力が 共鳴している!", popup: "与ダメージ上昇", exclusive: "powerUp",
         effects: [ { type: "damageDealt", value: 1.20 } ] },
-      description: "自分の力を共鳴させ、3ターンのあいだ与えるダメージを上げる。"
+      description: "自分の力を共鳴させ、3ターンのあいだ与えるダメージを上げる。共鳴とブレスには効かない。"
     },
     // エレメントバリア（v1.8.0。作者の仕様 2026-11-26）。〇〇ベール7つの代わり（敵の属性がわからないと使えず、7つも枠を取っていたため）。
     // 味方全体・全属性への耐性 +3・3ターン・PP8。音はベールと同じ se_veil（modifierSe: null で、掛かったときの強化の音は鳴らさない）。
@@ -924,7 +928,7 @@
     // 弱体なので弱体への耐性が掛かる（主は入りにくい）。覚えるのはヌマボネ 30・ヨドミ 32・ミズマイマイ 33・セキジュン 33・キノコン 35（作者）
     elementBreak: {
       id: "elementBreak", name: "エレメントブレイク", kind: "resonance", power: 0, pp: 8, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "elementBreak",
+      target: "enemy", evadable: false, element: "none", effect: "elementBreak",
       modifier: { duration: 3, message: "{target} は すべての属性に 弱くなった!", popup: "全属性耐性低下",
         effects: [ { type: "resistBonus", element: "all", value: -2 } ] },
       description: "相手1体の、すべての属性への耐性を3ターンのあいだ下げる。"
@@ -937,8 +941,9 @@
      *   リバーサル … 相手の通常攻撃と斬撃を返す
      *   返したダメージは、撃った側が自分に当てたものとして計算し直す（撃った側の攻撃・防御・強化・弱体・耐性で決まる）。
      *   返した側はダメージを受けない。返った技はもう一度は返らない。全体の技は、返す相手のぶんだけ返る。
-     *   撃った側に「攻撃の強化」（攻撃力・与えるダメージだけを上げる強化：ブレイブ・ウォークライ・オーバードライブ・鼓舞の舞・ハウリング）が
-     *   掛かっていれば、返されずにそのまま当たる（ちからため・王の号令は入らない）。味方から受けた技は返さない。
+     *   リバーサルは、撃った側に「攻撃の強化」（攻撃力・与えるダメージだけを上げる強化：ブレイブ・ウォークライ・オーバードライブ・鼓舞の舞・ハウリング）が
+     *   掛かっていれば、返されずにそのまま当たる（ちからため・王の号令は入らない）。リフレクトは強化があっても返す
+     *   （共鳴は攻撃の強化で強くならないため。1.9.0 作者 12-07）。味方から受けた技は返さない。
      *   働かせるのは BattleSystem._reflectorFor（効果の種類 reflect。against: "resonance" / "physical"）
      */
     reflect: {
@@ -946,7 +951,7 @@
       target: "ally", element: "none", effect: "reflectWall",
       modifier: { duration: 3, message: "{target} の まわりに 共鳴を はね返す 壁が できた!", popup: "共鳴を反射",
         effects: [ { type: "reflect", against: "resonance" } ] },
-      description: "味方1体のまわりに壁を張り、3ターンのあいだ相手の共鳴をはね返す。攻撃の強化が掛かった相手の共鳴は防げない。"
+      description: "味方1体のまわりに壁を張り、3ターンのあいだ相手の共鳴をはね返す。"
     },
     reversal: {
       id: "reversal", name: "リバーサル", kind: "resonance", power: 0, pp: 12, accuracy: 1.0,
@@ -969,7 +974,7 @@
     slowDance: {
       // v1.8.0（2026-11-25 作者の指定）：素早さ ×0.5・PP3 → ×0.8・PP7（強すぎた）
       id: "slowDance", name: "足止めの舞", kind: "dance", power: 0, pp: 7, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "entangle",
+      target: "enemy", evadable: false, element: "none", effect: "entangle",
       modifier: { duration: 3, message: "{target} の 足が 重くなった!",
         effects: [ { type: "statMultiplier", stat: "speed", value: 0.8 } ] },
       description: "まとわりつく舞で、相手1体の素早さを3ターンのあいだ下げる。"
@@ -993,7 +998,7 @@
     },
     sealSong: {
       id: "sealSong", name: "サイレス", kind: "resonance", power: 0, pp: 4, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "sealRing",
+      target: "enemy", evadable: false, element: "none", effect: "sealRing",
       status: { id: "seal", chance: 0.7 },
       description: "共鳴を乱す響きで、相手1体を封印にすることがある。"
     },
@@ -1042,7 +1047,7 @@
 
     // リザレクト・キュアオール（2026-11-06 作者の指定。種類は共鳴にした。キュアの仲間）。
     // revive … 倒れた味方を起こす。chance は起きる確率、hpRatio は戻るHPの割合（神鳥の羽と同じ起こし方）。
-    //          外れてもPPは払う。敵は使わない（BattleSystem._chooseEnemyAction）。
+    //          外れてもPPは払う。敵も、倒れた仲間がいるときに使う（BattleSystem._chooseEnemyAction。1.9.0 作者 12-07）。
     //          作戦で使うのは reviveSafeHp を書いた作戦だけ（data/battle.js。いまは「仲間を守る」）
     resurrect: {
       id: "resurrect", name: "リザレクト", kind: "resonance", power: 0, pp: 10, accuracy: 1.0,
@@ -1059,7 +1064,7 @@
 
     // 樹液の膜（ジュエキスライムの絆の技。2026-11-11 作者の指定：単体・水・PP18・4ターンのあいだ毎ターン HP10〜15% と PP3）。
     // 種類は書かれていなかったので、キュアの仲間として共鳴にした（私の判断。封印で止まる）。
-    // 戻すのはターンの終わり（BattleSystem._tickRegen の regenOverTime・_tickPpRegen）。使ったターンから数えて4回。
+    // 戻すのはターンの終わり（BattleSystem._tickRegen の regenOverTime・_tickPpRegen）。使ったターンと、そのあと4ターンで5回（1.9.0 から。かけたターンを数えないため）。
     // 特性「再生」や装備の毎ターン回復とは別に戻る（重なる）。探索中は使えない（戦闘のあいだだけの効果のため）。
     // 演出は専用の sapVeil（琥珀のしずく → 膜が体を包む → 光と泡。data/effects.js）
     sapVeil: {
@@ -1085,10 +1090,10 @@
     chargeUp: {
       id: "chargeUp", name: "ちからため", kind: "body", power: 0, pp: 0, accuracy: 1.0,
       target: "self", element: "none", effect: "gather", se: "charge",
-      charge: { min: 1.85, max: 2.25 },
+      charge: { min: 1.66, max: 1.88 },   // 1.9.0 で 1.85〜2.25 → 1.66〜1.88（作者の指定 2026-12-09）
       // 乗るのは1体の通常攻撃・体技・斬撃だけ（v1.4.1 作者の指定。BattleSystem._chargeApplies）。
       // 次の自分の手番で乗る技を使わなければ消える（動けなかったときも）。ためている間に使っても何も起きない
-      description: "力をためる。次の手番の、1体への攻撃・体技・斬撃のダメージが1.85〜2.25倍になる。"
+      description: "力をためる。次の手番の、1体への攻撃・体技・斬撃のダメージが1.66〜1.88倍になる。"
     },
     doubleSlash: {
       // 2026-10-20 作者の指定で 威力12 → 10・1回のダメージ上限200（斬撃は攻撃力がよく効き、2回ぶん伸びるので終盤に強すぎた）。
@@ -1143,7 +1148,7 @@
     // 種類は斬撃、混合の計算（よく効くほう）・クリティカルなし・演出は私の案。
     blazingRift: {
       id: "blazingRift", name: "烈火崩地斬", kind: "slash", power: 1.0, pp: 15, accuracy: 1.0,
-      target: "allEnemies", element: "fire", element2: "earth",
+      target: "allEnemies", evadable: false, element: "fire", element2: "earth",
       effect: "blazingRift", effectAt: "center", se: "fire", canCritical: false,
       description: "炎の刃で大地ごと斬り裂き、相手全体を攻撃する。火と地のうち、よく効くほうの属性で当たる。"
     },
@@ -1231,7 +1236,7 @@
       power: 0,
       pp: 5,
       accuracy: 1.0,
-      target: "enemy",
+      target: "enemy", evadable: false,
       element: "none",
       effect: "dazzleEye",
       // 2026-11-18 作者の指定で 60% → 80%
@@ -1297,7 +1302,7 @@
     // デス。相手1体に即死を 75%（v1.4.1：35% → 90%。v1.5.0：90% → 75%。耐性3で52.5%・5で37.5%）
     death: {
       id: "death", name: "デス", kind: "resonance", power: 0, pp: 6, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "deathMark", se: "death",
+      target: "enemy", evadable: false, element: "none", effect: "deathMark", se: "death",
       status: { id: "instantDeath", chance: 0.75 },
       description: "死の響きで、相手1体を即死させることがある。"
     },
@@ -1337,7 +1342,6 @@
      *   notSelf       … 味方を選ぶ技で、自分は選べない
      *   cleanse       … 弱体をすべて消す（リフレッシュ）
      *   heal.full     … HP を全快（キュアリス）。焦熱のときは減っているぶんの半分
-     *   enemyRevive   … 敵も倒れた仲間を起こすのに使う（リザレクション）
      *   extraStatus   … 2つ目の状態異常（セイントノヴァの封印）
      *   modifier.chance … 弱体が掛かる確率（書かなければ必ず。弱体への耐性はそのあと）
      *   modifier.name / endMessage … 弱体の名前（焦熱・裂傷）と、切れたときの文
@@ -1400,7 +1404,7 @@
       target: "allEnemies", element: "earth", effect: "earthCollapse", effectAt: "center", se: "earthBreathMax",
       modifier: { duration: 3, message: "{target} の 足もとが 崩れた!", popup: "被ダメージ上昇",
         effects: [ { type: "damageTaken", value: 1.2 } ] },
-      description: "大地を崩す息を吐き、相手全体を落とす。3ターンのあいだ、受けるダメージが増える。"
+      description: "大地を崩す息を吐き、相手全体を落とす。3ターンのあいだ、受けるダメージが増える（共鳴とブレスは増えない）。"
     },
     // 光芒万丈は使い手がまだいない。使い手ができるまで図鑑に出さない（波さらいと同じ。作者の指定 2026-11-25）
     radiantBreath: {
@@ -1469,14 +1473,14 @@
     // C. 弱体（共鳴・3ターン。弱体への耐性が掛かる）
     crack: {
       id: "crack", name: "クラック", kind: "resonance", power: 0, pp: 5, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "crack",
+      target: "enemy", evadable: false, element: "none", effect: "crack",
       modifier: { duration: 3, message: "{target} の 守りに ひびが入った!",
         effects: [ { type: "statMultiplier", stat: "defense", value: 0.7 } ] },
       description: "守りにひびを入れる響きで、相手1体の防御を3ターンのあいだ下げる。"
     },
     slow: {
       id: "slow", name: "スロウ", kind: "resonance", power: 0, pp: 6, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "slow",
+      target: "enemy", evadable: false, element: "none", effect: "slow",
       modifier: { duration: 3, message: "{target} の 足が 重くなった!",
         effects: [ { type: "statMultiplier", stat: "speed", value: 0.7 } ] },
       description: "動きを鈍らせる響きで、相手1体の素早さを3ターンのあいだ下げる。"
@@ -1499,14 +1503,14 @@
     },
     shatterArmor: {
       id: "shatterArmor", name: "シャター", kind: "resonance", power: 0, pp: 16, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "shatterArmor",
+      target: "enemy", evadable: false, element: "none", effect: "shatterArmor",
       modifier: { duration: 3, message: "{target} の 守りが 砕けた!",
         effects: [ { type: "statMultiplier", stat: "defense", value: 0.5 } ] },
       description: "守りを砕く響きで、相手1体の防御を3ターンのあいだ大きく下げる。"
     },
     bind: {
       id: "bind", name: "バインド", kind: "resonance", power: 0, pp: 25, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "bind",
+      target: "enemy", evadable: false, element: "none", effect: "bind",
       modifier: { duration: 3, message: "{target} は 縛りつけられた!",
         effects: [ { type: "statMultiplier", stat: "speed", value: 0.5 } ] },
       description: "縛りつける響きで、相手1体の素早さを3ターンのあいだ大きく下げる。"
@@ -1525,12 +1529,11 @@
       heal: { full: true },
       description: "味方全体のHPをすべて回復する。"
     },
-    // 敵も使う（作者の指定 2026-11-25）。起こされた相手を倒し直しても、経験値・お金・落とし物は1回ぶんだけ
+    // 敵も使う（作者の指定 2026-11-25）。起こされた相手を倒し直しても、経験値・お金・落とし物は1回ぶんだけ（リザレクトも同じ）
     resurrection: {
       id: "resurrection", name: "リザレクション", kind: "resonance", power: 0, pp: 25, accuracy: 1.0,
       target: "ally", element: "none", effect: "resurrection", se: "revive",
       revive: { hpRatio: 1.0, chance: 1.0 },
-      enemyRevive: true,
       description: "倒れた味方1体を必ず起こし、HPをすべて回復する。"
     },
 
@@ -1578,13 +1581,13 @@
     // F. 属性技の3段目・4段目（共鳴）。4段目（tier: 4）は必中で、命中の弱体を受けない
     blaze: {
       id: "blaze", name: "ブレイズ", kind: "resonance", power: 90, pp: 16, accuracy: 1.0,
-      target: "enemy", element: "fire", effect: "blazeVortex", se: "flame",
+      target: "enemy", evadable: false, element: "fire", effect: "blazeVortex", se: "flame",
       criticalBonus: 0.12,
       description: "燃え盛る炎で、相手1体を焼く。クリティカルが出やすい。"
     },
     torrent: {
       id: "torrent", name: "トレント", kind: "resonance", power: 85, pp: 10, accuracy: 1.0,
-      target: "enemy", element: "water", effect: "torrentJet", se: "wave",
+      target: "enemy", evadable: false, element: "water", effect: "torrentJet", se: "wave",
       drain: 0.15,
       description: "激しい水流で相手1体を打つ。与えたダメージの一部を吸い取る。"
     },
@@ -1596,20 +1599,20 @@
     },
     rockBurst: {
       id: "rockBurst", name: "ロックバースト", kind: "resonance", power: 90, pp: 14, accuracy: 1.0,
-      target: "enemy", element: "earth", effect: "rockBurst", se: "rockSpike",
+      target: "enemy", evadable: false, element: "earth", effect: "rockBurst", se: "rockSpike",
       modifier: { duration: 2, message: "{target} の 守りに ひびが入った!", popup: "被ダメージ上昇",
         effects: [ { type: "damageTaken", value: 1.15 } ] },
-      description: "岩を炸裂させて相手1体を打つ。2ターンのあいだ、受けるダメージが増える。"
+      description: "岩を炸裂させて相手1体を打つ。2ターンのあいだ、受けるダメージが増える（共鳴とブレスは増えない）。"
     },
     prism: {
       id: "prism", name: "プリズム", kind: "resonance", power: 90, pp: 15, accuracy: 1.0,
-      target: "enemy", element: "light", effect: "prism", se: "shine",
+      target: "enemy", evadable: false, element: "light", effect: "prism", se: "shine",
       status: { id: "blind", chance: 0.5 },
       description: "分かれた光で相手1体を射る。盲目にすることがある。"
     },
     abyss: {
       id: "abyss", name: "アビス", kind: "resonance", power: 90, pp: 15, accuracy: 1.0,
-      target: "enemy", element: "dark", effect: "abyss", se: "darkNebula",
+      target: "enemy", evadable: false, element: "dark", effect: "abyss", se: "darkNebula",
       status: { id: "curse", chance: 0.3 },
       description: "深い闇で相手1体を呑む。呪うことがある。"
     },
@@ -1646,7 +1649,7 @@
       tier: 4, sureHit: true, canCritical: false,
       modifier: { duration: 2, message: "{target} の 守りに ひびが入った!", popup: "被ダメージ上昇",
         effects: [ { type: "damageTaken", value: 1.15 } ] },
-      description: "大地を炸裂させ、相手全体を打つ。2ターンのあいだ、受けるダメージが増える。必ず当たる。"
+      description: "大地を炸裂させ、相手全体を打つ。2ターンのあいだ、受けるダメージが増える（共鳴とブレスは増えない）。必ず当たる。"
     },
     saintNova: {
       id: "saintNova", name: "セイントノヴァ", kind: "resonance", power: 210, pp: 26, accuracy: 1.0,
@@ -1697,6 +1700,19 @@
       target: "enemy", element: "water", effect: "dropCleave",
       priority: true,
       description: "雫が落ちきるより速く、水の刃で相手1体を斬りつける。必ずそのターンの最初に動く。"
+    },
+    // ミドロモの絆の技（1.9.0。名前・体技・水・相手1体・3ターン・素早さ ×0.5・毎ターン最大HPの6%を吸い取る・PP30 は作者の指定 2026-12-07）。
+    // 当てたときのダメージはない。主にも6%（上限なし。主は弱体に強いので、それで釣り合う＝作者 2026-12-08）。
+    // ミドロモが倒れたり下がったりしても吸い取るのは続き、回復だけしない（BattleSystem._drainToCaster）。掛け直すと3ターンに戻る
+    deepEmbrace: {
+      id: "deepEmbrace", name: "水底の抱擁", kind: "body", power: 0, pp: 30, accuracy: 1.0,
+      target: "enemy", evadable: false, element: "water", effect: "deepEmbrace", se: "water",
+      modifier: { duration: 3, name: "水底の抱擁", popup: "素早さ低下・HP吸収",
+        message: "{target} は 水底に 抱きこまれた!",
+        endMessage: "{target} は 水底の抱擁から 抜け出した。",
+        effects: [ { type: "statMultiplier", stat: "speed", value: 0.5 },
+                   { type: "slipDamage", ratio: 0.06, drainToCaster: true } ] },
+      description: "水底へ抱きこみ、3ターンのあいだ相手1体の素早さを大きく下げ、ターンの終わりごとに最大HPの6%を吸い取る。"
     },
     torrentSlash: {
       id: "torrentSlash", name: "激流斬り", kind: "slash", power: 1.3, pp: 10, accuracy: 1.0,
@@ -1768,13 +1784,13 @@
       id: "swordDance", name: "つるぎの舞", kind: "dance", power: 0.4, pp: 15, accuracy: 1.0,
       target: "enemy", element: "none", effect: "swordDance",
       damageFormula: "normalRate", canCritical: false,
-      hits: 3, hitsMax: 6, randomTargets: true, maxDamage: 100,
+      hits: 3, hitsMax: 6, randomTargets: true, maxDamage: 150,   // 1.9.0 で上限 100 → 150（作者 2026-12-09）
       description: "刃のように舞い、ランダムな対象を3〜6回斬る。"
     },
     burstFist: {
       id: "burstFist", name: "ばくれつけん", kind: "body", power: 0.5, pp: 15, accuracy: 1.0,
       target: "enemy", element: "none", effect: "burstFist",
-      hits: 4, randomTargets: true, maxDamage: 150,
+      hits: 4, randomTargets: true, maxDamage: 200,   // 1.9.0 で上限 150 → 200（作者 2026-12-09）
       description: "目にも止まらぬ拳を4回、ランダムな対象に打ち込む。"
     },
     heatHaze: {
@@ -1795,18 +1811,18 @@
     },
     cometSamba: {
       id: "cometSamba", name: "彗星のサンバ", kind: "dance", power: 1, pp: 20, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "cometSamba",
+      target: "enemy", evadable: false, element: "none", effect: "cometSamba",
       damageFormula: { stat: "speed", factor: 0.15, defenseFactor: 0.1 }, powerText: "素早さ",
       canCritical: false,
-      hits: 4, randomTargets: true, maxDamage: 150,
+      hits: 4, randomTargets: true, maxDamage: 200,   // 1.9.0 で上限 150 → 200（作者 2026-12-09）
       description: "彗星のような速さで踊り、4回、ランダムな対象を攻撃する。自分の素早さが高いほど強い。"
     },
     steadyBolero: {
       id: "steadyBolero", name: "不動のボレロ", kind: "dance", power: 1, pp: 20, accuracy: 1.0,
-      target: "enemy", element: "none", effect: "steadyBolero",
+      target: "enemy", evadable: false, element: "none", effect: "steadyBolero",
       damageFormula: { stat: "defense", factor: 0.15, defenseFactor: 0.1 }, powerText: "防御",
       canCritical: false,
-      hits: 4, randomTargets: true, maxDamage: 150,
+      hits: 4, randomTargets: true, maxDamage: 200,   // 1.9.0 で上限 150 → 200（作者 2026-12-09）
       description: "どっしりと構えて踊り、4回、ランダムな対象を攻撃する。自分の防御が高いほど強い。"
     },
 

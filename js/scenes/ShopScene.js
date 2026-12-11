@@ -332,7 +332,7 @@
   ShopScene.prototype._buildBlessingRows = function () {
     var blessings = this.game.data.blessings || {};
     var t = this.theme;
-    var rows = [];
+    var rows = [], newRows = [];
 
     for (var id in blessings) {
       if (!Object.prototype.hasOwnProperty.call(blessings, id)) continue;
@@ -350,7 +350,7 @@
       var owned = this.game.hasBoughtBlessing(id);
       var affordable = this.game.canAfford(blessing.price || 0);
 
-      rows.push({
+      (this._isNewKey("blessing:" + id) ? newRows : rows).push({
         type: "entry",
         label: blessing.name,
         right: owned ? (this.texts.blessingOwned || "所持")
@@ -364,17 +364,32 @@
       });
     }
 
-    if (rows.length === 0) {
+    if (rows.length === 0 && newRows.length === 0) {
       rows.push({ type: "header", label: this.texts.noBlessings || "売り物がない", color: t.hintColor });
     }
-    return rows;
+    return this._withNewSection(newRows, rows);
+  };
+
+  // --- 新商品の枠（1.9.0。作者「ショップや工房で新商品みたいな枠を一番上に作ってほしい、それぞれの中でね」） ---
+
+  /** 前に店を開いたときには並んでいなかったか（HomeScene._markSeen が開くときに game.shopNewKeys へ控える） */
+  ShopScene.prototype._isNewKey = function (key) {
+    var keys = this.game.shopNewKeys;
+    return !!(keys && keys[key]);
+  };
+
+  /** 新しく並んだ品を、いちばん上の「新商品」の枠にまとめる（無ければそのまま）。いまの店・札・絞り込みに当てはまるものだけ */
+  ShopScene.prototype._withNewSection = function (newRows, rows) {
+    if (newRows.length === 0) return rows;
+    var head = { type: "header", label: "- " + (this.texts.newHeader || "新商品") + " -", color: this.theme.cursorColor || "#ffd75e" };
+    return [head].concat(newRows, rows);
   };
 
   /** 店に並んでいる品物。買えないものは薄く表示する */
   ShopScene.prototype._buildBuyRows = function () {
     var stock = this.shop.getStock(this.game.clearedDungeons, this.getShop());
     var t = this.theme;
-    var rows = [];
+    var rows = [], newRows = [];
     var lastCategory = null;
     var lastFrom = null;
     var filter = this._currentFilter();
@@ -383,6 +398,16 @@
       var item = stock[i].item;
       if (!this._inTab(item)) continue;
       if (!filterMatches(filter, item, stock[i].from)) continue;
+
+      // 新しく並んだ品は、いちばん上の「新商品」の枠へ（もとの見出しの下には出さない）
+      if (this._isNewKey("item:" + item.id)) {
+        newRows.push({
+          type: "entry", label: item.name, icon: item.icon, right: stock[i].price + "G",
+          color: this.game.canAfford(stock[i].price) ? t.textColor : t.hintColor,
+          value: { itemId: item.id, price: stock[i].price }
+        });
+        continue;
+      }
 
       // 分類が変わったら見出しを挟む（持ち物の画面と同じ見せ方にそろえる）
       var category = this.shop.getCategory(item);
@@ -414,7 +439,7 @@
         value: { itemId: item.id, price: stock[i].price }
       });
     }
-    return rows;
+    return this._withNewSection(newRows, rows);
   };
 
   /** 分類の見出し。持ち物・図鑑と同じ形にそろえる */
@@ -1165,10 +1190,12 @@
     worn.push(item.id);
 
     var changes = this._statChanges(member, worn).filter(function (c) { return c.after !== c.before; });
-    if (changes.length === 0) {
+    // 耐性の変わり方（1.9.0 作者「耐性の上がる量が見れるように」）。能力の行の下に1行で
+    var resist = NS.EffectSystem.resistChanges(member, worn, data);
+    if (changes.length === 0 && resist.length === 0) {
       row.right = texts.compareNone || "";
       row.rightColor = t.hintColor;
-    } else {
+    } else if (changes.length > 0) {
       // 上がる能力は緑、下がる能力は赤。1つずつ色を分ける
       // （2026-11-12 作者「＋とーの色表記の間違い。どちらかに依存してしまっている」。前は行ごと1色だった）
       var upColor = t.hpBarHigh || "#5fd18c";
@@ -1180,6 +1207,30 @@
       row.right = row.rightParts.map(function (p) { return p.text; }).join(" ");
     }
     lines.push(row);
+
+    if (resist.length) {
+      var up = t.hpBarHigh || "#5fd18c", down = t.hpBarLow || "#e8542a";
+      var parts = resist.map(function (rc) {
+        return { icon: rc.icon, color: rc.delta > 0 ? up : rc.delta < 0 ? down : t.hintColor,
+                 text: fill(texts.compareResist, { name: rc.name, delta: rc.delta > 0 ? "+" + rc.delta : rc.delta < 0 ? String(rc.delta) : "±0" }) };
+      });
+      // 欄の幅に収まるように折り返す（入れ替えで外す装備の耐性も出るので、長くなることがある）。
+      // 1つぶんの幅は DetailPane の parts と同じ：絵 17・文・間 10
+      var ctx = this.panel && this.panel.ctx;
+      var D = (this.layout && this.layout.detail) || {};
+      var maxW = (D.w || 368) - 64;
+      var lineParts = [], used = 0;
+      for (var pi = 0; pi < parts.length; pi++) {
+        if (ctx) ctx.font = t.smallFont;
+        var pw = (parts[pi].icon ? 17 : 0) + (ctx ? ctx.measureText(parts[pi].text).width : parts[pi].text.length * 12) + 10;
+        if (lineParts.length && used + pw - 10 > maxW) {
+          lines.push({ indent: 24, parts: lineParts });
+          lineParts = []; used = 0;
+        }
+        lineParts.push(parts[pi]); used += pw;
+      }
+      if (lineParts.length) lines.push({ indent: 24, parts: lineParts });
+    }
 
     if (replaced) {
       var old = data.getItem(replaced) || {};

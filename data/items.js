@@ -228,7 +228,7 @@
       description: "大ぶりの精気の実。一口で、技を出す力が戻ってくる。",
       maxStack: 999,
       price: 350,
-      effect: { type: "healPp", value: 15 },
+      effect: { type: "healPp", value: 20 },   // 1.9.0：15 → 20（作者の指定 12-09）
       usableIn: ["home", "dungeon", "battle"]
     },
     // 即死は掛かった時点で倒れるので、治す相手がいない。封印も治す（statuses に書けば curable: false でも治る）
@@ -1589,6 +1589,63 @@
     },
 
     /**
+     * --- 涵養の穴・沈んだ水路の素材（1.9.0） ---
+     * 在来種が落とす（30%）。値段は作者（12-08：殻160・傘180・水草170・青火200）
+     */
+    // カイワリ が落とす
+    crackedConch: {
+      id: "crackedConch",
+      name: "割れた巻貝の殻",
+      icon: "iconItemCrackedConch",
+      from: "sunkenWaterway",
+      category: "material",
+      description: "カイワリが叩き割った巻貝の殻。割れ口は鋭く、内側は虹色に光る。",
+      maxStack: 999,
+      price: 160,
+      effect: null,
+      usableIn: []
+    },
+    // カサビカリ が落とす
+    jellyCap: {
+      id: "jellyCap",
+      name: "クラゲの傘",
+      icon: "iconItemJellyCap",
+      from: "sunkenWaterway",
+      category: "material",
+      description: "カサビカリの傘のかけら。乾いても、ふちに小さな光が走る。",
+      maxStack: 999,
+      price: 180,
+      effect: null,
+      usableIn: []
+    },
+    // ミドロモ が落とす
+    canalWeed: {
+      id: "canalWeed",
+      name: "水路の水草",
+      icon: "iconItemCanalWeed",
+      from: "sunkenWaterway",
+      category: "material",
+      description: "ミドロモの長い葉。ちぎっても、水に浸けるとまた伸びはじめる。",
+      maxStack: 999,
+      price: 170,
+      effect: null,
+      usableIn: []
+    },
+    // トロウビ が落とす
+    lanternFlame: {
+      id: "lanternFlame",
+      name: "灯籠の青火",
+      icon: "iconItemLanternFlame",
+      from: "sunkenWaterway",
+      category: "material",
+      description: "トロウビの火を小瓶に移したもの。水に沈めても消えない。",
+      maxStack: 999,
+      price: 200,
+      effect: null,
+      usableIn: []
+    },
+
+    /**
      * --- 萌芽の穴・蔦這う回廊の素材（v1.1.0） ---
      * 値段は 2026-10-28 に作者から任されて決めた（若葉の洞の同じ役の品より 3〜4割高い。回廊は1戦のゴールドも多い）。
      * 名前・説明・絵も作者が確定（2026-10-28）。
@@ -2511,6 +2568,127 @@
           { type: "regen", value: 0.04 }
         ]
       }
+    },
+    // --- 滴る鍾乳洞のクリアで工房に並ぶ（沈んだ水路の素材。1.9.0 作者の表 2026-12-08。効き目は作者が直して確定。名前・材料・値段・説明は私の案のまま） ---
+    // 体技の与ダメージ（狼牙の首飾りの斬撃と同じ skillKind）
+    stoneClub: {
+      id: "stoneClub",
+      name: "打ち石の棍",
+      icon: "iconItemStoneClub",
+      category: "equipment",
+      description: "カイワリが貝を叩く石を、柄にくくりつけた棍。重く、ぶつかる勢いを乗せやすい。",
+      maxStack: 999,
+      price: 1500,
+      effect: null,
+      usableIn: [],
+      equip: {
+        slot: "weapon",
+        effects: [
+          { type: "statBonus", stat: "attack", value: 61 },
+          { type: "damageDealt", value: 1.10, skillKind: "body" }
+        ]
+      }
+    },
+    // 闇の武器。攻撃は控えめで PP つき
+    blueFlameStaff: {
+      id: "blueFlameStaff",
+      name: "青火の灯杖",
+      icon: "iconItemBlueFlameStaff",
+      category: "equipment",
+      description: "灯籠の青火を先に灯した杖。水の中でも消えない火が、闇の力を強める。",
+      maxStack: 999,
+      price: 1500,
+      effect: null,
+      usableIn: [],
+      equip: {
+        slot: "weapon",
+        effects: [
+          { type: "statBonus", stat: "attack", value: 54 },
+          { type: "damageDealt", value: 1.18, element: "dark" },
+          { type: "statBonus", stat: "pp", value: 15 }
+        ]
+      }
+    },
+    // HP と眠りよけのつく防具
+    waterweedVest: {
+      id: "waterweedVest",
+      name: "水藻の胴衣",
+      icon: "iconItemWaterweedVest",
+      category: "equipment",
+      description: "水路の水草を編んだ胴衣。しっとりと重く、まどろみを遠ざける。",
+      maxStack: 999,
+      price: 1400,
+      effect: null,
+      usableIn: [],
+      equip: {
+        slot: "armor",
+        effects: [
+          { type: "statBonus", stat: "defense", value: 49 },
+          { type: "statBonus", stat: "hp", value: 29 },
+          { type: "resistBonus", element: "water", value: 3 },
+          { type: "resistBonus", status: "sleep", value: 5 }
+        ]
+      }
+    },
+    // 攻撃を受けると 25% で相手を麻痺（宵露の外套の盲目と同じ counterStatus）
+    jellyCapRobe: {
+      id: "jellyCapRobe",
+      name: "雷傘の羽衣",
+      icon: "iconItemJellyCapRobe",
+      category: "equipment",
+      description: "クラゲの傘を重ねた羽衣。触れた相手に、小さな稲光が走る。",
+      maxStack: 999,
+      price: 1600,
+      effect: null,
+      usableIn: [],
+      equip: {
+        slot: "armor",
+        effects: [
+          { type: "statBonus", stat: "defense", value: 43 },
+          { type: "resistBonus", element: "thunder", value: 3 },
+          { type: "counterStatus", status: "paralysis", chance: 0.25, trigger: "hit" }
+        ]
+      }
+    },
+    // 雫の指輪の闇版。PP は最大値を足す
+    blueFlameVial: {
+      id: "blueFlameVial",
+      name: "青火の小瓶",
+      icon: "iconItemBlueFlameVial",
+      category: "equipment",
+      description: "灯籠の青火を移した小瓶。のぞきこむと、心まで青く冷えていく。",
+      maxStack: 999,
+      price: 900,
+      effect: null,
+      usableIn: [],
+      equip: {
+        slot: "accessory",
+        effects: [
+          { type: "damageDealt", value: 1.20, element: "dark" },
+          { type: "statBonus", stat: "pp", value: 28 }
+        ]
+      }
+    },
+    // 水路の状態異常（麻痺・眠り・呪い）をまとめてよける
+    lanternWard: {
+      id: "lanternWard",
+      name: "灯守りの護符",
+      icon: "iconItemLanternWard",
+      category: "equipment",
+      description: "水路の灯を守る護符。しびれも、眠りも、呪いも、灯の前では薄れる。",
+      maxStack: 999,
+      price: 1300,
+      effect: null,
+      usableIn: [],
+      equip: {
+        slot: "accessory",
+        effects: [
+          { type: "resistBonus", status: "paralysis", value: 5 },
+          { type: "resistBonus", status: "sleep", value: 5 },
+          { type: "resistBonus", status: "curse", value: 5 },
+          { type: "statBonus", stat: "hp", value: 28 }
+        ]
+      }
     }
   };
 
@@ -2640,12 +2818,12 @@
    *   ・値段：いちばん安いものを 25000 にして、ほかも同じ割合で上げた（8000→25000・10000→31000・12000→37500・15000→47000・20000→62500）
    *   ・店で売るのは12冊だけ（4つ目の列が true）。ほかは落とし物でだけ手に入る
    *   ・宝箱からは出ない。その特性を持つ種族がみんな 5% で落とす（主も。シニガミとジュエルは落とさない。config.abilityBooks）
-   *   ・2つ目は効き目 70%・3つ目は 50%（config.abilityBooks.slotScales。AbilitySystem が弱める）
+   *   ・2つ目・3つ目も効き目はもとの特性と同じ（config.abilityBooks.slotScales が 1。1.9.0 作者 12-07）
    *
    * ▼ 予選のあとに出ること・売値（10G）は技の書と同じ（config.skillBooks の afterEvent・sellPrice）
    *   店は写本堂（小見出し「特性」）。落とし物は GameData._mergeSkillBooks が足す
    *
-   * 並び：[特性id, 特性の名前, 値段, 写本堂で売るか]
+   * 並び：[特性id, 特性の名前, 値段, 写本堂で売るか, 写本堂に並ぶ条件（省略可。書き方は data/shop.js の unlockedBy と同じ）]
    */
   var ABILITY_BOOKS = [
     ["tough",        "たくましい",    25000, false],
@@ -2677,11 +2855,29 @@
     ["regen",        "再生",          62500, false],
     ["undeadSoul",   "亡者の魂",      62500, false],
     // v1.8.0（作者 2026-11-27「いるけど買えない」）。値段は亡者の魂と同じにした（私の案）
-    ["tenacious",    "しぶとい",      62500, false]
+    ["tenacious",    "しぶとい",      62500, false],
+    // 1.9.0（作者 2026-12-08「つねにリフレクトの書（水路クリア後）」）。値段も作者（12-08「強さに見合った金額でない 47000→120000」）
+    ["alwaysReflect", "つねにリフレクト", 120000, true, "sunkenWaterway"],
+    // 1.9.0 書でしか手に入らない特性（作者の表 特性の書_書限定_案.md 2026-12-08。写本堂だけ・沈んだ水路のクリアから）
+    ["mikiri",        "見切り",       25000, true, "sunkenWaterway"],
+    ["clearMind",     "澄んだ心",     40000, true, "sunkenWaterway"],
+    ["ironWill",      "鉄の意志",     70000, true, "sunkenWaterway"],
+    ["wellspring",    "湧く気力",     70000, true, "sunkenWaterway"],
+    ["blessedVessel", "恵みの器",     10000, true, "sunkenWaterway"],
+    ["lastStand",     "背水",         40000, true, "sunkenWaterway"],
+    ["risingSpirit",  "闘気",         80000, true, "sunkenWaterway"],
+    ["bodyMaster",    "体術",         50000, true, "sunkenWaterway"],
+    ["resonator",     "響き手",       70000, true, "sunkenWaterway"],
+    ["tideReader",    "流れ読み",     30000, true, "sunkenWaterway"],
+    // 1.9.0 書だけの特性・2つ目の組（作者の仕様 特性の書の追加_仕様.md 2026-12-08。値段も作者）
+    ["alwaysReversal", "つねにリバーサル",   150000, true, "sunkenWaterway"],
+    ["speedStar",      "スピードスター",     85000,  true, "sunkenWaterway"],
+    ["slowStarter",    "スロースターター",   85000,  true, "sunkenWaterway"],
+    ["grudge",         "恨み抱き",           55000,  true, "sunkenWaterway"],
+    ["autoCharge",     "ときどきちからため", 20000,  true, "sunkenWaterway"],
+    ["elementBreaker", "属性ブレイク",       35000,  true, "sunkenWaterway"],
+    ["statusBreaker",  "状態異常ブレイク",   35000,  true, "sunkenWaterway"]
   ];
-
-  // 補正しない特性（data/config.js の abilityBooks.fullStrength と同じ。説明の文を変えるためだけに写している）
-  var FULL_STRENGTH = ["tough", "swiftFoot", "guts", "gamble"];
 
   ABILITY_BOOKS.forEach(function (row) {
     var id = "abilityBook" + row[0].charAt(0).toUpperCase() + row[0].slice(1);
@@ -2690,14 +2886,13 @@
       name: "特性「" + row[1] + "」の書",
       icon: "iconItemBookAbility",
       category: "book",
-      description: "読んだ仲間が、特性「" + row[1] + "」を身につける。2つ目の特性は Lv32、3つ目は Lv45 から。" +
-        (FULL_STRENGTH.indexOf(row[0]) >= 0 ? "" : "書で付けた特性は、2つ目は効き目が 70%、3つ目は 50% になる。"),
+      description: "読んだ仲間が、特性「" + row[1] + "」を身につける。2つ目の特性は Lv32、3つ目は Lv45 から。",
       maxStack: 999,
       price: row[2],
       effect: { type: "learnAbility", ability: row[0] },
       usableIn: [],   // 仲間の画面の「書」で読ませる（v1.6.1）
       // 落とす種族は GameData._mergeSkillBooks が「その特性を持つ種族みんな」で決める（v1.8.0）。宝箱は無し
-      book: { ability: row[0], shop: row[3] }
+      book: { ability: row[0], shop: row[3], unlockedBy: row[4] || null }
     };
   });
 })(window.MyGame);

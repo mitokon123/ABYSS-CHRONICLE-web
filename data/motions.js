@@ -717,16 +717,16 @@
       ]
     },
 
-    // 回避。翼をひと打ちして、横へひらりと逃げる
+    // 回避。せわしなく羽ばたいて、ジグザグに飛んで逃げる（12-08。横へ跳ぶだけの形から変えた）
     batDodge: {
-      duration: 380,
-      offsetX: { amount: 28, outRatio: 0.22 },
-      offsetY: { amount: -8, shape: "pulse" },
+      duration: 460,
+      offsetX: { amount: 16, shape: "wobble", cycles: 2 },
+      lift:    { amount: 12, shape: "pulse" },
       poses: [
-        { at: 0,    pose: "up" },
-        { at: 0.12, pose: "down" },
-        { at: 0.4,  pose: "up" },
-        { at: 0.55, pose: null }
+        { at: 0,    pose: "up" },   { at: 0.1,  pose: "down" },
+        { at: 0.2,  pose: "up" },   { at: 0.3,  pose: "down" },
+        { at: 0.4,  pose: "up" },   { at: 0.5,  pose: "down" },
+        { at: 0.65, pose: null }
       ]
     },
 
@@ -3516,16 +3516,17 @@
       ]
     },
 
-    // 回避。翼をひと打ちして、横へすばやく逃げる（コウモリより少し遠くへ）
+    // 回避。大きく羽ばたいて、上へ舞い上がってかわす（12-08。横へ跳ぶだけの形から変えた。ワカバドリ・シズクドリ）
     birdDodge: {
-      duration: 360,
-      offsetX: { amount: 30, outRatio: 0.2 },
-      offsetY: { amount: -8, shape: "pulse" },
+      duration: 480,
+      lift:    { amount: 22, shape: "pulse" },
+      offsetX: { amount: 8,  shape: "pulse" },
       poses: [
         { at: 0,    pose: "up" },
-        { at: 0.12, pose: "down" },
-        { at: 0.4,  pose: "up" },
-        { at: 0.55, pose: null }
+        { at: 0.15, pose: "down" },
+        { at: 0.32, pose: "up" },
+        { at: 0.5,  pose: "down" },
+        { at: 0.7,  pose: null }
       ]
     },
 
@@ -4261,9 +4262,11 @@
         { at: 0.8,  pose: null }
       ]
     },
+    // 回避：石のからだごと、横へころんと転がる（12-08）
     jewelDodge: {
-      duration: 320,
-      offsetX: { amount: 20, outRatio: 0.3 }
+      duration: 420,
+      offsetX: { amount: 22,   shape: "pulse" },
+      rotate:  { amount: 0.25, shape: "pulse" }
     },
     // 逃げる。手を上げて跳ね上がり、消える
     jewelFlee: {
@@ -4351,6 +4354,425 @@
     snailSleeping: {
       pose: "sleep",
       scaleY: { offset: -0.02, amplitude: 0.01, period: 5000 }
+    },
+
+    // --- 回避を種族らしく（12-08。作者「回避がみんな同じ」）。既定の dodge（横へ跳ぶ）を使っていた種族 ---
+    // ジュエキスライム：樹液のからだを平たく広げて、下をくぐらせる
+    sapDodge: {
+      duration: 500,
+      offsetX: { amount: 12,    shape: "pulse" },
+      scaleY:  { amount: -0.45, shape: "pulse" },
+      scaleX:  { amount: 0.25,  shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "wide" },
+        { at: 0.75, pose: null }
+      ]
+    },
+    // ミズマイマイ：殻に引っこんで、すべるように横へよける
+    snailDodge: {
+      duration: 600,
+      offsetX: { amount: 14, outRatio: 0.35 },
+      poses: [
+        { at: 0,    pose: "sleep" },
+        { at: 0.75, pose: null }
+      ]
+    },
+    // コハクカブト・セキジュン：脚をせわしなく動かして、横へ走ってよける
+    beetleDodge: {
+      duration: 460,
+      offsetX: { amount: 24, outRatio: 0.3 },
+      poses: [
+        { at: 0,    pose: "legL" }, { at: 0.12, pose: "legR" },
+        { at: 0.24, pose: "legL" }, { at: 0.36, pose: "legR" },
+        { at: 0.5,  pose: "legL" }, { at: 0.64, pose: "legR" },
+        { at: 0.78, pose: null }
+      ]
+    },
+
+    // --- 涵養の穴・沈んだ水路の在来種（1.9.0・2026-12-08。絵も動きも私が作った。作者の見ての返事待ち） ---
+
+    // カイワリ：ふだんは胸の貝を石で「とん、とん」と2回叩き、ひと休みして尻尾を振る（sprite の12コマ・2.9秒で1周）
+    kaiwariIdle: {
+      frames:  { interval: 240 },
+      scaleY:  { amplitude: 0.01, period: 2880 }
+    },
+    // 体当たり：貝と石を掲げて溜め、石を振り下ろしながらぶつかる
+    kaiwariBash: {
+      duration: 620,
+      offsetY: { amount: 22, shape: "windup", backRatio: 0.4 },
+      scaleY:  { amount: -0.05, shape: "windup", backRatio: 0.4 },
+      poses: [
+        { at: 0,    pose: "rear" },
+        { at: 0.45, pose: "knock" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // 強化：貝と石を頭の上に掲げて、打ち鳴らす
+    kaiwariCast: {
+      duration: 760,
+      scaleY:  { amount: 0.05, shape: "pulse" },
+      offsetY: { amount: -4,   shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "rear" },
+        { at: 0.5,  pose: "knock" },
+        { at: 0.7,  pose: "rear" },
+        { at: 0.88, pose: null }
+      ]
+    },
+    // 体技・斬撃・踊り：丸まって、転がりながらぶつかる（12-08。姿 curl）
+    kaiwariRoll: {
+      duration: 720,
+      offsetY: { amount: 26, shape: "windup", backRatio: 0.35 },
+      rotate:  { amount: 1,  shape: "rise" },
+      poses: [
+        { at: 0, pose: "curl" }
+      ]
+    },
+    // 共鳴：その場で貝を3回「とん、とん、とん」と叩き、音を響かせる
+    kaiwariKnockRes: {
+      duration: 900,
+      scaleY: { amount: -0.03, shape: "hops", count: 3 },
+      poses: [
+        { at: 0,    pose: "mid" },
+        { at: 0.15, pose: "knock" },
+        { at: 0.3,  pose: "mid" },
+        { at: 0.45, pose: "knock" },
+        { at: 0.6,  pose: "mid" },
+        { at: 0.75, pose: "knock" },
+        { at: 0.9,  pose: null }
+      ]
+    },
+    // ブレス：胸をふくらませて吸いこみ、前へ身を乗り出して吐く
+    kaiwariBreathe: {
+      duration: 820,
+      offsetY: { amount: 8,    shape: "windup", backRatio: 0.55 },
+      scaleX:  { amount: 0.06, shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "breath" },
+        { at: 0.88, pose: null }
+      ]
+    },
+    // 回避：丸まって、横へ転がって戻る
+    kaiwariDodge: {
+      duration: 540,
+      offsetX: { amount: 28,  shape: "pulse" },
+      rotate:  { amount: 0.5, shape: "pulse" },
+      poses: [
+        { at: 0, pose: "curl" }
+      ]
+    },
+    kaiwariHurt: {
+      duration: 420,
+      offsetY: { amount: 3,    shape: "decay", cycles: 2 },
+      offsetX: { amount: 2,    shape: "wobble", cycles: 3 },
+      alpha:   { amount: -0.3, shape: "fade" },
+      poses: [
+        { at: 0,    pose: "hit" },
+        { at: 0.8,  pose: null }
+      ]
+    },
+    kaiwariCheer: {
+      duration: 860,
+      offsetY: { amount: -6, shape: "hops", count: 2 },
+      poses: [
+        { at: 0,    pose: "rear" },
+        { at: 0.25, pose: "knock" },
+        { at: 0.5,  pose: "rear" },
+        { at: 0.75, pose: "knock" },
+        { at: 0.92, pose: null }
+      ]
+    },
+    kaiwariSleeping: {
+      pose: "sleep",
+      scaleY: { offset: -0.02, amplitude: 0.01, period: 5000 }
+    },
+
+    // カサビカリ：ふだんは触手がゆれ、ふちの稲光が走り、ふわふわ浮き沈みする（sprite の4枚）
+    jellyIdle: {
+      frames:  { interval: 280 },
+      offsetY: { amplitude: -2,    period: 2240 },
+      scaleY:  { amplitude: 0.02,  period: 1120 },
+      scaleX:  { amplitude: -0.015, period: 1120 }
+    },
+    // 体当たり：傘をすぼめて溜め、広げながらぶつかる
+    jellyBump: {
+      duration: 600,
+      offsetY: { amount: 20, shape: "windup", backRatio: 0.45 },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.45, pose: "wide" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // 共鳴：傘をすぼめて溜め、全身から放電する
+    jellyZap: {
+      duration: 760,
+      scaleY:  { amount: 0.06, shape: "pulse" },
+      offsetX: { amount: 1.5,  shape: "wobble", cycles: 5 },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.35, pose: "zap" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // 体技・斬撃・踊り：傘を2回すぼめて水を押し、勢いをつけて触手で打つ（12-08）
+    jellyLash: {
+      duration: 760,
+      offsetY: { amount: 22,    shape: "hops", count: 2 },
+      scaleY:  { amount: 0.08,  shape: "hops", count: 2 },
+      scaleX:  { amount: -0.06, shape: "hops", count: 2 },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.25, pose: "wide" },
+        { at: 0.5,  pose: "up" },
+        { at: 0.72, pose: "zap" },
+        { at: 0.9,  pose: null }
+      ]
+    },
+    // ブレス：傘を大きく広げて水を吸い、すぼめながら前へ吐き出す
+    jellyBreathe: {
+      duration: 820,
+      offsetY: { amount: 10,   shape: "windup", backRatio: 0.5 },
+      scaleX:  { amount: 0.08, shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "wide" },
+        { at: 0.5,  pose: "up" },
+        { at: 0.88, pose: null }
+      ]
+    },
+    // 強化：ふわりと高く浮き上がり、傘を開いて閉じる
+    jellyRise: {
+      duration: 880,
+      lift:   { amount: 12, shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.35, pose: "wide" },
+        { at: 0.7,  pose: "up" },
+        { at: 0.9,  pose: null }
+      ]
+    },
+    // 回避：傘をすぼめて、斜め上へ水を蹴って逃げる
+    jellyDodge: {
+      duration: 500,
+      lift:    { amount: 16,  shape: "pulse" },
+      offsetX: { amount: 12,  shape: "pulse" },
+      scaleY:  { amount: 0.1, shape: "pulse" },
+      poses: [
+        { at: 0,   pose: "up" },
+        { at: 0.75, pose: null }
+      ]
+    },
+    jellyHit: {
+      duration: 420,
+      scaleX: { amount: 0.08,  shape: "decay", cycles: 2 },
+      scaleY: { amount: -0.08, shape: "decay", cycles: 2 },
+      alpha:  { amount: -0.3,  shape: "fade" },
+      poses: [
+        { at: 0,    pose: "hit" },
+        { at: 0.8,  pose: null }
+      ]
+    },
+    jellyCheer: {
+      duration: 820,
+      offsetY: { amount: -6, shape: "hops", count: 2 },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.3,  pose: "zap" },
+        { at: 0.55, pose: "wide" },
+        { at: 0.8,  pose: "up" },
+        { at: 0.92, pose: null }
+      ]
+    },
+    // 眠り：光が消え、触手がまっすぐ垂れる
+    jellySleeping: {
+      pose: "sleep",
+      offsetY: { amplitude: -1, period: 4800 }
+    },
+
+    // ミドロモ：ふだんは長い葉が水の流れにゆれる（sprite の4枚）
+    weedIdle: {
+      frames:  { interval: 320 },
+      scaleX:  { amplitude: 0.015, period: 2560 }
+    },
+    // 体当たり・体技：葉を伸ばして溜め、広げて絡みつく
+    weedLash: {
+      duration: 640,
+      offsetY: { amount: 16, shape: "windup", backRatio: 0.45 },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.45, pose: "reach" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // 体技・斬撃・踊り：葉を流れにまかせて横へ寝かせ、振り戻して叩きつける（12-08。姿 bend）
+    weedSwing: {
+      duration: 720,
+      offsetY: { amount: 14,   shape: "windup", backRatio: 0.4 },
+      rotate:  { amount: 0.03, shape: "wobble", cycles: 2 },
+      poses: [
+        { at: 0,    pose: "bend" },
+        { at: 0.4,  pose: "reach" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // 共鳴：葉を大きく広げて、ゆらしながら響かせる
+    weedResonate: {
+      duration: 820,
+      scale:   { amount: 0.04, shape: "pulse" },
+      offsetX: { amount: 1.5,  shape: "wobble", cycles: 3 },
+      poses: [
+        { at: 0,    pose: "reach" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // ブレス：葉をすぼめて水を吸い、葉を開きながら前へ吐く
+    weedBreathe: {
+      duration: 800,
+      offsetY: { amount: 6,    shape: "windup", backRatio: 0.5 },
+      scaleX:  { amount: 0.08, shape: "windup", backRatio: 0.5 },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.5,  pose: "reach" },
+        { at: 0.88, pose: null }
+      ]
+    },
+    // 強化：葉をまっすぐ上へ伸ばして、背が高くなる
+    weedGrow: {
+      duration: 820,
+      scaleY: { amount: 0.14,  shape: "pulse" },
+      scaleX: { amount: -0.05, shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // 回避：根を張ったまま動かず、葉を流れになびかせて身を低くする
+    weedDodge: {
+      duration: 560,
+      offsetX: { amount: 6,     shape: "pulse" },
+      scaleY:  { amount: -0.12, shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "bend" },
+        { at: 0.75, pose: null }
+      ]
+    },
+    weedHit: {
+      duration: 420,
+      scaleX: { amount: 0.06,  shape: "decay", cycles: 2 },
+      offsetX: { amount: 2,    shape: "wobble", cycles: 3 },
+      alpha:  { amount: -0.3,  shape: "fade" },
+      poses: [
+        { at: 0,    pose: "hit" },
+        { at: 0.8,  pose: null }
+      ]
+    },
+    weedCheer: {
+      duration: 820,
+      offsetY: { amount: -5, shape: "hops", count: 2 },
+      poses: [
+        { at: 0,    pose: "up" },
+        { at: 0.5,  pose: "reach" },
+        { at: 0.75, pose: "up" },
+        { at: 0.92, pose: null }
+      ]
+    },
+    // 眠り：葉がしおれて、かたまりにかぶさる
+    weedSleeping: {
+      pose: "sleep",
+      scaleY: { offset: -0.02, amplitude: 0.01, period: 5200 }
+    },
+
+    // トロウビ：ふだんは灯籠の火がゆらぐ。石の灯籠なので体はほとんど動かさない（sprite の4枚）
+    lanternIdle: {
+      frames:  { interval: 220 },
+      alpha:   { amplitude: 0.04, period: 1760 }
+    },
+    // 攻撃・技：灯籠ごと少し跳ねて、窓から火の腕を伸ばす
+    lanternReach: {
+      duration: 620,
+      offsetY: { amount: 14, shape: "windup", backRatio: 0.4 },
+      poses: [
+        { at: 0,    pose: "flare" },
+        { at: 0.4,  pose: "reach" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // 共鳴：火が燃え上がり、両側に火の腕を広げる
+    lanternFlare: {
+      duration: 780,
+      scale:   { amount: 0.03, shape: "pulse" },
+      alpha:   { amount: 0.1,  shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "flare" },
+        { at: 0.88, pose: null }
+      ]
+    },
+    // 体技・斬撃・踊り：石の灯籠ごと跳び上がり、のしかかる（12-08）
+    lanternSlam: {
+      duration: 720,
+      offsetY: { amount: 16,   shape: "windup", backRatio: 0.45 },
+      scaleY:  { amount: -0.1, shape: "windup", backRatio: 0.45 },
+      poses: [
+        { at: 0.45, pose: "reach" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // ブレス：火を小さく吸いこんでから、ふくらませて吹きつける
+    lanternBlow: {
+      duration: 860,
+      offsetY: { amount: 6,    shape: "windup", backRatio: 0.45 },
+      scale:   { amount: 0.05, shape: "windup", backRatio: 0.45 },
+      poses: [
+        { at: 0,    pose: "sleep" },
+        { at: 0.45, pose: "flare" },
+        { at: 0.88, pose: null }
+      ]
+    },
+    // 強化：消えかけた火がまたたいて、燃え上がる
+    lanternKindle: {
+      duration: 820,
+      scaleY: { amount: 0.06, shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "sleep" },
+        { at: 0.18, pose: null },
+        { at: 0.3,  pose: "sleep" },
+        { at: 0.45, pose: "flare" },
+        { at: 0.85, pose: null }
+      ]
+    },
+    // 回避：灯を消して、暗がりにまぎれる（石の灯籠なのでほとんど動かない）
+    lanternDodge: {
+      duration: 580,
+      offsetX: { amount: 6,     shape: "pulse" },
+      alpha:   { amount: -0.75, shape: "pulse" },
+      poses: [
+        { at: 0,    pose: "sleep" },
+        { at: 0.8,  pose: null }
+      ]
+    },
+    lanternHit: {
+      duration: 420,
+      offsetX: { amount: 2,    shape: "wobble", cycles: 3 },
+      alpha:   { amount: -0.35, shape: "fade" },
+      poses: [
+        { at: 0,    pose: "hit" },
+        { at: 0.8,  pose: null }
+      ]
+    },
+    lanternCheer: {
+      duration: 820,
+      offsetY: { amount: -4, shape: "hops", count: 2 },
+      poses: [
+        { at: 0,    pose: "flare" },
+        { at: 0.5,  pose: "reach" },
+        { at: 0.75, pose: "flare" },
+        { at: 0.92, pose: null }
+      ]
+    },
+    // 眠り：火が小さくなる
+    lanternSleeping: {
+      pose: "sleep",
+      alpha: { offset: -0.1, amplitude: 0.05, period: 4000 }
     },
 
     /**

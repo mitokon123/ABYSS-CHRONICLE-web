@@ -30,9 +30,19 @@
  * ▼ 戦闘中に働く効果（js/battle/BattleSystem.js が処理する）
  *
  * "regen" … ターンの終わりに、最大HPの value の割合だけ回復する
- * "ppRegen" … ターンの終わりに、PPを value だけ戻す（割合ではなく数。2026-11-10 樹液の護符・雫の指輪）
- *     value : 割合（0.06 なら6%。最低1は戻る）
- *     max   : 1ターンに戻る量の上限（書かなければ上限なし）
+ * "ppRegen" … ターンの終わりに、PPを戻す（2026-11-10 樹液の護符・雫の指輪）
+ *     value : 戻す数（樹液の護符・雫の指輪）
+ *     ratio : 最大PPの割合で戻す（0.08 なら8%。端数は切り捨て。1.9.0 湧く気力・加護「湧き出る泉」）。value と両方は書かない
+ *     min   : ratio のとき、これより少なければこの量（最低保証。湧き出る泉の 3）
+ *     max   : ratio のとき、1ターンに戻る量の上限
+ *
+ * "criticalBonus" … クリティカル率に足し算（1.9.0 見切り）。種族・技の criticalBonus と足し合わせる。出ない技には効かない
+ *     value : 0.05 なら +5%
+ *
+ * excludes : 一緒に持てない特性の id（1.9.0 スピードスターとスロースターター）。持っていると書が読めない
+ *
+ * bookOnly : true なら、どの種族も持たない書だけの特性（1.9.0）。写本堂に並ぶのに「持つ種族を仲間にした」は要らず、
+ *            図鑑には書を手に入れたら載る
  *
  * "damageByTargetHp" … 相手の残りHPの割合で、与えるダメージに倍率を掛ける（v1.0.0。万全狩り）
  *     tiers : [{ atLeast: 割合, value: 倍率 } / { atMost: 割合, value: 倍率 }] を上から順に見て、最初に当てはまったもの。
@@ -59,6 +69,10 @@
  * "drain" … 与えたダメージの value の割合だけ、自分のHPを戻す（技の drain と同じ）
  *     value            : 割合
  *     normalAttackOnly : true なら通常攻撃のときだけ
+ *
+ * "reflect" … 戦闘のあいだ、いつも相手の技をはね返す（技のリフレクト・リバーサルの壁と同じ。1.9.0 つねにリフレクト）
+ *     against : "resonance" 共鳴を返す／"physical" 通常攻撃と斬撃を返す
+ *     返すかどうかの決まりは技の壁と同じ（BattleSystem._reflectorFor。共鳴は攻撃の強化があっても返す）。働くと特性の札「名前：共鳴技反射」
  *
  * "firstStrike" … 戦闘の最初のターンだけ、素早さに関係なく先に動く
  *     （同じ特性を持つ者どうしは素早さ順。スカウトはそれより先）
@@ -432,7 +446,7 @@
       id: "swordMaster",
       name: "剣豪",
       category: "damage",
-      description: "すべての斬撃技のダメージが1.25倍になる。",
+      description: "すべての斬撃技のダメージが25%増える。",
       effects: [
         { type: "damageDealt", value: 1.25, skillKind: "slash" }
       ]
@@ -452,6 +466,19 @@
       ]
     },
 
+    // トロウビ（沈んだ水路。名前と効果は作者が決めたもの 2026-12-07）。
+    // いつも共鳴をはね返す（技のリフレクトと同じ決まり。BattleSystem._reflectorFor）。そのぶん HP ×0.85
+    alwaysReflect: {
+      id: "alwaysReflect",
+      name: "つねにリフレクト",
+      category: "special",
+      description: "相手の共鳴をいつもはね返す。そのかわり、HPが0.85倍になる。",
+      effects: [
+        { type: "reflect", against: "resonance" },
+        { type: "statMultiplier", stat: "hp", value: 0.85 }
+      ]
+    },
+
     // セキジュン（滴る鍾乳洞。名前と効果は作者が決めたもの 2026-11-26）。
     // ターンの終わりに防御 ×1.1。1.5 まで重なっていき、ほかの技（シールドなど）とも重なる（BattleSystem._tickGrowingStat）
     growingStone: {
@@ -461,6 +488,210 @@
       description: "じっとしていると、少しずつ育つ。ターンの終わりごとに防御が1.1倍になる（1.5倍まで）。",
       effects: [
         { type: "growingStat", stat: "defense", step: 1.1, max: 1.5 }
+      ]
+    },
+    // --- 書でしか手に入らない特性（1.9.0。作者の表 特性の書_書限定_案.md 2026-12-08。名前・効き目・値段は作者が確定） ---
+    // どの種族も持たない（bookOnly）。写本堂でだけ買える（沈んだ水路のクリアから）。図鑑には書を手に入れたら載る
+    mikiri: {
+      id: "mikiri",
+      name: "見切り",
+      category: "special",
+      bookOnly: true,
+      description: "相手の動きを見切る。攻撃をかわしやすくなり（回避率+8%）、急所も突きやすい（クリティカル率+5%）。",
+      effects: [
+        { type: "evasionBonus", value: 0.08 },
+        // 作者 12-08「見切りにクリ率＋5％を追加」
+        { type: "criticalBonus", value: 0.05 }
+      ]
+    },
+    clearMind: {
+      id: "clearMind",
+      name: "澄んだ心",
+      category: "special",
+      bookOnly: true,
+      description: "心が澄んでいる。毒・麻痺・眠り・封印・盲目・呪いへの耐性がすべて+2。",
+      // 作者 12-08「澄んだ心を＋3→＋2に弱体」
+      effects: [
+        { type: "resistBonus", status: "poison", value: 2 },
+        { type: "resistBonus", status: "paralysis", value: 2 },
+        { type: "resistBonus", status: "sleep", value: 2 },
+        { type: "resistBonus", status: "seal", value: 2 },
+        { type: "resistBonus", status: "blind", value: 2 },
+        { type: "resistBonus", status: "curse", value: 2 }
+      ]
+    },
+    // 弱体への耐性に足す（status "debuff"。MonsterInstance.getDebuffResist。status "all" の耐性は弱体には入らない）
+    ironWill: {
+      id: "ironWill",
+      name: "鉄の意志",
+      category: "special",
+      bookOnly: true,
+      description: "揺るがない意志を持つ。弱体への耐性が+3（能力を下げられにくい）。",
+      effects: [
+        { type: "resistBonus", status: "debuff", value: 3 }
+      ]
+    },
+    // 最大PPの割合で戻す（ratio・max。BattleSystem._tickPpRegen。端数は切り捨て）
+    wellspring: {
+      id: "wellspring",
+      name: "湧く気力",
+      category: "special",
+      bookOnly: true,
+      description: "気力が湧き続ける。ターンの終わりごとに、最大PPの8%が戻る（1回に20まで）。",
+      effects: [
+        { type: "ppRegen", ratio: 0.08, max: 20 }
+      ]
+    },
+    blessedVessel: {
+      id: "blessedVessel",
+      name: "恵みの器",
+      category: "special",
+      bookOnly: true,
+      description: "恵みをよく受け止める。受ける回復が1.5倍になる（技・再生・道具のどれも）。",
+      effects: [
+        { type: "healReceived", value: 1.5 }
+      ]
+    },
+    lastStand: {
+      id: "lastStand",
+      name: "背水",
+      category: "damage",
+      bookOnly: true,
+      description: "追いつめられるほど踏んばる。HPが1/3以下のあいだ、受けるダメージが0.66倍になる。",
+      effects: [
+        { type: "damageTaken", value: 0.66, condition: { hpBelow: 0.333 } }
+      ]
+    },
+    // 育つ石の攻撃版（growingStat）
+    risingSpirit: {
+      id: "risingSpirit",
+      name: "闘気",
+      category: "special",
+      bookOnly: true,
+      description: "戦うほど闘気が満ちる。ターンの終わりごとに攻撃が1.05倍になる（1.3倍まで）。",
+      effects: [
+        { type: "growingStat", stat: "attack", step: 1.05, max: 1.3 }
+      ]
+    },
+    bodyMaster: {
+      id: "bodyMaster",
+      name: "体術",
+      category: "damage",
+      bookOnly: true,
+      description: "すべての体技のダメージが25%増える。",
+      effects: [
+        { type: "damageDealt", value: 1.25, skillKind: "body" }
+      ]
+    },
+    resonator: {
+      id: "resonator",
+      name: "響き手",
+      category: "damage",
+      bookOnly: true,
+      description: "共鳴のダメージが20%増える。そのかわり、消費PPが1.25倍になる。",
+      effects: [
+        { type: "damageDealt", value: 1.2, skillKind: "resonance" },
+        { type: "ppCostMultiplier", value: 1.25 }
+      ]
+    },
+    tideReader: {
+      id: "tideReader",
+      name: "流れ読み",
+      category: "damage",
+      bookOnly: true,
+      description: "水の流れを読む。水の技で受けるダメージが0.7倍になる。",
+      effects: [
+        { type: "damageTaken", value: 0.7, element: "water" }
+      ]
+    },
+    // --- 書でしか手に入らない特性・2つ目の組（1.9.0。作者の仕様 デスクトップの 特性の書の追加_仕様.md 2026-12-08） ---
+    // つねにリフレクトと両方付けられる（HP は両方掛かる）
+    alwaysReversal: {
+      id: "alwaysReversal",
+      name: "つねにリバーサル",
+      category: "special",
+      bookOnly: true,
+      description: "相手の通常攻撃と斬撃をいつもはね返す。そのかわり、HPが0.7倍になる。",
+      effects: [
+        { type: "reflect", against: "physical" },
+        { type: "statMultiplier", stat: "hp", value: 0.7 }
+      ]
+    },
+    // 行動順の組（turnOrder。BattleSystem._sortBySpeed）：先手打ち・先手・加護の先手 ＞ スピードスター ＞ ふつう ＞ スロースターター
+    // スロースターターとは両方付けられない（excludes。MonsterInstance.abilityBookCheck）
+    speedStar: {
+      id: "speedStar",
+      name: "スピードスター",
+      category: "special",
+      bookOnly: true,
+      excludes: ["slowStarter"],
+      description: "素早さに関係なく先に動く（先手打ち・先手よりは後）。そのかわり、すべての属性と状態異常への耐性が-2、弱体への耐性が-1。回避率は+7%。",
+      effects: [
+        { type: "turnOrder", order: "first" },
+        { type: "resistBonus", element: "all", value: -2 },
+        { type: "resistBonus", status: "all", value: -2 },
+        { type: "resistBonus", status: "debuff", value: -1 },
+        { type: "evasionBonus", value: 0.07 }
+      ]
+    },
+    slowStarter: {
+      id: "slowStarter",
+      name: "スロースターター",
+      category: "special",
+      bookOnly: true,
+      excludes: ["speedStar"],
+      description: "ターンの最後に必ず動く。そのかわり、すべての属性への耐性が+3、状態異常への耐性が+2、弱体への耐性が+1。回避率は-7%。",
+      effects: [
+        { type: "turnOrder", order: "last" },
+        { type: "resistBonus", element: "all", value: 3 },
+        { type: "resistBonus", status: "all", value: 2 },
+        { type: "resistBonus", status: "debuff", value: 1 },
+        { type: "evasionBonus", value: -0.07 }
+      ]
+    },
+    // 倒されたとき（BattleSystem._applyGrudge）。弱体への耐性・毒の耐性は見ない（毒が無効の相手には入らない）
+    grudge: {
+      id: "grudge",
+      name: "恨み抱き",
+      category: "special",
+      bookOnly: true,
+      description: "倒されたとき、倒した相手の攻撃・防御・素早さを5ターンのあいだ0.78倍にし、毒にする（耐性は効かない）。",
+      effects: [
+        { type: "grudge", value: 0.78, turns: 5, status: "poison" }
+      ]
+    },
+    // ターンの頭（BattleSystem._applyAutoCharge）。ためた力はそのターンの自分の手番で使う（乗らなければ消える）
+    autoCharge: {
+      id: "autoCharge",
+      name: "ときどきちからため",
+      category: "special",
+      bookOnly: true,
+      description: "ターンの最初に、18%でちからためをする。",
+      effects: [
+        { type: "autoCharge", chance: 0.18 }
+      ]
+    },
+    // 属性の技を当てるとき、相手の耐性を -2 として計算（その攻撃だけ。BattleSystem._elementMultiplier）。
+    // 相手の耐性が 7 以上なら働かない。エレメントブレイクが掛かっている相手には足さない
+    elementBreaker: {
+      id: "elementBreaker",
+      name: "属性ブレイク",
+      category: "damage",
+      bookOnly: true,
+      description: "属性の技を当てるとき、相手の属性への耐性を-2してからダメージを与える。相手の耐性が7以上なら働かない。",
+      effects: [
+        { type: "elementBreak", value: -2, below: 7 }
+      ]
+    },
+    // 状態異常を付けるとき、相手の耐性を -3（即死は -2）として判定（BattleSystem._statusResistMultiplier）。耐性が 7 以上なら働かない
+    statusBreaker: {
+      id: "statusBreaker",
+      name: "状態異常ブレイク",
+      category: "special",
+      bookOnly: true,
+      description: "状態異常を付けるとき、相手のその状態異常への耐性を-3（即死は-2）してから判定する。耐性が7以上なら働かない。",
+      effects: [
+        { type: "statusBreak", value: -3, instantKillValue: -2, below: 7 }
       ]
     }
   };

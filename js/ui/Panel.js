@@ -45,6 +45,8 @@
     var color = opts.color || t.textColor || "#ffffff";
     // 指で遊んでいるときは、うすい色の文字を明るくする（v1.8.0。data/ui.js の theme.touchColors）
     if (t.touchColors && t.touchColors[color] && NS.isTouchMode && NS.isTouchMode()) color = t.touchColors[color];
+    // 地の色（readableOn）を渡されたら、暗すぎる文字だけ明るくする（1.9.0。Panel.readableColor）
+    if (opts.readableOn) color = Panel.readableColor(color, opts.readableOn);
     this.ctx.fillStyle = color;
     this.ctx.font = opts.font || t.font || "14px monospace";
     this.ctx.textAlign = opts.align || "left";
@@ -380,7 +382,7 @@
     ctx.strokeRect(x + 0.5, y + 0.5, w - 1, 19);
     ctx.restore();
     if (iconId) this.sprites.draw(iconId, x + 3, y + 2, 16, 16);
-    this.panel.drawText(label, x + left, y + 15, { font: t.smallFont, color: color });
+    this.panel.drawText(label, x + left, y + 15, { font: t.smallFont, color: color, readableOn: this.readableOn || t.detailBg || "#0b0f1a" });
     return w;
   };
 
@@ -392,12 +394,13 @@
     var x = origin.x + (line.indent || 0);
     var right = rect.x + rect.w - 24;
     var color = line.color || (line.heading ? t.cursorColor : line.dim ? t.hintColor : t.subTextColor);
+    var on = this.readableOn || t.detailBg || "#0b0f1a";   // 暗すぎる文字は明るくする（1.9.0）
 
     if (line.sprite) {
       this.sprites.draw(firstFrame(line.sprite), x, y - 15, 18, 18);
       x += 24;
     } else if (line.unknownSprite) {
-      this.panel.drawText("？", x + 9, y, { align: "center", font: t.smallFont, color: t.hintColor });
+      this.panel.drawText("？", x + 9, y, { align: "center", font: t.smallFont, color: t.hintColor, readableOn: on });
       x += 24;
     } else if (line.icon) {
       this.sprites.draw(line.icon, x, y - 13, 16, 16);
@@ -423,7 +426,7 @@
       for (var p = 0; p < line.parts.length; p++) {
         var part = line.parts[p];
         if (part.icon) { this.sprites.draw(part.icon, px, y - 12, 14, 14); px += 17; }
-        this.panel.drawText(part.text || "", px, y, { font: line.font || t.smallFont, color: part.color || color });
+        this.panel.drawText(part.text || "", px, y, { font: line.font || t.smallFont, color: part.color || color, readableOn: on });
         this.panel.ctx.font = line.font || t.smallFont;
         px += this.panel.ctx.measureText(part.text || "").width + 10;
       }
@@ -436,10 +439,10 @@
         if (!col) continue;
         var cx = x + c * colW;
         if (col.icon) { this.sprites.draw(col.icon, cx, y - 12, 14, 14); cx += 17; }
-        if (col.text) this.panel.drawText(col.text, cx, y, { font: line.font || t.smallFont, color: col.color || color });
+        if (col.text) this.panel.drawText(col.text, cx, y, { font: line.font || t.smallFont, color: col.color || color, readableOn: on });
       }
     }
-    if (line.text) this.panel.drawText(line.text, x, y, { font: line.font || t.smallFont, color: color });
+    if (line.text) this.panel.drawText(line.text, x, y, { font: line.font || t.smallFont, color: color, readableOn: on });
     if (line.rightParts) {
       // 右端の文を、色の違う短い文に分けて描く（「攻撃+4」は緑・「防御-1」は赤。間は空白1つぶん）
       var ctxR = this.panel.ctx;
@@ -448,12 +451,12 @@
       var rx = right;
       for (var rp = line.rightParts.length - 1; rp >= 0; rp--) {
         var partR = line.rightParts[rp];
-        this.panel.drawText(partR.text, rx, y, { align: "right", font: t.smallFont, color: partR.color || line.rightColor || color });
+        this.panel.drawText(partR.text, rx, y, { align: "right", font: t.smallFont, color: partR.color || line.rightColor || color, readableOn: on });
         ctxR.font = t.smallFont;
         rx -= ctxR.measureText(partR.text).width + gapR;
       }
     } else if (line.right) {
-      this.panel.drawText(line.right, right, y, { align: "right", font: t.smallFont, color: line.rightColor || color });
+      this.panel.drawText(line.right, right, y, { align: "right", font: t.smallFont, color: line.rightColor || color, readableOn: on });
     }
   };
 
@@ -559,6 +562,43 @@
   }
 
   NS.HeartBurst = HeartBurst;
+
+  /**
+   * 暗い地の上で読みにくい文字の色を、色合いはそのままで、読める明るさまで白に寄せる
+   * （1.9.0 作者 2026-12-07「図鑑で読みにくい色の文字があります」。冥府魔道の「よけられない・クリティカルなし」・状態異常「呪い」など）。
+   * 地の色とのコントラスト比が minRatio（既定 4.5）に届いている色は、そのまま返す。# の色だけを見る（rgba などはそのまま）
+   */
+  var readableCache = {};
+  function hexRgb(c) {
+    var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(c || "").trim());
+    if (!m) return null;
+    var h = m[1];
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function luminance(rgb) {
+    var v = rgb.map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function toHex(rgb) {
+    return "#" + rgb.map(function (x) { var s = Math.round(x).toString(16); return s.length < 2 ? "0" + s : s; }).join("");
+  }
+  Panel.readableColor = function (color, bg, minRatio) {
+    var key = color + "|" + bg + "|" + (minRatio || "");
+    if (readableCache[key]) return readableCache[key];
+    var fg = hexRgb(color), back = hexRgb(bg);
+    var out = color;
+    if (fg && back) {
+      var need = minRatio || 4.5, lb = luminance(back);
+      for (var step = 0; step <= 20; step++) {
+        var mix = step / 20;
+        var rgb = fg.map(function (x) { return x + (255 - x) * mix; });
+        if ((luminance(rgb) + 0.05) / (lb + 0.05) >= need) { out = step === 0 ? color : toHex(rgb); break; }
+      }
+    }
+    readableCache[key] = out;
+    return out;
+  };
 
   NS.Panel = Panel;
 })(window.MyGame);

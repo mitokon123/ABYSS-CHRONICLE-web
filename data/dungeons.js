@@ -231,6 +231,44 @@
     skillRate: 0.45,
     statMultiplier: { hp: 1.08, attack: 1.37, defense: 1.191, speed: 0.95, pp: 0.947 } };
 
+  /**
+   * --- 沈んだ水路の出現の表の1件ずつ（1.9.0。作者が決めたもの 2026-12-07・沈んだ水路_案.md） ---
+   *   カイワリ   … 技を使う確率 50%。鎧くずし 65%・捨て身の体当たり 35%
+   *   カサビカリ … 技を使う確率 70%。しびれ針 35%・いなずま 25%・ボルト 40%
+   *   ミドロモ   … 技を使う確率 55%。グラビティ 35%・眠りの息 35%・ウェーブ 30%
+   *   トロウビ   … 技を使う確率 40%。深淵の息 35%・アビス 35%・影斬り 30%
+   *   スライム   … 敵の回復役。技を使う確率 60%。キュアラ・ウェーブ・クレンズレイン・リザレクト。
+   *                作戦「全力で攻める」と「仲間を守る」を 1:1 で手番ごとに選ぶ。能力はいつもの値のまま。
+   *                経験値 ×6.8・ゴールド ×5.2（Lv36 で 340 / 130）・誘う確率 35%（水路のスライムだけ）
+   * 重みは階ごとの表（sunkenWaterway の perFloor）で決める
+   */
+  var CANAL_OTTER = { species: "kaiwari", weight: 0.25,
+    skills: ["armorBreak", "recklessTackle"],
+    skillWeights: { armorBreak: 65, recklessTackle: 35 },
+    skillRate: 0.50,
+    statMultiplier: { hp: 1.10, attack: 1.25, defense: 1.10 } };
+  var CANAL_JELLY = { species: "kasabikari", weight: 0.20,
+    skills: ["numbNeedle", "lightning", "volt"],
+    skillWeights: { numbNeedle: 35, lightning: 25, volt: 40 },
+    skillRate: 0.70,
+    statMultiplier: { hp: 1.05, attack: 1.10, speed: 1.05 } };
+  var CANAL_WEED = { species: "midoromo", weight: 0.20,
+    skills: ["gravity", "sleepBreath", "wave"],
+    skillWeights: { gravity: 35, sleepBreath: 35, wave: 30 },
+    skillRate: 0.55,
+    statMultiplier: { hp: 1.15, defense: 1.30 } };
+  var CANAL_FLAME = { species: "torowbi", weight: 0.20,
+    skills: ["deepBreath", "abyss", "shadowSlash"],
+    skillWeights: { deepBreath: 35, abyss: 35, shadowSlash: 30 },
+    skillRate: 0.40,
+    statMultiplier: { hp: 1.10, attack: 1.30, defense: 1.10, speed: 1.55 } };  // 速 1.66 → 1.55（作者 2026-12-07）
+  var CANAL_SLIME = { species: "slime", weight: 0.15,
+    skills: ["greaterCure", "wave", "purifyRain", "resurrect"],
+    skillRate: 0.60,
+    tactic: { weights: { attack: 1, protect: 1 } },
+    rewardMultiplier: { exp: 6.8, gold: 5.2 },
+    scoutRate: 0.35 };
+
   NS.rawData.dungeons = {
     mossyMine: {
       id: "mossyMine",
@@ -581,11 +619,10 @@
       },
       // 1階に置く仕掛けの数（作者の依頼で宝箱を増やした 2026-10-14）。
       // 階が揺籃の約2.5倍広いので、宝箱は既定（1〜2個）の倍ほど。泉と罠は既定のまま（作者の指定「いつもどおり」）。
-      // ★ ここに書くと既定（data/dungeon.js の featureCounts）と丸ごと入れ替わるので、泉と罠も書いておく
+      // ★ ここに書くと既定（data/dungeon.js の featureCounts）と丸ごと入れ替わるので、泉も書いておく
       features: {
         chest:  { min: 3, max: 4 },
-        spring: { min: 0, max: 1 },
-        trap:   { min: 1, max: 2 }
+        spring: { min: 0, max: 1 }
       },
       // 洞の宝箱。倒して集めるのと同じ素材が、探索でも手に入る。
       // 若木の心材（主のドロップ）は入れない —— 主を倒すこと自体に意味を残すため。
@@ -690,8 +727,7 @@
       // （★ ここに書くと既定と丸ごと入れ替わるので、泉と罠も書いておく）
       features: {
         chest:  { min: 4, max: 5 },
-        spring: { min: 0, max: 1 },
-        trap:   { min: 1, max: 2 }
+        spring: { min: 0, max: 1 }
       },
       // 回廊の宝箱（作者の指定 2026-10-27「このステージの素材を出す」）。
       // 灯り苔・絡み主根は宝箱でしか手に入らない回廊の素材。
@@ -802,8 +838,7 @@
       // 1階に置く仕掛けの数は回廊と同じ
       features: {
         chest:  { min: 4, max: 5 },
-        spring: { min: 0, max: 1 },
-        trap:   { min: 1, max: 2 }
+        spring: { min: 0, max: 1 }
       },
       featureTables: {
         chest: [
@@ -845,8 +880,7 @@
       // 1階に置く仕掛けの数は千年樹の根底と同じ
       features: {
         chest:  { min: 4, max: 5 },
-        spring: { min: 0, max: 1 },
-        trap:   { min: 1, max: 2 }
+        spring: { min: 0, max: 1 }
       },
       // 宝箱（作者 2026-11-27「主と確率10％の素材以外が出る」）。響きの真珠（落とす 10%）・狼牙の首飾り（6.67%）と主の素材は入れない。
       // 割合は作者の表（滴る鍾乳洞_階ごとの出現案.md 2026-11-27）。重みはそのまま百分率
@@ -910,6 +944,88 @@
             levelRange: { min: 34, max: 34 },
             groupSize: [ { count: 1, weight: 0.07 }, { count: 2, weight: 0.43 }, { count: 3, weight: 0.5 } ],
             table: [ ivyAt(DRIP_SNAIL, 0.30), ivyAt(DRIP_BIRD, 0.30), ivyAt(DRIP_STONE, 0.30), ivyAt(DRIP_WOLF, 0.10) ]
+          }
+        }
+      }
+    },
+
+    /**
+     * 涵養の穴の2つ目の区画（1.9.0）。
+     * 作者が決めた（2026-12-07）：主なし（B4F の階段が出口。蔦這う回廊と同じ）・4階・敵 Lv35〜36・推奨 Lv36・
+     *   開くのは滴る鍾乳洞のクリア・一言・説明・階ごとの出方・B3F の一言・在来種4種とスライム。
+     *   見た目（theme waterway）・宝箱の重み・仕掛けの数は私の案（作者の見ての返事待ち）
+     */
+    sunkenWaterway: {
+      id: "sunkenWaterway",
+      order: 9,
+      region: "kanyou",
+      name: "沈んだ水路",
+      // 1行は句読点こみで20文字まで
+      subtitle: "水の底に、道の跡が続いている。",
+      description: "いつ、誰が掘ったのか分からない水路。\n" +
+                   "半ば水に沈んだ石の道を、\n" +
+                   "流れに慣れたものたちが行き交う。",
+      floors: 4,
+      recommendedLevel: 36,
+      unlockedBy: "drippingCave",
+      theme: "waterway",
+      generation: { width: 40, height: 28, roomMin: 4, roomMax: 10, roomCount: 11, attempts: 320 },
+      // 1階に置く仕掛けの数は滴る鍾乳洞と同じ
+      features: {
+        chest:  { min: 4, max: 5 },
+        spring: { min: 0, max: 1 }
+      },
+      // 宝箱は鍾乳洞と同じ決まり（主の素材と落とす率の低い素材は出さない）。4種の素材はどれも 30% なので全部入れる
+      featureTables: {
+        chest: [
+          { item: "crackedConch", weight: 0.22, min: 1, max: 2 },
+          { item: "jellyCap",     weight: 0.22, min: 1, max: 2 },
+          { item: "canalWeed",    weight: 0.22, min: 1, max: 2 },
+          { item: "lanternFlame", weight: 0.19, min: 1, max: 1 },
+          { item: "elixir",       weight: 0.12, min: 1, max: 1 },
+          { item: "abyssFragment", weight: 0.03, min: 1, max: 1 }
+        ]
+      },
+      // B3F に降りたときの一言（カイワリの「とん、とん」。作者 2026-12-07）
+      floorNotes: { "3": "とん、とん……音が近い。" },
+      // ★ 主はいない（作者 2026-12-07）。最深階（B4F）の階段が出口で、抜けるとクリア（boss を書かない）
+      /**
+       * 階ごとの出方（作者が決めたもの 2026-12-07・沈んだ水路_案.md）。ほかの穴の種族は混ぜない。
+       *   階   Lv     体数（1/2/3体）   カイワリ カサビカリ ミドロモ トロウビ スライム  出会う確率
+       *   B1F 35      50/50/ 0%         35%      25%        20%       5%      15%       8.6%
+       *   B2F 35      30/50/20%         25%      15%        25%      15%      20%       8.6%
+       *   B3F 35〜36  20/50/30%         20%      20%        20%      20%      20%       8.6%
+       *   B4F 36      15/45/40%         25%      20%        20%      20%      15%      15%
+       */
+      encounter: {
+        rate: 0.086,
+        groupSize: { min: 1, max: 3 },
+        levelRange: { min: 35, max: 36 },
+        table: [ CANAL_OTTER, CANAL_JELLY, CANAL_WEED, CANAL_FLAME, CANAL_SLIME ],
+        perFloor: {
+          "1": {
+            rate: 0.086,
+            levelRange: { min: 35, max: 35 },
+            groupSize: [ { count: 1, weight: 0.5 }, { count: 2, weight: 0.5 } ],
+            table: [ ivyAt(CANAL_OTTER, 0.35), ivyAt(CANAL_JELLY, 0.25), ivyAt(CANAL_WEED, 0.20), ivyAt(CANAL_FLAME, 0.05), ivyAt(CANAL_SLIME, 0.15) ]
+          },
+          "2": {
+            rate: 0.086,
+            levelRange: { min: 35, max: 35 },
+            groupSize: [ { count: 1, weight: 0.3 }, { count: 2, weight: 0.5 }, { count: 3, weight: 0.2 } ],
+            table: [ ivyAt(CANAL_OTTER, 0.25), ivyAt(CANAL_JELLY, 0.15), ivyAt(CANAL_WEED, 0.25), ivyAt(CANAL_FLAME, 0.15), ivyAt(CANAL_SLIME, 0.20) ]
+          },
+          "3": {
+            rate: 0.086,
+            levelRange: { min: 35, max: 36 },
+            groupSize: [ { count: 1, weight: 0.2 }, { count: 2, weight: 0.5 }, { count: 3, weight: 0.3 } ],
+            table: [ ivyAt(CANAL_OTTER, 0.20), ivyAt(CANAL_JELLY, 0.20), ivyAt(CANAL_WEED, 0.20), ivyAt(CANAL_FLAME, 0.20), ivyAt(CANAL_SLIME, 0.20) ]
+          },
+          "4": {
+            rate: 0.15,
+            levelRange: { min: 36, max: 36 },
+            groupSize: [ { count: 1, weight: 0.15 }, { count: 2, weight: 0.45 }, { count: 3, weight: 0.4 } ],
+            table: [ ivyAt(CANAL_OTTER, 0.25), ivyAt(CANAL_JELLY, 0.20), ivyAt(CANAL_WEED, 0.20), ivyAt(CANAL_FLAME, 0.20), ivyAt(CANAL_SLIME, 0.15) ]
           }
         }
       }

@@ -922,6 +922,69 @@
         { item: "slimeShard", count: 4 }
       ],
       unlockedBy: "ancientRoots"
+    },
+
+    // --- 滴る鍾乳洞クリア（沈んだ水路の素材。1.9.0 作者の表 2026-12-08。工房に並ぶのは前の区画のクリア） ---
+    stoneClub: {
+      id: "stoneClub",
+      order: 66,
+      result: { item: "stoneClub", count: 1 },
+      materials: [
+        { item: "crackedConch", count: 3 },
+        { item: "stalagmiteShard", count: 2 }
+      ],
+      unlockedBy: "drippingCave"
+    },
+    blueFlameStaff: {
+      id: "blueFlameStaff",
+      order: 67,
+      result: { item: "blueFlameStaff", count: 1 },
+      materials: [
+        { item: "lanternFlame", count: 3 },
+        { item: "jellyCap", count: 1 }
+      ],
+      unlockedBy: "drippingCave"
+    },
+    waterweedVest: {
+      id: "waterweedVest",
+      order: 68,
+      result: { item: "waterweedVest", count: 1 },
+      materials: [
+        { item: "canalWeed", count: 3 },
+        { item: "crackedConch", count: 2 }
+      ],
+      unlockedBy: "drippingCave"
+    },
+    jellyCapRobe: {
+      id: "jellyCapRobe",
+      order: 69,
+      result: { item: "jellyCapRobe", count: 1 },
+      materials: [
+        { item: "jellyCap", count: 4 },
+        { item: "canalWeed", count: 1 }
+      ],
+      unlockedBy: "drippingCave"
+    },
+    blueFlameVial: {
+      id: "blueFlameVial",
+      order: 70,
+      result: { item: "blueFlameVial", count: 1 },
+      materials: [
+        { item: "lanternFlame", count: 2 },
+        { item: "crackedConch", count: 1 }
+      ],
+      unlockedBy: "drippingCave"
+    },
+    lanternWard: {
+      id: "lanternWard",
+      order: 71,
+      result: { item: "lanternWard", count: 1 },
+      materials: [
+        { item: "lanternFlame", count: 1 },
+        { item: "canalWeed", count: 2 },
+        { item: "jellyCap", count: 1 }
+      ],
+      unlockedBy: "drippingCave"
     }
   };
 })(window.MyGame);

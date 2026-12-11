@@ -3344,4 +3344,228 @@
       ]
     }
   });
+  // 沈んだ水路の素材（1.9.0。私が描いた 2026-12-08。名前は仮）
+  NS.extend("sprites", {
+    // 割れた巻貝の殻：割れ口の内側が虹色に光る
+    iconItemCrackedConch: {
+      palette: { ".": null, "K": "#1e140e", "P": "#e8b8a4", "p": "#a8746a", "Q": "#fff0e2", "R": "#9fe0d8", "V": "#c8a0f0", "Y": "#f4e08a" },
+      pixels: [
+        "................",
+        "........KK......",
+        "......KKQQK.....",
+        ".....KQQQPPK....",
+        "....KQQQPPPPK...",
+        "....KQQPpPKKKK..",
+        "...KQpPPPKRRRRK.",
+        "...KQPpPPKRRRKK.",
+        "...KPPPPKRVRYKK.",
+        "..KPPPPPKYRYRK..",
+        "..KPPPPpPKVRRK..",
+        ".KPPPPPPPpKKK...",
+        ".KPPPPPPpppK....",
+        "..KPPPPpppK.....",
+        "...KKKKKKK......",
+        "................"
+      ]
+    },
+    // クラゲの傘：ふちに小さな光が走る
+    iconItemJellyCap: {
+      palette: { ".": null, "K": "#141a2e", "B": "#9cc0ee", "L": "#e2efff", "D": "#6684c0", "Y": "#fff27a", "y": "#e8b830", "t": "#5672aa" },
+      pixels: [
+        "................",
+        "................",
+        "......KKKK......",
+        "....KKLLBBKK....",
+        "...KLLLByBBBK...",
+        "..KLLByBBByBBK..",
+        "..KLBBBBBBBBDK..",
+        ".KBBBBBBBBBDDDK.",
+        ".KBBBBBBBDDDDDK.",
+        ".KBBBBBBDDDDDDK.",
+        "..KyBYDyDYDyDY..",
+        "...KKKKKKKKKK...",
+        ".....t..t..t....",
+        ".....t..t..t....",
+        "........t.......",
+        "................"
+      ]
+    },
+    // 水路の水草：束ねた長い葉
+    iconItemCanalWeed: {
+      palette: { ".": null, "K": "#0c1a14", "G": "#3f8c5c", "L": "#86d08c", "D": "#225a3e", "O": "#bfeaf0", "T": "#c89a5a" },
+      pixels: [
+        "..KK...KK...KK..",
+        ".KLGK.KLGK.KLGK.",
+        ".KLLK.KLGK.KLGK.",
+        ".KLLGKKLGKKLLGK.",
+        ".KGLGKKLGKKLGDK.",
+        "..KLGKKLGKKLGK..",
+        "..KLGKKLGKKLGK..",
+        "..KOLDKLGKLGDK..",
+        "...KLLKLGKLGK...",
+        "...KLLKKKKGDKO..",
+        "....KKTTTTKK....",
+        "....KKTTTTKK....",
+        ".....KKKKKK.....",
+        ".....KKLGDK.....",
+        "......KGDK......",
+        ".......KK......."
+      ]
+    },
+    // 灯籠の青火：小瓶に移した青い火
+    iconItemLanternFlame: {
+      palette: { ".": null, "K": "#0e1214", "G": "#cfe6ee", "g": "#7e98a4", "F": "#3aa0ff", "f": "#1a54b8", "H": "#bfe8ff", "W": "#ffffff", "C": "#8a6a44" },
+      pixels: [
+        ".....KKKKK......",
+        "....KCCCCCK.....",
+        ".....KKKKKK.....",
+        ".....KWGGGK.....",
+        ".....KGGGgK.....",
+        ".....KGGggK.....",
+        "....KWKKKKGK....",
+        "...KWWWHFGGGK...",
+        "..KWWWGFFGGGGK..",
+        "..KWWGFFFfGGgK..",
+        "..KWGGFFHfGggK..",
+        "..KGGHFFWFfggK..",
+        "...KGGFFFfggK...",
+        "....KGGffggK....",
+        ".....KKggKK.....",
+        ".......KK......."
+      ]
+    },
+    // --- 沈んだ水路の素材で作る装備（1.9.0。私が描いた。作者の見ての返事待ち） ---
+    // 打ち石の棍：灰色の丸い打ち石を、柄の先に縄でくくりつけた棍
+    iconItemStoneClub: {
+      palette: { ".": null, "K": "#141410", "L": "#c4d2d6", "S": "#8a9aa0", "s": "#56646a", "A": "#8a6a44", "a": "#5a4024", "R": "#d8c89a", "r": "#a08a5a" },
+      pixels: [
+        "................",
+        "........KKKKK...",
+        ".......KLLSSSK..",
+        "......KLLSSSSsK.",
+        "......KLSSSSSsK.",
+        "......KSSSSSssK.",
+        ".......KSsssssK.",
+        "......KRrKsssK..",
+        ".....KAaRrKKK...",
+        "....KAaK........",
+        "...KAaK.........",
+        "..KAaK..........",
+        ".KAaK...........",
+        ".KRrK...........",
+        "..KK............",
+        "................"
+      ]
+    },
+    // 青火の灯杖：木の杖の先の金具の輪に、青い火が灯る
+    iconItemBlueFlameStaff: {
+      palette: { ".": null, "K": "#0e1214", "G": "#cfe6ee", "g": "#7e98a4", "F": "#3aa0ff", "f": "#1a54b8", "H": "#bfe8ff", "W": "#ffffff", "A": "#6a4a2a", "a": "#4a3018" },
+      pixels: [
+        "..........KKK...",
+        ".........KGGGK..",
+        "........KGKFKGK.",
+        "........KgFHFgK.",
+        "........KgFWFgK.",
+        "........KgfFfgK.",
+        ".........KgggK..",
+        "........KAaKK...",
+        ".......KAaK.....",
+        "......KAaK......",
+        ".....KAaK.......",
+        "....KAaK........",
+        "...KAaK.........",
+        "..KAaK..........",
+        "..KgK...........",
+        "...K............"
+      ]
+    },
+    // 水藻の胴衣：水草を編んだ緑の胴衣。横に編み目、裾に明るい葉先
+    iconItemWaterweedVest: {
+      palette: { ".": null, "K": "#0e1a10", "A": "#4a8a4a", "H": "#8ac87a", "D": "#2a5a32", "S": "#2f6436", "M": "#5ad8f0", "W": "#c8f0b0" },
+      pixels: [
+        "................",
+        "..KKK......KKK..",
+        ".KHAAK....KAADK.",
+        ".KHAAAK..KAAADK.",
+        ".KHAAAAKKAAAADK.",
+        ".KHAAAAAAAAAADK.",
+        ".KHSSSSSSSSSSDK.",
+        "..KHAAAAAAAADK..",
+        "..KHAAAAAAAADK..",
+        "..KHSSSSSSSSDK..",
+        "..KHAAAAAAAADK..",
+        "..KHAAAAAAAADK..",
+        "..KHSSSSSSSSDK..",
+        "..KWAWAWWAWAWK..",
+        "...KKKKKKKKKK...",
+        "................"
+      ]
+    },
+    // 雷傘の羽衣：袖の広い淡い羽衣。裾の帯に傘の縁の点、黄色い稲光が走る
+    iconItemJellyCapRobe: {
+      palette: { ".": null, "K": "#141a2e", "L": "#e2efff", "B": "#9cc0ee", "D": "#6684c0", "Y": "#fff27a", "y": "#e8b830" },
+      pixels: [
+        "................",
+        "...KKK....KKK...",
+        "..KLBBK..KBBDK..",
+        ".KLBBBBKKBBBBDK.",
+        "KLBYBBBBBBBBBBDK",
+        "KLyBBBBBBBBBBBDK",
+        "KLBBBBBBBBBBBBDK",
+        "KKKKLBBBBBBDKKKK",
+        "...KLBBBBBYDK...",
+        "...KLBBBBYBDK...",
+        "..KLBBBBBBYBDK..",
+        "..KLBBBBByBBDK..",
+        "..KLBBBBBBBBDK..",
+        ".KLBBYBBBBBBBDK.",
+        ".KDLDDLDDLDDLDK.",
+        "..KKKKKKKKKKKK.."
+      ]
+    },
+    // 青火の小瓶：コルクで栓をした丸い小瓶。中で青い火がゆれる
+    iconItemBlueFlameVial: {
+      palette: { ".": null, "K": "#0e1214", "G": "#cfe6ee", "g": "#7e98a4", "F": "#3aa0ff", "f": "#1a54b8", "H": "#bfe8ff", "W": "#ffffff", "C": "#8a6a44", "c": "#5a4024" },
+      pixels: [
+        "................",
+        "......KKKK......",
+        "......KCcK......",
+        "......KKKK......",
+        "......KGgK......",
+        ".....KKGgKK.....",
+        "....KWGGGggK....",
+        "...KWGGFGGggK...",
+        "...KWGFHFGggK...",
+        "...KGGFWFfggK...",
+        "...KGFFHFFfgK...",
+        "...KGGFFFfggK...",
+        "....KGGfffgK....",
+        ".....KKKKKK.....",
+        "................",
+        "................"
+      ]
+    },
+    // 灯守りの護符：紐を通した真鍮の護符。まん中に青い灯の印
+    iconItemLanternWard: {
+      palette: { ".": null, "K": "#1a1410", "S": "#c8b08a", "A": "#c89a4a", "H": "#f0d080", "D": "#8a6024", "F": "#3aa0ff", "f": "#1a54b8", "W": "#ffffff" },
+      pixels: [
+        "................",
+        ".....KKKKKK.....",
+        "....KS....SK....",
+        "...KS......SK...",
+        "...KS......SK...",
+        "....KS....SK....",
+        "......KSSK......",
+        "....KKKKKKKK....",
+        "...KHAAAAAADK...",
+        "...KHAAFAAADK...",
+        "...KHAAFFAADK...",
+        "...KHAFWFAADK...",
+        "...KHAFFfAADK...",
+        "...KHAAffAADK...",
+        "....KDDDDDDK....",
+        ".....KKKKKK....."
+      ]
+    }
+  });
 })(window.MyGame);

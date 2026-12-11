@@ -11,8 +11,8 @@
  *   getSpecies() : 種族データ（abilities に特性idの配列を持つ）
  *   bookAbilities : 特性の書で付けた特性idの配列（v1.6.0。無くてもよい）
  *
- * ▼ 書で付けた特性の補正（v1.8.0。作者の指定 2026-11-25）
- *   2つ目（bookAbilities の1つ目）は効き目 70%、3つ目は 50%（config.abilityBooks.slotScales）。
+ * ▼ 書で付けた特性の補正（config.abilityBooks.slotScales）
+ *   いまは 2つ目・3つ目とも 1（弱めない。1.9.0 作者 2026-12-07）。1 より小さい値を書いたときだけ弱める。
  *   弱めた特性は、効果を書き直した写し（AbilitySystem.scaleAbility）を返す。写しは特性と割合ごとに1つだけ作って
  *   使い回す（BattleSystem._effectSource が効果を === で探すため、呼ぶたびに作り直さない）。
  */

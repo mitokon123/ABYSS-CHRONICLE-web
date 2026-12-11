@@ -219,6 +219,9 @@
     this._applyCovers(order, events);
     this._applyGuards(order, events);
 
+    // 特性「ときどきちからため」（1.9.0）。ターンの頭に力をためる。そのターンの自分の手番で使う
+    this._applyAutoCharge(order, events);
+
     for (var i = 0; i < order.length; i++) {
       var step = order[i];
       step.actor._pendingStep = false;
@@ -380,7 +383,8 @@
    * 盤面に出ている全員のバフ／デバフを1ターン進め、切れたものを知らせる。
    *
    * ターンの最後にまとめて行うので、
-   * 「3ターン続く」と書いた効果は、かけたターンを含めて3ターン効く。
+   * 「3ターン続く」と書いた効果は、かけたターンのあと、さらに3ターン効く（1.9.0 から。かけたターンは数えない。
+   *  thisTurnOnly の効果（立ち塞がる）だけは、かけたターンで切れる）。
    */
   BattleSystem.prototype._tickModifiers = function (events) {
     this._tickSide(this.getFieldAllies(), "ally", events);
@@ -592,15 +596,27 @@
       else steps[i]._tie = random.next();
     }
 
+    // 行動順の組（1.9.0 作者の仕様）：3 先手打ち・特性と加護の先手 ＞ 2 スピードスター ＞ 1 ふつう ＞ 0 スロースターター。
+    //   スロースターターは「必ず最後」なので、先手打ちを選んでも最後。その中ではランダム（素早さは見ない）
+    for (var q = 0; q < steps.length; q++) {
+      var order = this._turnOrderOf(steps[q].actor);
+      var first = (steps[q].firstStrike !== null && steps[q].firstStrike !== undefined) || steps[q]._priority;
+      steps[q]._tier = order === "last" ? 0 : first ? 3 : order === "first" ? 2 : 1;
+    }
+
     steps.sort(function (a, b) {
       // 特性「先手」が働いている者は、素早さに関係なく先に並ぶ（その中では素早さ順）
-      var firstA = (a.firstStrike !== null && a.firstStrike !== undefined) || a._priority ? 1 : 0;
-      var firstB = (b.firstStrike !== null && b.firstStrike !== undefined) || b._priority ? 1 : 0;
-      if (firstA !== firstB) return firstB - firstA;
-      if (b.speed !== a.speed) return b.speed - a.speed;
+      if (a._tier !== b._tier) return b._tier - a._tier;
+      if (a._tier !== 0 && b.speed !== a.speed) return b.speed - a.speed;
       return a._tie - b._tie;
     });
     return steps;
+  };
+
+  /** 特性の行動順（turnOrder。1.9.0 スピードスター "first"／スロースターター "last"）。無ければ null */
+  BattleSystem.prototype._turnOrderOf = function (actor) {
+    var found = this._findEffect(actor, "turnOrder");
+    return found ? (found.effect.order || null) : null;
   };
 
   /** 先手打ち（priority を持つ技）を、PP が足りる状態で選んだ行動か（v1.8.0） */
@@ -652,10 +668,9 @@
     var skills = enemy.skills || [];
     for (var i = 0; i < skills.length; i++) {
       if (!this._canUseSkill(enemy, skills[i])) continue;
-      // 倒れた仲間を起こす技は、リザレクション（enemyRevive。v1.8.0 作者の指定）だけ、倒れた仲間がいるときに使う。
-      // リザレクトは敵は使わない
+      // 倒れた仲間を起こす技（リザレクト・リザレクション）は、倒れた仲間がいるときだけ使う（敵も使う。1.9.0 作者 12-07）
       var reviveSkill = (this.data.getSkill(skills[i]) || {});
-      if (reviveSkill.revive && !(reviveSkill.enemyRevive && this._faintedEnemy())) continue;
+      if (reviveSkill.revive && !this._faintedEnemy()) continue;
       // すでに効いている強化・弱体は掛け直しても意味がないので選ばない
       // （重ねがけはターン数が建て直されるだけ。手番を捨てることになる）
       if (this._modifierAlreadyOn(enemy, skills[i])) continue;
@@ -737,7 +752,7 @@
     var best = 0, worst = Infinity;
     for (var i = 0; i < field.length; i++) {
       var m = field[i];
-      if (m.isFainted()) continue;
+      if (!supportable(m)) continue;
       var ratio = m.currentHp / m.getMaxHp();
       if (ratio < worst) { worst = ratio; best = i; }
     }
@@ -757,7 +772,7 @@
       ? this.getFieldEnemies() : this.getFieldAllies();
 
     for (var i = 0; i < field.length; i++) {
-      if (field[i].isFainted()) continue;
+      if (!supportable(field[i])) continue;
       if (skill.heal && field[i].currentHp < field[i].getMaxHp()) return false;
       if (skill.cureStatus && BattleSystem.hasCurable(field[i], skill.cureStatus)) return false;
     }
@@ -780,7 +795,7 @@
     var field = (this.enemies.indexOf(actor) >= 0)
       ? this.getFieldEnemies() : this.getFieldAllies();
     for (var i = 0; i < field.length; i++) {
-      if (field[i].isFainted()) continue;
+      if (!supportable(field[i])) continue;
       if (field[i].currentHp < field[i].getMaxHp() * limit) return false;
     }
     return true;
@@ -791,7 +806,7 @@
     var field = (this.enemies.indexOf(actor) >= 0)
       ? this.getFieldEnemies() : this.getFieldAllies();
     for (var i = 0; i < field.length; i++) {
-      if (!field[i].isFainted() && BattleSystem.hasCurable(field[i], skill.cureStatus)) return i;
+      if (supportable(field[i]) && BattleSystem.hasCurable(field[i], skill.cureStatus)) return i;
     }
     return 0;
   };
@@ -939,7 +954,8 @@
       for (key in actor.tacticOverrides) merged[key] = actor.tacticOverrides[key];
       tactic = merged;
     }
-    var own = aliveOf((side === "ally") ? this.getFieldAllies() : this.getFieldEnemies());
+    // 味方の側は、回復・強化を向けられる者だけ（亡者の魂で踏みとどまっている者は外す。1.9.0）
+    var own = supportableOf((side === "ally") ? this.getFieldAllies() : this.getFieldEnemies());
     var foes = aliveOf((side === "ally") ? this.getFieldEnemies() : this.getFieldAllies());
 
     var normalId = this.getNormalAttackId();
@@ -996,6 +1012,19 @@
   function aliveOf(list) {
     var out = [];
     for (var i = 0; i < list.length; i++) if (!list[i].isFainted() && !list[i]._removed) out.push(list[i]);
+    return out;
+  }
+
+  /**
+   * 回復・強化・状態異常を治す技を向けてよい相手か（1.9.0 作者「亡者の魂などで、生き残っている対象に回復技やバフ技などが対象にならないように」）。
+   * 亡者の魂で踏みとどまっている者（HP0・ターンの終わりに倒れる）は外す
+   */
+  function supportable(m) {
+    return !!m && !m.isFainted() && !m._removed && !m._undying;
+  }
+  function supportableOf(list) {
+    var out = [];
+    for (var i = 0; i < list.length; i++) if (supportable(list[i])) out.push(list[i]);
     return out;
   }
 
@@ -1180,7 +1209,7 @@
       var defs = m.getStatusDefs ? m.getStatusDefs() : [];
       for (var k = 0; k < defs.length; k++) if (defs[k].id === id) return 0;
       var chance = (s.status.chance === undefined) ? 1 : s.status.chance;
-      return chance * self._statusResistMultiplier(m, id);
+      return chance * self._statusResistMultiplier(m, id, actor);
     }
     function rangeOf(s) { return (s.target === "allAllies" || s.target === "allEnemies") ? 1 : 0.5; }
     function pickRandom(list) { return list.length > 0 ? self.random.pick(list) : null; }
@@ -1203,7 +1232,7 @@
         var turns = s.modifier.duration || 1;
         if (isRaising(s.modifier)) {
           var target = null, useful;
-          if (s.target === "self") useful = lacksMod(actor, s);
+          if (s.target === "self") useful = !actor._undying && lacksMod(actor, s);
           else if (s.target === "ally") {
             // かける相手の種族を絞る（出現の表の buffTargets。予選：ブレイブはヌマボネかヒカリムシへ。v1.5.0）
             var only = actor.buffTargets && actor.buffTargets[s.id];
@@ -1295,7 +1324,7 @@
       var est = self.calcDamage(actor, foe, skill, true);
       if (est.immune) return 0;
       var hit = (skill.accuracy === undefined ? 1 : skill.accuracy) * self._accuracyMultiplier(actor, skill);
-      if (self.data.getSkillRule(skill, "evadable") !== false && foe.getEvasion) hit *= (1 - foe.getEvasion());
+      if (!skill.sureHit && self.data.getSkillRule(skill, "evadable") !== false && foe.getEvasion) hit *= (1 - foe.getEvasion());
       // 何回か当てる技（二段斬り）は回数ぶん（回数に幅のある技は真ん中）
       var total = est.damage * averageHits(skill);
       // 会心斬り（クリティカルでなければ外れ）は、クリティカルの確率 × クリティカルの倍率で見る
@@ -1616,8 +1645,9 @@
 
     // 味方全体にかける技（芽吹きの加護。v1.0.0）は、自分の側の盤面にいる全員（自分も含む）
     if (skill && skill.target === "allAllies") {
+      // 亡者の魂で踏みとどまっている者には掛けない（1.9.0）。いなければ使い手だけでも宣言はする
       var own = (step.side === "ally") ? this.getFieldAllies() : this.getFieldEnemies();
-      this._performSkillOnAllies(step.actor, own.slice(), action.skillId, step.side, events);
+      this._performSkillOnAllies(step.actor, own.filter(function (m) { return !m._undying; }), action.skillId, step.side, events);
       return;
     }
 
@@ -1846,6 +1876,21 @@
     var candidates = this._candidatesFor(step.side, skill);
     if (candidates.length === 0) return null;
 
+    // 味方に向ける技（回復・強化・治す）は、亡者の魂で踏みとどまっている者には向けない（1.9.0）。
+    // 選んだ相手がそうなら、向けられる別の味方へ（回復の技なら、いちばんHPの割合が低い味方）。誰もいなければ使わない
+    if (skill && skill.target === "ally") {
+      var ok = supportableOf(candidates);
+      if (action.target && ok.indexOf(action.target) >= 0) return action.target;
+      var picked = action.target ? null : candidates[action.targetIndex || 0];
+      if (picked && ok.indexOf(picked) >= 0) return picked;
+      if (skill.heal) {
+        ok = ok.slice().sort(function (a, b) {
+          return a.currentHp / Math.max(1, a.getMaxHp()) - b.currentHp / Math.max(1, b.getMaxHp());
+        });
+      }
+      return ok[0] || null;
+    }
+
     // 選んだ個体が今も戦えるならそのまま
     if (action.target && !action.target.isFainted()
         && candidates.indexOf(action.target) >= 0) {
@@ -2068,7 +2113,7 @@
     }
 
     var chance = (spec.chance === undefined) ? 1 : spec.chance;
-    chance *= this._statusResistMultiplier(target, spec.id);
+    chance *= this._statusResistMultiplier(target, spec.id, this._reflectHit ? null : actor);
     if (this.random.next() >= chance) {
       events.push({ type: "statusMiss", targetSide: targetSide,
         targetName: target.getName(), target: target, statusId: spec.id, statusName: def.name });
@@ -2081,6 +2126,8 @@
     if (def.instantKill) {
       if (target._defending) target._defending = false;
       this._applyInstantKill(target, def, targetSide, events);
+      // 即死で倒されても恨みは残る（1.9.0 恨み抱き）
+      if (!selfAimed && !this._reflectHit) this._applyGrudge(target, actor, targetSide, events);
       return;
     }
 
@@ -2118,9 +2165,16 @@
    *   耐性が0以上   … 倍率 = 1 - 耐性 × resistStep
    *   耐性がマイナス … 倍率 = 1 + |耐性| × weaknessStep
    */
-  BattleSystem.prototype._statusResistMultiplier = function (target, statusId) {
+  BattleSystem.prototype._statusResistMultiplier = function (target, statusId, applier) {
     if (!target.getStatusResist) return 1;
-    return this._resistValueMultiplier(target.getStatusResist(statusId));
+    var resist = target.getStatusResist(statusId);
+    // 特性「状態異常ブレイク」（1.9.0）：付ける側が持っていれば、相手の耐性を -3（即死は -2）として判定。耐性が 7 以上なら働かない
+    var brk = applier ? this._findEffect(applier, "statusBreak") : null;
+    if (brk && resist < numberOr(brk.effect.below, 7)) {
+      var def = this.data.getStatus ? this.data.getStatus(statusId) : null;
+      resist += (def && def.instantKill) ? numberOr(brk.effect.instantKillValue, -2) : numberOr(brk.effect.value, -3);
+    }
+    return this._resistValueMultiplier(resist);
   };
 
   /**
@@ -2181,6 +2235,10 @@
 
     var applied = target.addModifier(skill);
     if (!applied) return;
+    // 削った分をかけた本人に戻す弱体（slipDamage の drainToCaster。水底の抱擁 1.9.0）は、かけた本人を覚えておく。掛け直しなら新しいほう
+    if (applied.mod && (skill.modifier.effects || []).some(function (e) { return e.type === "slipDamage" && e.drainToCaster; })) {
+      applied.mod.caster = actor;
+    }
 
     events.push({
       type: "modifier", side: side,
@@ -2698,6 +2756,8 @@
       events.push({ type: "faint", side: side, targetName: target.getName(), target: target });
       // 倒されても、とげや電気は相手に返る
       if (!bounced) this._applyCounterStatus(actor, target, skill, side, events);
+      // 特性「恨み抱き」（1.9.0）。倒した相手に弱体と毒
+      if (!bounced) this._applyGrudge(target, actor, opposite(side), events);
       return;
     }
 
@@ -2736,7 +2796,10 @@
       targetName: target.getName(), target: target,
       actorName: actor.getName(), actor: actor,
       skillId: skill.id, skillName: skill.name,
-      against: found.against, reflectName: found.name
+      against: found.against, reflectName: found.name,
+      // 札（1.9.0 作者 12-07）：「リフレクト：共鳴技反射」「リバーサル：通攻・斬撃反射」。特性なら「つねにリフレクト：共鳴技反射」
+      abilityName: found.name, sourceKind: found.kind,
+      work: (found.against === "resonance") ? "reflectResonance" : "reflectPhysical"
     });
     if (actor.isFainted() || actor._removed) return true;
     var start = events.length;
@@ -2751,7 +2814,8 @@
   };
 
   /**
-   * その技を target が返すか。返すなら { against, name }（name は返す強化の名前）、返さないなら null
+   * その技を target が返すか。返すなら { against, name, kind }、返さないなら null
+   *   name … 返す強化の名前（リフレクト）か特性の名前（つねにリフレクト）。kind … "buff" 強化／"ability" 特性など
    *   against: "resonance" … 共鳴を返す（リフレクト）
    *   against: "physical"  … 通常攻撃と斬撃を返す（リバーサル）
    */
@@ -2775,12 +2839,21 @@
         if (effects[k].type === "reflect" && effects[k].against === against) { hit = mods[i]; break; }
       }
     }
-    if (!hit) return null;
+    var source = hit ? { name: hit.name, kind: "buff" } : null;
+    // 特性でいつも返す（つねにリフレクト。1.9.0 作者 12-07）。返すかどうかの決まりは技の壁と同じ
+    if (!source) {
+      var fromTrait = this._findEffect(target, "reflect", function (e) { return e.against === against; });
+      if (fromTrait) source = { name: fromTrait.name, kind: fromTrait.kind || "ability" };
+    }
+    if (!source) return null;
 
-    // 撃った側に攻撃の強化が掛かっていれば、返されずにそのまま当たる
-    var own = actor.modifiers || [];
-    for (var j = 0; j < own.length; j++) if (isAttackBuff(own[j])) return null;
-    return { against: against, name: hit.name };
+    // 通常攻撃と斬撃（リバーサル）は、撃った側に攻撃の強化が掛かっていれば、返されずにそのまま当たる。
+    // 共鳴（リフレクト）は攻撃の強化で強くならないので、強化があっても返す（1.9.0 作者 12-07）
+    if (against === "physical") {
+      var own = actor.modifiers || [];
+      for (var j = 0; j < own.length; j++) if (isAttackBuff(own[j])) return null;
+    }
+    return { against: against, name: source.name, kind: source.kind };
   };
 
   /**
@@ -2826,6 +2899,9 @@
   /**
    * 裂傷（効果の種類 slipDamage。v1.8.0）。ターンの終わり（毒のあと）に min〜max のダメージを受ける。
    * 特性「カチカチ」で減る（毒と同じ）。これで倒れることもある
+   *   ratio を書いたものは、最大HPのその割合（最低1。水底の抱擁 0.06。1.9.0）
+   *   drainToCaster: true … 削った分を、その弱体をかけた本人が回復する。本人が場にいて倒れていないときだけ
+   *     （本人が倒れたり下がったりしても、削るのは続く。作者 2026-12-08）
    */
   BattleSystem.prototype._tickSlipDamage = function (events) {
     var groups = [{ list: this.getFieldAllies(), side: "ally" }, { list: this.getFieldEnemies(), side: "enemy" }];
@@ -2836,19 +2912,45 @@
         var found = this._findEffects(monster, "slipDamage");
         for (var f = 0; f < found.length && !monster.isFainted(); f++) {
           var spec = found[f].effect;
-          var amount = this.random.nextInt(spec.min || 0, Math.max(spec.min || 0, spec.max || spec.min || 0));
+          var amount = (typeof spec.ratio === "number")
+            ? Math.max(1, Math.floor(monster.getMaxHp() * spec.ratio))
+            : this.random.nextInt(spec.min || 0, Math.max(spec.min || 0, spec.max || spec.min || 0));
           if (monster.reduceDirectDamage) amount = monster.reduceDirectDamage(amount);
           if (amount <= 0) continue;
+          var lost = Math.min(amount, monster.currentHp);
           monster.takeDamage(amount);
           events.push({ type: "slipDamage", targetSide: groups[g].side,
             targetName: monster.getName(), target: monster, name: found[f].name,
-            amount: amount, currentHp: monster.currentHp, maxHp: monster.getMaxHp() });
+            amount: amount, currentHp: monster.currentHp, maxHp: monster.getMaxHp(),
+            absorbed: !!spec.drainToCaster });   // 吸い取るもの（水底の抱擁）は、数字の絵を裂傷と分ける
+          if (spec.drainToCaster) this._drainToCaster(monster, spec, lost, groups[g].side, events);
           if (monster.isFainted()) {
             events.push({ type: "faint", targetSide: groups[g].side, targetName: monster.getName(), target: monster });
           }
         }
       }
     }
+  };
+
+  /**
+   * 弱体で削った分を、かけた本人に戻す（slipDamage の drainToCaster。水底の抱擁 1.9.0）。
+   * 戻すのは実際に減ったHPの分。本人が場にいて倒れていないときだけ。満タンなら何も出さない
+   */
+  BattleSystem.prototype._drainToCaster = function (monster, spec, lost, side, events) {
+    var mods = monster.modifiers || [], caster = null;
+    for (var i = 0; i < mods.length && !caster; i++) {
+      if ((mods[i].effects || []).indexOf(spec) >= 0) caster = mods[i].caster || null;
+    }
+    if (!caster || lost <= 0 || caster.isFainted() || caster._removed) return;
+    var casterSide = opposite(side);
+    var field = (casterSide === "ally") ? this.getFieldAllies() : this.getFieldEnemies();
+    if (field.indexOf(caster) < 0) return;
+    var before = caster.currentHp;
+    caster.heal(lost);
+    var healed = caster.currentHp - before;
+    if (healed <= 0) return;
+    events.push({ type: "drain", side: casterSide, targetSide: casterSide, targetName: caster.getName(),
+      target: caster, healAmount: healed, revealTarget: caster, revealHp: caster.currentHp });
   };
 
   /**
@@ -2890,7 +2992,7 @@
       if (target.isImmuneToStatus && target.isImmuneToStatus(spec.status)) continue;
 
       var chance = (spec.chance === undefined) ? 1 : spec.chance;
-      chance *= this._statusResistMultiplier(target, spec.status);
+      chance *= this._statusResistMultiplier(target, spec.status, actor);
       if (this.random.next() >= chance) continue;
 
       // 芽吹きの守りがあれば、ここで1回防ぐ
@@ -3045,7 +3147,7 @@
       if (attacker.isImmuneToStatus && attacker.isImmuneToStatus(spec.status)) continue;
 
       var chance = (spec.chance === undefined) ? 1 : spec.chance;
-      chance *= this._statusResistMultiplier(attacker, spec.status);
+      chance *= this._statusResistMultiplier(attacker, spec.status, defender);
       if (this.random.next() >= chance) continue;
 
       // 芽吹きの守りがあれば、返しの状態異常も1回防ぐ
@@ -3304,7 +3406,8 @@
 
   /**
    * 特性「再生」（regen）。ターンの終わりに、最大HPの割合だけ戻す。
-   * 満タンのときは何も出さない。
+   * 特性・装備・加護の再生は、持っているぶんだけ全部が働く（重なる。1.9.0 作者「HP自動回復が重なるように」）。
+   * 出どころごとに別々に戻し、札とログもそれぞれに出す。満タンになったら残りは何も出さない。
    */
   BattleSystem.prototype._tickRegen = function (events) {
     var groups = [{ list: this.getFieldAllies(), side: "ally" },
@@ -3315,13 +3418,14 @@
         var monster = groups[g].list[i];
         if (!monster.heal || monster.isFainted()) continue;
 
-        // 特性・装備・加護の再生（いちばん先に見つかった1つだけ）と、
-        // 技で掛かった「毎ターン戻す」効果（regenOverTime。樹液の膜）は別々に戻す（重なる）
+        // 特性・装備・加護の再生と、技で掛かった「毎ターン戻す」効果（regenOverTime。樹液の膜）は、
+        // どれも別々に戻す（重なる。1.9.0 から再生どうしも重なる。1.8.5 までは再生どうしは先に見つかった1つだけ）
         var sources = [];
-        var found = this._findEffect(monster, "regen");
-        if (found) {
+        var regens = this._findEffects(monster, "regen");
+        for (var r = 0; r < regens.length; r++) {
+          var found = regens[r];
           var amount = Math.max(1, Math.floor(monster.getMaxHp() * (found.effect.value || 0)));
-          // max を書いた効果は、1ターンに戻る量に上限がある（特性「再生」は100。v1.8.3 から。v1.0.0〜1.8.2 は50）
+          // max を書いた効果は、1ターンに戻る量に上限がある（特性「再生」は100。v1.8.3 から。v1.0.0〜1.8.2 は50）。上限はその効果だけに掛かる
           if (found.effect.max) amount = Math.min(amount, found.effect.max);
           sources.push({ amount: amount, name: found.name, kind: found.kind });
         }
@@ -3369,7 +3473,12 @@
         var found = this._findEffects(monster, "ppRegen");
         if (found.length === 0) continue;
         var amount = 0;
-        for (var f = 0; f < found.length; f++) amount += found[f].effect.value || 0;
+        for (var f = 0; f < found.length; f++) {
+          var pe = found[f].effect;
+          // 最大PPの割合（ratio。1.9.0 湧く気力・湧き出る泉）。端数は切り捨て・min より少なければ min・1回に max まで
+          if (pe.ratio) amount += Math.min(pe.max || Infinity, Math.max(pe.min || 0, Math.floor(monster.getMaxPp() * pe.ratio)));
+          else amount += pe.value || 0;
+        }
 
         var before = monster.currentPp;
         monster.currentPp = Math.min(monster.getMaxPp(), before + amount);
@@ -3383,6 +3492,72 @@
           ppTarget: monster, ppValue: monster.currentPp
         });
       }
+    }
+  };
+
+  /**
+   * 特性「恨み抱き」（1.9.0 作者の仕様）。倒されたとき、倒した相手の攻撃・防御・素早さを turns ターン value 倍にし、毒にする。
+   *   弱体への耐性は見ない。ほかの弱体とは重なる（stackAlways）。同じ相手に2回目は掛からない。
+   *   毒は耐性を見ずに入る。毒が無効の相手（主の immuneToStatus など）と、もう毒の相手には入らない
+   */
+  BattleSystem.prototype._applyGrudge = function (victim, killer, victimSide, events) {
+    if (!victim || !killer || victim === killer || killer.isFainted() || killer._removed) return;
+    var found = this._findEffect(victim, "grudge");
+    if (!found) return;
+    var spec = found.effect;
+    var killerSide = opposite(victimSide);
+    var statusId = spec.status || "poison";
+    var def = this.data.getStatus ? this.data.getStatus(statusId) : null;
+    var canCurse = !!killer.addModifier && !(killer.getModifier && killer.getModifier("grudge"));
+    var canPoison = !!def && !(killer.isImmuneToStatus && killer.isImmuneToStatus(statusId)) && !(killer.getStatus && killer.getStatus(statusId));
+    // 何も起きないとき（2回目の恨みで、もう毒の相手）は名乗らない
+    if (!canCurse && !canPoison) return;
+
+    // 札は「恨み抱き：攻・防・速低下」「恨み抱き：毒付与」の2枚（作者の指定 12-08）。
+    // 能力ごとの「攻撃力低下」などの札は出さない（noPopup）。名乗りの文は1回だけ
+    var cursed = null;
+    if (canCurse) {
+      var curse = { id: "grudge", name: found.name,
+        modifier: { name: found.name, duration: spec.turns || 5, popup: null, message: null,
+          effects: ["attack", "defense", "speed"].map(function (stat) {
+            return { type: "statMultiplier", stat: stat, value: spec.value || 0.78, stackAlways: true };
+          }) } };
+      if (killer.addModifier(curse)) {
+        cursed = { type: "modifier", side: victimSide, targetSide: killerSide,
+          targetName: killer.getName(), target: killer, skillId: curse.id, skillName: curse.name,
+          effects: curse.modifier.effects, message: curse.modifier.message, popup: null, noPopup: true,
+          renewed: false, raised: false };
+      }
+    }
+    var added = canPoison ? killer.addStatus(statusId, this.random) : null;
+    if (!cursed && !added) return;
+
+    events.push(this._abilityEvent(victim, victimSide, found.name, found.kind, cursed ? "grudgeDebuff" : "grudgePoison"));
+    if (cursed) events.push(cursed);
+    if (!added) return;
+    if (cursed) {
+      events.push({ type: "abilityPopup", targetSide: victimSide, targetName: victim.getName(), target: victim,
+        abilityName: found.name, sourceKind: found.kind || "", work: "grudgePoison" });
+    }
+    events.push({ type: "status", targetSide: killerSide, targetName: killer.getName(), target: killer,
+      statusId: statusId, statusName: def.name, renewed: added.renewed });
+  };
+
+  /**
+   * 特性「ときどきちからため」（1.9.0 作者の仕様）。ターンの頭に chance で、ちからためと同じ力をためる。
+   * ためた力はそのターンの自分の手番で使う（乗る技を出さなければ手番のあとに消える）。もうためている者は何もしない
+   */
+  BattleSystem.prototype._applyAutoCharge = function (order, events) {
+    var charge = ((this.data.getSkill && this.data.getSkill("chargeUp")) || {}).charge || { min: 1.66, max: 1.88 };
+    for (var i = 0; i < order.length; i++) {
+      var actor = order[i].actor;
+      if (!actor || actor.isFainted() || actor._removed || actor._charged) continue;
+      var found = this._findEffect(actor, "autoCharge");
+      if (!found || this.random.next() >= numberOr(found.effect.chance, 0)) continue;
+      actor._charged = charge;
+      actor._chargeFresh = false;
+      events.push(this._abilityEvent(actor, order[i].side, found.name, found.kind, "autoCharge"));
+      events.push({ type: "charge", targetSide: order[i].side, targetName: actor.getName(), target: actor, se: "buff" });
     }
   };
 
@@ -3414,7 +3589,8 @@
           events.push({
             type: "growStat", targetSide: groups[g].side,
             targetName: monster.getName(), target: monster, abilityName: found[f].name, sourceKind: found[f].kind,
-            work: "growingStat", stat: stat, value: next
+            // 札の働きは能力ごと（育つ石＝防御力上昇・闘気＝攻撃力上昇。1.9.0）
+            work: stat === "defense" ? "growingStat" : "growingStat_" + stat, stat: stat, value: next
           });
         }
       }
@@ -3596,6 +3772,8 @@
    *   通常攻撃 基礎 = 攻撃力×normal.attackFactor + normal.power           - 防御力×defenseFactor
    *   斬撃     基礎 = max(0, 通常攻撃の基礎) × 技の power（倍率。噛みつく＝1.15。2026-10-22）
    *   ダメージ = floor( max(0, 基礎) × 属性倍率 × クリティカル倍率 × 防御 × 特性装備 × 乱数 )
+   *   特性装備のうち与えるほうは、特性・装備・加護・相手のHPのぶんを足し算（1.9.0。EffectSystem.getDamageDealtMultiplier）
+   *   1回の上限は 技の maxDamage と data/battle.js の damage.maxDamage（999）の小さいほう
    *   クリティカルのときは 基礎 から防御力を引かず、倍率は data/battle.js の critical
    *   （共鳴だけ byKind で 1.77）。共鳴・ブレスは v1.4.4 から defenseFactor 0 で、もともと防御を引かない
    *
@@ -3672,7 +3850,7 @@
     // 全体の体技：威力がそのまま基礎（属性・乱数・防御コマンド・特性と装備はこのあと掛かる）
     if (fixedBase !== null) base = fixedBase;
 
-    var elementMultiplier = this._elementMultiplier(defender, elementId);
+    var elementMultiplier = this._elementMultiplier(defender, elementId, attacker);
     // 倍率は技の種類ごと（共鳴だけ 2.0）。無ければ共通の multiplier
     var criticalMultiplier = critical
       ? numberOr(critKind.multiplier, numberOr(critConfig.multiplier, 1))
@@ -3686,13 +3864,9 @@
     // 特性・装備（攻める側の上乗せ・受ける側の軽減）
     var abilityMultiplier = 1;
     if (this.effects) {
-      abilityMultiplier = this.effects.getDamageDealtMultiplier(attacker, elementId, skill)
-                        * this.effects.getDamageTakenMultiplier(defender, elementId)
-                        * this._targetHpMultiplier(attacker, defender);
-      // 特性「ギャンブル」：受けるダメージが当たるたびに上下する（見積もりでは真ん中）
-      if (this.effects.getDamageTakenRandomMultiplier) {
-        abilityMultiplier *= this.effects.getDamageTakenRandomMultiplier(defender, estimate ? null : this.random);
-      }
+      // 与えるほうは特性・装備・加護を足し算（1.9.0）。相手のHPで上がるぶんも同じ組に足す
+      abilityMultiplier = this.effects.getDamageDealtMultiplier(attacker, elementId, skill, this._targetHpBonus(attacker, defender))
+                        * this._takenMultiplier(defender, elementId, skill, estimate ? null : this.random);
     }
 
     var variance = estimate ? (randomMin + randomMax) / 2
@@ -3708,6 +3882,10 @@
            * abilityMultiplier * variance);
     // 1回あたりのダメージの上限（技の maxDamage。二連斬り＝200。何回か当てる技は1回ずつに掛かる）
     if (skill.maxDamage > 0) damage = Math.min(damage, skill.maxDamage);
+    // どの技にも掛かる上限（1.9.0 作者の指定 999。data/battle.js の damage.maxDamage）。上限を消す技を足すときは
+    // ここで maxDamageLimit（9999）に差し替える
+    var hardCap = numberOr(config.maxDamage, 0);
+    if (hardCap > 0) damage = Math.min(damage, hardCap);
     if (estimate) return { damage: Math.max(0, damage), critical: false, elementMultiplier: elementMultiplier, immune: false };
 
     // 0になったら、ときどきだけ minDamage（1）通す（data/battle.js の zeroDamageChipChance）。
@@ -3726,6 +3904,19 @@
   };
 
   /**
+   * 受けるダメージの倍率。特性・装備・加護・技の強化弱体・呪いを掛け、特性「ギャンブル」のばらつきも掛けたあと、
+   * data/battle.js の damage.minTakenMultiplier（0.3）より下げない（1.9.0 作者の指定）。
+   * ジュエルの特性「カチカチ」（allDamage の 1/3）はこの下限に含めず、止めたあとに別に掛ける（作者 12-10）。
+   * random を渡さなければ（見積もり）、ギャンブルは真ん中の値
+   */
+  BattleSystem.prototype._takenMultiplier = function (defender, elementId, skill, random) {
+    var value = this.effects.getDamageTakenMultiplier(defender, elementId, skill, true)
+              * this.effects.getDamageTakenRandomMultiplier(defender, random);
+    return Math.max(numberOr(((this.data.battle || {}).damage || {}).minTakenMultiplier, 0), value)
+         * this.effects.getAllDamageMultiplier(defender);
+  };
+
+  /**
    * ダメージの計算に使う属性。ふつうは技の属性（element）。
    * 2つの属性を持つ技（element2。烈火崩地斬の火・地）は、相手ひとりずつについて、
    * 耐性・無効・特性・装備まで見て、よく効くほうの属性で当たる。同じなら element のほう
@@ -3736,10 +3927,10 @@
     var self = this;
     function strength(id) {
       if (self._isImmune(defender, id)) return 0;
-      var value = self._elementMultiplier(defender, id);
+      var value = self._elementMultiplier(defender, id, attacker);
       if (self.effects) {
         value *= self.effects.getDamageDealtMultiplier(attacker, id, skill)
-               * self.effects.getDamageTakenMultiplier(defender, id);
+               * self._takenMultiplier(defender, id, skill, null);
       }
       return value;
     }
@@ -3773,23 +3964,23 @@
 
   /**
    * 特性「万全狩り」など（効果の種類 damageByTargetHp。v1.0.0）。
-   * 相手の残りHPの割合で、与えるダメージに倍率を掛ける。tiers は上から順に見て、最初に当てはまったものを使う。
-   *   { atLeast: 0.75, value: 1.10 } … 残りHPが75%以上なら ×1.10
-   *   { atMost: 0.5, value: 0.9 }    … 残りHPが50%以下なら ×0.9
-   * どれにも当てはまらなければ等倍
+   * 相手の残りHPの割合で、与えるダメージが増える・減る。tiers は上から順に見て、最初に当てはまったものを使う。
+   *   { atLeast: 0.75, value: 1.10 } … 残りHPが75%以上なら +10%
+   *   { atMost: 0.5, value: 0.9 }    … 残りHPが50%以下なら −10%
+   * 1.9.0 から、特性・装備・加護の与えるダメージと足し算（返すのは足すぶん。どれにも当てはまらなければ 0）
    */
-  BattleSystem.prototype._targetHpMultiplier = function (attacker, defender) {
-    if (!defender || !defender.getMaxHp) return 1;
+  BattleSystem.prototype._targetHpBonus = function (attacker, defender) {
+    if (!defender || !defender.getMaxHp) return 0;
     var ratio = defender.currentHp / Math.max(1, defender.getMaxHp());
     var found = this._findEffects(attacker, "damageByTargetHp");
-    var total = 1;
+    var total = 0;
     for (var i = 0; i < found.length; i++) {
       var tiers = found[i].effect.tiers || [];
       for (var j = 0; j < tiers.length; j++) {
         var tier = tiers[j];
         var hit = (tier.atLeast !== undefined) ? ratio >= tier.atLeast
                 : (tier.atMost !== undefined) ? ratio <= tier.atMost : false;
-        if (hit) { total *= numberOr(tier.value, 1); break; }
+        if (hit) { total += numberOr(tier.value, 1) - 1; break; }
       }
     }
     return total;
@@ -3812,8 +4003,10 @@
     if (this.data.getSkillRule(skill, "canCritical") === false) return 0;
     var config = (this.data.battle || {}).critical || {};
     var species = attacker && attacker._species;
+    // 特性・装備の criticalBonus（1.9.0 見切り）も足す
+    var fromEffects = (this.effects && this.effects.getCriticalBonus && attacker) ? this.effects.getCriticalBonus(attacker) : 0;
     return numberOr(config.baseRate, 0) + numberOr(skill.criticalBonus, 0) +
-           numberOr(species && species.criticalBonus, 0);
+           numberOr(species && species.criticalBonus, 0) + fromEffects;
   };
 
   /**
@@ -3825,13 +4018,19 @@
    *
    * 無属性（physical）は耐性の影響を受けないので常に 1。
    */
-  BattleSystem.prototype._elementMultiplier = function (defender, elementId) {
+  BattleSystem.prototype._elementMultiplier = function (defender, elementId, attacker) {
     if (this._isNonElemental(elementId)) return 1;
     if (!defender.getResistance) return 1;
 
     var config = (this.data.battle || {}).resistance || {};
     var minMultiplier = numberOr(config.minMultiplier, 0);
     var resistance = defender.getResistance(elementId) || 0;
+    // 特性「属性ブレイク」（1.9.0）：撃つ側が持っていれば、その攻撃のときだけ相手の耐性を -2。
+    // 耐性が 7 以上なら働かない。エレメントブレイク（技）が掛かっている相手には足さない（どちらでも -2 で止まる）
+    var brk = attacker ? this._findEffect(attacker, "elementBreak") : null;
+    if (brk && resistance < numberOr(brk.effect.below, 7) && !(defender.getModifier && defender.getModifier("elementBreak"))) {
+      resistance += numberOr(brk.effect.value, -2);
+    }
 
     if (resistance < 0) {
       return 1 + (-resistance) * numberOr(config.weaknessStep, 0);

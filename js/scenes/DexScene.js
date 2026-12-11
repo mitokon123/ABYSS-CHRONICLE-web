@@ -144,6 +144,13 @@
    * @param {string} abilityId
    */
   DexScene.prototype._isAbilityKnown = function (abilityId) {
+    // 書でしか手に入らない特性（1.9.0。bookOnly）は、その書を手に入れたら判明（作者 12-08）
+    var ability = ((this.game.data || {}).abilities || {})[abilityId];
+    if (ability && ability.bookOnly) {
+      var book = DexScene.abilityBookOf(this.game, abilityId);
+      var discovery = this.game.discovery;
+      return !!(book && discovery && discovery.isItemObtained && discovery.isItemObtained(book.id));
+    }
     return this._ownersOf(abilityId, true).length > 0;
   };
 
@@ -807,12 +814,13 @@
     var x = origin.x + (line.indent || 0);
     var right = rect.x + rect.w - 28;
     var color = line.color || (line.heading ? (b.gold || t.cursorColor) : line.dim ? (b.dim || t.hintColor) : (b.paper || t.subTextColor));
+    var on = b.pageRight || "#0f1524";   // 暗すぎる文字は、ページの地で読める明るさまで上げる（1.9.0 Panel.readableColor）
 
     if (line.sprite) {
       this.sprites.draw(firstFrame(line.sprite), x, y - 15, 18, 18);
       x += 24;
     } else if (line.unknownSprite) {
-      this.panel.drawText(this.texts.bookUnknownMark || "？", x + 9, y, { align: "center", font: t.smallFont, color: b.dim || t.hintColor });
+      this.panel.drawText(this.texts.bookUnknownMark || "？", x + 9, y, { align: "center", font: t.smallFont, color: b.dim || t.hintColor, readableOn: on });
       x += 24;
     } else if (line.icon) {
       this.sprites.draw(line.icon, x, y - 13, 16, 16);
@@ -833,10 +841,10 @@
       ctx.fillRect(mid, y - 11, 1, 12);
     }
 
-    if (line.text) this.panel.drawText(line.text, x, y, { font: line.font || t.smallFont, color: color });
+    if (line.text) this.panel.drawText(line.text, x, y, { font: line.font || t.smallFont, color: color, readableOn: on });
     if (line.right) {
       this.panel.drawText(line.right, right, y,
-        { align: "right", font: t.smallFont, color: line.rightColor || color });
+        { align: "right", font: t.smallFont, color: line.rightColor || color, readableOn: on });
     }
   };
 
@@ -1248,7 +1256,7 @@
     ctx.lineWidth = 1;
     ctx.strokeRect(x + 0.5, y + 0.5, w - 1, 19);
     if (iconId) this.sprites.draw(iconId, x + 3, y + 2, 16, 16);
-    this.panel.drawText(label, x + left, y + 15, { font: t.smallFont, color: color });
+    this.panel.drawText(label, x + left, y + 15, { font: t.smallFont, color: color, readableOn: (this.layout.book || {}).pageRight || "#0f1524" });
     return w;
   };
 
@@ -2187,7 +2195,7 @@
                    right: (texts.durationLabel || "{n}ターン").replace("{n}", skill.modifier.duration || 1) });
       var mods = skill.modifier.effects || [];
       for (var m = 0; m < mods.length; m++) {
-        var line = NS.EffectSystem.describeEffect(mods[m], data);
+        var line = NS.EffectSystem.describeEffect(mods[m], data, { multiply: true });
         if (line) this._pushWrapped(lines, "・" + line);
       }
     }

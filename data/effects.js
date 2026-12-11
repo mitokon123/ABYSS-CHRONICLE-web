@@ -12,6 +12,8 @@
  * shape    : どんな形で描くか（描き方は js/ui/SkillEffect.js が持つ）
  * duration : 出てから消えるまでの時間（ms）
  * glow     : にじみの強さ。暗い背景で色が沈まないようにする。0で無し
+ * glowOnce : true … にじみを図形ごとでなく、全部描いたあとに1回だけ付ける（1.9.0）。見た目はほぼ同じで、図形の多い演出がとても軽くなる。
+ *            全体技・ブレス・共鳴など、図形を何十個も描く演出には書く（図形が少ない演出は、書かないほうが軽い）
  * hitAt    : 当たる瞬間（duration の何割のところか。0〜1）。書くと、戦闘では演出を先に始めて、
  *            ダメージの数字・HPバー・揺れ・音・文を、この瞬間まで待ってから出す（v1.8.0 作者の指定）。
  *            書かない演出は今までどおり、演出と数字が同時に出る。待ちには戦闘速度が掛かり、決定キーで飛ばせる
@@ -125,7 +127,7 @@
       radiance: {
         shape: "radiance",
         duration: 640,
-        glow: 22,
+        glow: 22, glowOnce: true,
         radius: 96,
         rays: 8,
         rayLength: 126,
@@ -144,7 +146,7 @@
       blaze: {
         shape: "blaze",
         duration: 720,
-        glow: 18,
+        glow: 18, glowOnce: true,
         accentColor: "#ffd75e",
         radius: 84,
         count: 26,
@@ -179,7 +181,7 @@
       spikes: {
         shape: "spikes",
         duration: 820,
-        glow: 10,
+        glow: 10, glowOnce: true,
         spikes: 5,
         spikeHeight: 84,
         spikeWidth: 22,
@@ -268,7 +270,7 @@
       miasma: {
         shape: "miasma",
         duration: 1000,
-        glow: 14,
+        glow: 14, glowOnce: true,
         color: "#9b59c9",
         accentColor: "#7fd06a",
         spread: 250,
@@ -286,7 +288,7 @@
       flameBreath: {
         shape: "miasma",
         duration: 950,
-        glow: 18,
+        glow: 18, glowOnce: true,
         accentColor: "#ffd75e",
         particle: "spark",
         spread: 250,
@@ -305,7 +307,7 @@
       sporeCloud: {
         shape: "miasma",
         duration: 1200,
-        glow: 12,
+        glow: 12, glowOnce: true,
         color: "#a88ce0",
         accentColor: "#e0d6ff",
         particleColor: "#f2eeff",
@@ -327,7 +329,7 @@
       bubbleBreath: {
         shape: "miasma",
         duration: 1000,
-        glow: 14,
+        glow: 14, glowOnce: true,
         accentColor: "#bfe9ff",
         particleColor: "#e6f7ff",
         particle: "bubble",
@@ -348,7 +350,7 @@
       abyssBreath: {
         shape: "miasma",
         duration: 1100,
-        glow: 16,
+        glow: 16, glowOnce: true,
         accentColor: "#3a2466",
         particleColor: "#c9b8ff",
         particle: "spark",
@@ -372,7 +374,7 @@
       galeSweep: {
         shape: "galeSweep",
         duration: 900,
-        glow: 12,
+        glow: 12, glowOnce: true,
         spread: 270,
         height: 80,
         streaks: 10,
@@ -392,7 +394,7 @@
       vacuumWave: {
         shape: "vacuumWave",
         duration: 820,
-        glow: 12,
+        glow: 12, glowOnce: true,
         travel: 220,
         bladeRadius: 44,
         thickness: 7,
@@ -410,7 +412,7 @@
       thunderSlash: {
         shape: "thunderSlash",
         duration: 720,
-        glow: 16,
+        glow: 16, glowOnce: true,
         length: 130,
         thickness: 10,
         tilt: 0.36,
@@ -429,7 +431,7 @@
       darkNebula: {
         shape: "nebula",
         duration: 1100,
-        glow: 16,
+        glow: 16, glowOnce: true,
         accentColor: "#2a1650",
         starColor: "#e6dcff",
         spread: 270,
@@ -447,7 +449,7 @@
       thunderstorm: {
         shape: "thunderstorm",
         duration: 900,
-        glow: 20,
+        glow: 20, glowOnce: true,
         spread: 270,
         height: 170,
         stagger: 0.08,
@@ -463,7 +465,7 @@
       lightning: {
         shape: "thunderstorm",
         duration: 720,
-        glow: 24,
+        glow: 24, glowOnce: true,
         spread: 270,
         height: 200,
         stagger: 0.03,
@@ -489,7 +491,7 @@
 
       // 捨て身の体当たり。打つ（impact）の重い版。反動の重さが伝わるよう、赤みのある色で固定
       crash: {
-        shape: "crash", duration: 620, glow: 12, color: "#ff8a5c",
+        shape: "crash", duration: 620, glow: 12, glowOnce: true, color: "#ff8a5c",
         radius: 74, lineWidth: 6, cracks: 7, crackLength: 50, count: 14, gravity: 150, minSize: 4, maxSize: 8
       },
 
@@ -513,12 +515,12 @@
 
       // シールド。六角の障壁。色は上がる能力（防御の青）
       barrier: {
-        shape: "barrier", duration: 820, glow: 12, radius: 52
+        shape: "barrier", duration: 820, glow: 12, glowOnce: true, radius: 52
       },
 
       // 堅守の陣。障壁と同じ形で、受けるダメージが減ることを防御の青で見せる（能力ではないので色を固定）
       fortress: {
-        shape: "barrier", duration: 900, glow: 14, color: "#4fb0d1", radius: 56
+        shape: "barrier", duration: 900, glow: 14, glowOnce: true, color: "#4fb0d1", radius: 56
       },
 
       // ブレイブ・鼓舞の舞。矢じりが昇る。色は上がる能力（攻撃の赤）
@@ -535,13 +537,13 @@
 
       // ミステリーダンス。相手の体から光の玉が渦を巻いて抜け出し、頭の上で星が回る。PPの紫（statColors.pp）に桃色を混ぜる
       mystery: {
-        shape: "mystery", duration: 1000, glow: 14, color: "#8b6fd6", accentColor: "#ff8ad8",
+        shape: "mystery", duration: 1000, glow: 14, glowOnce: true, color: "#8b6fd6", accentColor: "#ff8ad8",
         count: 12, radius: 70, turns: 1.2, stars: 5, minSize: 4, maxSize: 7
       },
 
       // ヘイスト。速い筋が駆け抜ける。色は上がる能力（素早さの緑）
       haste: {
-        shape: "haste", duration: 700, glow: 10,
+        shape: "haste", duration: 700, glow: 10, glowOnce: true,
         streaks: 9, width: 130, height: 72, radius: 36
       },
 
@@ -553,12 +555,12 @@
 
       // 威圧の咆哮。並び全体に1回だけ広がる咆哮（技の側に effectAt: "center"）。色は下がる能力（攻撃の赤）
       intimidate: {
-        shape: "roar", duration: 900, glow: 14,
+        shape: "roar", duration: 900, glow: 14, glowOnce: true,
         waves: 4, radius: 300, flatten: 0.3, lineWidth: 6, spikes: 28
       },
 
       // エレメントバリア（v1.8.0。〇〇ベール7つの代わり）。光の幕が降りて包む。幕の帯と粒が7属性の色（data/elements.js と同じ色）
-      elementBarrier: { shape: "elementBarrier", duration: 1000, glow: 16, color: "#e8f4ff",
+      elementBarrier: { shape: "elementBarrier", duration: 1000, glow: 16, glowOnce: true, color: "#e8f4ff",
         colors: ["#e8542a", "#4fb0d1", "#7fd9a8", "#c8a35e", "#ffd75e", "#f2f0d8", "#8b6fd6"],
         width: 70, height: 96, strips: 7, count: 14, minSize: 3, maxSize: 5 },
       // エレメントブレイク（v1.8.2）。エレメントバリアと対の弱体。7属性の色の結晶が体を囲んで縮み、刺さって砕け、かけらが落ちる
@@ -568,10 +570,10 @@
         radius: 56, shards: 14 },
       // リフレクト（v1.8.0）。六角の鏡の板が体のまわりに集まって球になり、光が板の上を走る
       //   radius … 球の大きさ   panels … 板の数   sweep … 光の筋が走る速さ
-      reflectWall: { shape: "reflectWall", duration: 1000, glow: 16, color: "#9fe6ff", accentColor: "#ffffff",
+      reflectWall: { shape: "reflectWall", duration: 1000, glow: 16, glowOnce: true, color: "#9fe6ff", accentColor: "#ffffff",
         radius: 52, panels: 10, panelSize: 15 },
       // リバーサル（v1.8.0）。足元から赤い気が立ち、体の前で刃のような弧が2本交差して構える
-      reversal: { shape: "reversal", duration: 900, glow: 16, color: "#ff8a4a", accentColor: "#ffe0b0",
+      reversal: { shape: "reversal", duration: 900, glow: 16, glowOnce: true, color: "#ff8a4a", accentColor: "#ffe0b0",
         radius: 48, spikes: 10 },
       // はね返した瞬間（反射の技。v1.8.0）。返した側の前で板がはじけ、矢じりが撃った側へ飛ぶ。
       // 色は返したもので変わる（共鳴は水色・攻撃は橙。BattleScene が渡す）
@@ -580,14 +582,14 @@
 
       // 幻惑の息。目をくらます暗い息（盲目の色。data/statuses.js の blind.color）。粒は暗い火の粉
       blindMist: {
-        shape: "miasma", duration: 1100, glow: 8, color: "#6b625c",
+        shape: "miasma", duration: 1100, glow: 8, glowOnce: true, color: "#6b625c",
         accentColor: "#2a2420", particleColor: "#d8d0c8", particle: "spark",
         spread: 250, height: 70, lift: 8, count: 24, minSize: 16, maxSize: 32, bubbles: 14
       },
 
       // しびれ粉。黄色い粉が広がり、きらきらした粒が舞う（麻痺の色）
       numbCloud: {
-        shape: "miasma", duration: 1100, glow: 14, color: "#e8c84a",
+        shape: "miasma", duration: 1100, glow: 14, glowOnce: true, color: "#e8c84a",
         accentColor: "#fff3a0", particleColor: "#fffbe0", particle: "spark",
         spread: 250, height: 64, lift: 10, count: 22, minSize: 14, maxSize: 28, bubbles: 22
       },
@@ -599,25 +601,25 @@
 
       // 不吉な舞。頭の上の輪から影がしたたる（呪いの色。data/statuses.js の curse.color）
       hex: {
-        shape: "hex", duration: 960, glow: 12, color: "#c04a7a", accentColor: "#3a1430",
+        shape: "hex", duration: 960, glow: 12, glowOnce: true, color: "#c04a7a", accentColor: "#3a1430",
         headOffset: 46, drips: 7, fall: 80, count: 12, minSize: 8, maxSize: 14
       },
 
       // ディンド。朝の光のような、やわらかいきらめき
       wake: {
-        shape: "sparkle", duration: 760, glow: 14, color: "#ffe9a8", radius: 44, stars: 10, spread: 70, alpha: 0.5
+        shape: "sparkle", duration: 760, glow: 14, glowOnce: true, color: "#ffe9a8", radius: 44, stars: 10, spread: 70, alpha: 0.5
       },
 
       // リカバー。澄んだ光が大きくふくらみ、きらめきが多い
       purify: {
-        shape: "sparkle", duration: 900, glow: 18, color: "#bff4ff", radius: 58, stars: 16, spread: 86, alpha: 0.6
+        shape: "sparkle", duration: 900, glow: 18, glowOnce: true, color: "#bff4ff", radius: 58, stars: 16, spread: 86, alpha: 0.6
       },
 
       // 死神の鎌（シニガミ。2026-10-21 に作り直した）。刃の軌跡と残像 → 閃き → 体を横切る裂け目が割れる → 魂が昇る → 足元の波紋
       // 時間（作者の指定で長くした）：三日月は 0〜0.2 で走り、crescentHold（0.42）まで残ってから薄れる。
       //   赤い裂け目は cutAt（0.36）から。前は三日月がすぐ消え、裂け目も 0.16 で出ていた
       reap: {
-        shape: "reap", duration: 2000, glow: 18, crescentHold: 0.42, cutAt: 0.36, color: "#d8dce8", accentColor: "#c0102a", particleColor: "#140812",
+        shape: "reap", duration: 2000, glow: 18, glowOnce: true, crescentHold: 0.42, cutAt: 0.36, color: "#d8dce8", accentColor: "#c0102a", particleColor: "#140812",
         soulColor: "#bfe0ff", souls: 7, soulRise: 110,
         // 三日月を大きく（作者の指定。前は radius 78・width 18）。裂け目・閃き・波紋もそれに合わせて大きくした
         radius: 125, width: 30, count: 24, minSize: 3, maxSize: 8, flashRadius: 95, cutLength: 130, ringRadius: 150
@@ -632,13 +634,13 @@
 
       // 即死の技（デス・デスラ・死の踊り）。頭の上に赤黒い輪が浮かび、影がしたたって靄が沈む（不吉な舞と同じ形・色だけ違う）
       deathMark: {
-        shape: "hex", duration: 1000, glow: 14, color: "#c0102a", accentColor: "#120008",
+        shape: "hex", duration: 1000, glow: 14, glowOnce: true, color: "#c0102a", accentColor: "#120008",
         headOffset: 46, drips: 9, fall: 86, count: 14, minSize: 8, maxSize: 15
       },
 
       // クレンズレイン。澄んだ水色の雨が降り、きらめく
       cleanseRain: {
-        shape: "rain", duration: 760, glow: 12, color: "#9fe3ff", count: 26, spread: 56, height: 80, minSize: 3, maxSize: 6
+        shape: "rain", duration: 760, glow: 12, glowOnce: true, color: "#9fe3ff", count: 26, spread: 56, height: 80, minSize: 3, maxSize: 6
       },
 
       /**
@@ -648,23 +650,23 @@
 
       // キュア。体がやわらかく光り、十字の光が昇る（HPの緑）
       healing: {
-        shape: "healing", duration: 820, glow: 14, color: "#5fd18c", radius: 34, crosses: 6, crossSize: 7, rise: 70
+        shape: "healing", duration: 820, glow: 14, glowOnce: true, color: "#5fd18c", radius: 34, crosses: 6, crossSize: 7, rise: 70
       },
       // キュアラ。キュアの大きい版。上から光の柱が降りる
       healingGreat: {
-        shape: "healing", duration: 1000, glow: 18, color: "#5fd18c", radius: 40, crosses: 10, crossSize: 8, rise: 86, column: true
+        shape: "healing", duration: 1000, glow: 18, glowOnce: true, color: "#5fd18c", radius: 40, crosses: 10, crossSize: 8, rise: 86, column: true
       },
       // キュアオール。キュアラと同じ量を全員へ。柱は降りず、1体ずつ十字の光が昇る
       healingAll: {
-        shape: "healing", duration: 960, glow: 16, color: "#5fd18c", radius: 38, crosses: 8, crossSize: 7, rise: 78
+        shape: "healing", duration: 960, glow: 16, glowOnce: true, color: "#5fd18c", radius: 38, crosses: 8, crossSize: 7, rise: 78
       },
       // リザレクト。金色の光の柱が降り、十字の光が高く昇る（起きたときだけ出る）
       reviveRise: {
-        shape: "healing", duration: 1200, glow: 22, color: "#ffe08a", radius: 44, crosses: 12, crossSize: 8, rise: 100, column: true
+        shape: "healing", duration: 1200, glow: 22, glowOnce: true, color: "#ffe08a", radius: 44, crosses: 12, crossSize: 8, rise: 100, column: true
       },
       // 樹液の膜（ジュエキスライムの絆の技。2026-11-11）。琥珀のしずくが落ち、透けた膜が頭から体を包み、光が走って泡が昇る
       sapVeil: {
-        shape: "sapVeil", duration: 1300, glow: 12, color: "#f0b040", deepColor: "#a86414", radius: 40, drops: 4
+        shape: "sapVeil", duration: 1300, glow: 12, glowOnce: true, color: "#f0b040", deepColor: "#a86414", radius: 40, drops: 4
       },
       // 波さらい（v1.8.0）。相手のまわりに強化の光（上向きの印）が浮かび、横から来た波がそれをさらって流れ去る。
       // 色は水の属性の色。印は強化の緑（statColors.hp）
@@ -673,7 +675,7 @@
       },
       // クレンズ。澄んだ雫が落ちて輪が広がり、きらめく
       cleanseDrop: {
-        shape: "cleanse", duration: 860, glow: 12, color: "#9fe3ff", count: 7
+        shape: "cleanse", duration: 860, glow: 12, glowOnce: true, color: "#9fe3ff", count: 7
       },
       // 主のやくそう。葉が体を巡りながら昇る
       herbLeaves: {
@@ -689,15 +691,15 @@
       },
       // 立ち塞がる。足元から石積みの壁がせり上がる
       standWall: {
-        shape: "standWall", duration: 900, glow: 8, color: "#b9a27a", width: 96, height: 104
+        shape: "standWall", duration: 900, glow: 8, glowOnce: true, color: "#b9a27a", width: 96, height: 104
       },
       // 朧羽。ぼんやりした羽が舞い落ち、もやが包む（1体ずつに出る）
       hazyFeathers: {
-        shape: "hazyFeathers", duration: 1000, glow: 12, color: "#a596d0", count: 7
+        shape: "hazyFeathers", duration: 1000, glow: 12, glowOnce: true, color: "#a596d0", count: 7
       },
       // 導きの光。光が降りて体を照らし、足元から前へ光の跡が流れる（素早さの緑ではなく光の色で固定）
       guidingLight: {
-        shape: "guidingLight", duration: 900, glow: 16, color: "#fff0a8"
+        shape: "guidingLight", duration: 900, glow: 16, glowOnce: true, color: "#fff0a8"
       },
       // 王の号令。冠の光と、二重の衝撃の輪（王の金）
       royalCommand: {
@@ -709,11 +711,11 @@
       },
       // 芽吹きの加護。足元から双葉が芽を出し、花びらが昇る
       sproutBlessing: {
-        shape: "sproutBlessing", duration: 1000, glow: 10, color: "#84c95a", count: 5
+        shape: "sproutBlessing", duration: 1000, glow: 10, glowOnce: true, color: "#84c95a", count: 5
       },
       // サンダー。上から稲妻が落ち、またたいて足元に光が弾ける（雷の色）
       thunderBolt: {
-        shape: "thunderBolt", duration: 620, glow: 20, height: 150
+        shape: "thunderBolt", duration: 620, glow: 20, glowOnce: true, height: 150
       },
       // 青い眼光。二つの鋭い光がまたたき、横へ筋が走る（ヌマボネの眼窩の青）
       blueGlare: {
@@ -733,7 +735,7 @@
       },
       // 吸血。牙が噛み合い、赤い雫が昇る
       fangDrain: {
-        shape: "fang", hitSe: "slash", duration: 760, glow: 10, color: "#d8344a", spill: "drops", count: 8
+        shape: "fang", hitSe: "slash", duration: 760, glow: 10, glowOnce: true, color: "#d8344a", spill: "drops", count: 8
       },
       // 焔牙。牙が噛み合い、炎が立ち昇る（火の色）
       blazeFang: {
@@ -749,30 +751,30 @@
       },
       // シャドウ。足元の影から黒い手が伸びて包む（闇の色）
       shadowGrasp: {
-        shape: "shadowGrasp", duration: 760, glow: 12, count: 6
+        shape: "shadowGrasp", duration: 760, glow: 12, glowOnce: true, count: 6
       },
       // 火炎斬り（v1.3.0）。三日月の太刀筋が右上から左下へ走り、筋に沿って炎の舌が立ち昇る。
       //   radius / width … 太刀筋の大きさと太さ   flames / flameHeight … 炎の数と高さ   embers … 火の粉
       flameSlash: {
-        shape: "flameSlash", hitSe: "slash", duration: 720, glow: 18,
+        shape: "flameSlash", hitSe: "slash", duration: 720, glow: 18, glowOnce: true,
         radius: 92, width: 24, flames: 9, flameHeight: 66, embers: 12, minSize: 3, maxSize: 6
       },
       // 流水斬り。水の帯がS字に流れ、薄い帯が2本追いかける。水しぶきが飛んで落ちる。
       //   length / amplitude / width … 帯の長さ・うねり・太さ   drops / gravity … 雫の数と落ち方
       flowSlash: {
-        shape: "flowSlash", hitSe: "slash", duration: 760, glow: 14,
+        shape: "flowSlash", hitSe: "slash", duration: 760, glow: 14, glowOnce: true,
         length: 184, amplitude: 30, width: 20, drops: 16, gravity: 110, minSize: 3, maxSize: 6
       },
       // 疾風斬り。細く鋭い筋が速く3本走り、切り口から風の線が横へ流れる。ほかの3つより短い。
       //   length / width … 筋の長さと太さ   gusts … 風の線の数
       galeSlash: {
-        shape: "galeSlash", hitSe: "slash", duration: 460, glow: 12,
+        shape: "galeSlash", hitSe: "slash", duration: 460, glow: 12, glowOnce: true,
         length: 190, width: 7, gusts: 9
       },
       // 岩砕斬り。太い一撃が真上から落ち、当たったところから岩のかけらが飛び散る。
       //   length / width … 一撃の長さと太さ   cracks … ひび   rocks / gravity … かけらの数と落ち方
       rockSlash: {
-        shape: "rockSlash", hitSe: "slash", duration: 760, glow: 10,
+        shape: "rockSlash", hitSe: "slash", duration: 760, glow: 10, glowOnce: true,
         length: 170, width: 52, cracks: 6, crackLength: 62, rocks: 12, gravity: 170, minSize: 6, maxSize: 13
       },
 
@@ -780,7 +782,7 @@
       // 並び全体に1回だけ出す型（技の側に effectAt: "center"）。一閃と火の粉は属性の色（火）、ひびと岩は earthColor（地の色）
       //   stagger … 相手ごとの遅れ   length / thickness … 一閃   crackWidth / groundY … ひびの幅と足元の位置   rise … 噴き上がる高さ
       blazingRift: {
-        shape: "blazingRift", hitSe: "slash", duration: 1050, glow: 16,
+        shape: "blazingRift", hitSe: "slash", duration: 1050, glow: 16, glowOnce: true,
         earthColor: "#c8a35e", stagger: 0.07,
         length: 190, thickness: 14, tilt: 0.17,
         crackWidth: 120, groundY: 48, rise: 96,
@@ -793,14 +795,14 @@
        */
       // 灼熱の息。火の息より濃く広い炎の息＋足元から立ち昇る炎の舌＋熱の揺らぎ
       scorchBreath: {
-        shape: "scorchBreath", duration: 1100, glow: 20,
+        shape: "scorchBreath", duration: 1100, glow: 20, glowOnce: true,
         accentColor: "#ffd75e", particle: "spark",
         spread: 260, height: 72, lift: 40, count: 28, minSize: 18, maxSize: 36, bubbles: 26,
         flames: 4, flameHeight: 100, groundY: 44
       },
       // 大渦。泡の息＋足元で回りながら締まる渦と、上へ細くなる水の輪（漏斗）・しぶき
       whirlpool: {
-        shape: "whirlpool", duration: 1250, glow: 14,
+        shape: "whirlpool", duration: 1250, glow: 14, glowOnce: true,
         accentColor: "#bfe9ff", particleColor: "#e6f7ff", particle: "bubble", particleScale: 1.6,
         spread: 250, height: 60, lift: 12, count: 14, minSize: 12, maxSize: 24, bubbles: 14,
         foamColor: "#e8fbff", deepColor: "#16305a",
@@ -808,7 +810,7 @@
       },
       // 深淵の息。奈落の息より濃い闇＋足元の影だまりから伸びて絡みつく闇の手
       deepBreath: {
-        shape: "deepBreath", duration: 1250, glow: 16,
+        shape: "deepBreath", duration: 1250, glow: 16, glowOnce: true,
         accentColor: "#2a1650", particleColor: "#c9b8ff", particle: "spark",
         spread: 260, height: 80, lift: 4, count: 28, minSize: 20, maxSize: 40, bubbles: 18,
         darkColor: "#1a0f33", tendrils: 4, reach: 92, groundY: 44
@@ -817,20 +819,20 @@
       // ブレスの最上位（2026-11-25）。並び全体を包む大きな演出
       // 焦熱地獄。閃光 → 濃い炎の息 → 炎の海 → 火の粉 → 足元に燻る輪（焦熱）
       scorchingHell: {
-        shape: "scorchingHell", duration: 1500, glow: 22, hitAt: 0.15,
+        shape: "scorchingHell", duration: 1500, glow: 22, glowOnce: true, hitAt: 0.15,
         accentColor: "#ffd75e", deepColor: "#8a1a08", particle: "spark",
         spread: 300, height: 80, lift: 46, count: 32, minSize: 20, maxSize: 40, bubbles: 30,
         flames: 22, flameHeight: 150, embers: 30, groundY: 44
       },
       // 怒濤海嘯。並びより背の高い大波（2枚）が左から右へ抜け、しぶきが上がり、水が降る
       tidalBreath: {
-        shape: "tidalBreath", duration: 1500, glow: 14, hitAt: 0.25,
+        shape: "tidalBreath", duration: 1500, glow: 14, glowOnce: true, hitAt: 0.25,
         foamColor: "#e8fbff", deepColor: "#1d4f8a",
         spread: 300, waveHeight: 200, waveLength: 380, groundY: 56
       },
       // 冥府魔道。闇の息 → 並びの上に冥府の門 → 闇の流れが降り注ぐ → 亡者の炎が回って昇る → 門が閉じる
       netherBreath: {
-        shape: "netherBreath", duration: 1600, glow: 16, hitAt: 0.45,
+        shape: "netherBreath", duration: 1600, glow: 16, glowOnce: true, hitAt: 0.45,
         accentColor: "#2a1650", particleColor: "#c9b8ff", particle: "spark",
         spread: 260, height: 70, lift: 4, count: 22, minSize: 18, maxSize: 34, bubbles: 14,
         darkColor: "#12081f", rimColor: "#c9b8ff", gateHeight: 130, gateWidth: 280, wisps: 5
@@ -838,7 +840,7 @@
       // 千刃旋風。風の息 → 並び全体を巻く旋風の輪 → その中を回る無数の刃 → 相手ごとの切り傷と赤いしずく（裂傷）
       //   stormHeight … 旋風の高さ   blades / bladeSize … 刃の数と大きさ   cuts / cutColor … 切り傷の数と色
       bladeStorm: {
-        shape: "bladeStorm", duration: 1400, glow: 14, hitAt: 0.3,
+        shape: "bladeStorm", duration: 1400, glow: 14, glowOnce: true, hitAt: 0.3,
         accentColor: "#eef6ff", particle: "spark",
         spread: 280, height: 70, lift: 20, count: 20, minSize: 16, maxSize: 30, bubbles: 12,
         stormHeight: 110, rings: 5, blades: 44, bladeSize: 18, bladeColor: "#eef6ff",
@@ -847,7 +849,7 @@
       // 大地崩落。砂の息 → 足元に地割れが走る → 地面が割れて板が傾きながら沈み、穴が開く → 岩が降って土煙が立つ
       //   groundY … 足元の高さ   pitColor … 穴の奥の色   rocks … 飛ぶ岩のかけらの数
       earthCollapse: {
-        shape: "earthCollapse", duration: 1500, glow: 10, hitAt: 0.36,
+        shape: "earthCollapse", duration: 1500, glow: 10, glowOnce: true, hitAt: 0.36,
         accentColor: "#d9b77a", particle: "spark",
         spread: 300, height: 60, lift: 10, count: 22, minSize: 18, maxSize: 34, bubbles: 14,
         groundY: 44, pitColor: "#1a120a", rocks: 26
@@ -855,7 +857,7 @@
       // 万雷轟天。雷の息 → 並びの上に雷雲 → 細い雷が降りそそぐ（万雷）→ 相手ごとに太い雷と閃光 → 体を這う電気（麻痺）
       //   cloudHeight / cloudMinY … 雷雲の高さ（画面の上で止める）   bolts … 細い雷の数
       thunderHeaven: {
-        shape: "thunderHeaven", duration: 1600, glow: 22, hitAt: 0.42,
+        shape: "thunderHeaven", duration: 1600, glow: 22, glowOnce: true, hitAt: 0.42,
         accentColor: "#fff6c2", particle: "spark",
         spread: 300, height: 70, lift: 20, count: 18, minSize: 16, maxSize: 30, bubbles: 16,
         cloudColor: "#3b4060", cloudHeight: 120, cloudMinY: 18, bolts: 18, groundY: 44
@@ -864,7 +866,7 @@
       //   → 相手ごとに光の柱が降りる → 白い閃光 → 相手のまわりで星がまたたく（盲目）
       //   sunHeight / sunMinY … 光の玉の高さ（画面の上で止める）   rays … 光の筋の数   stars … またたく星の数
       radiantBreath: {
-        shape: "radiantBreath", duration: 1600, glow: 22, hitAt: 0.4,
+        shape: "radiantBreath", duration: 1600, glow: 22, glowOnce: true, hitAt: 0.4,
         accentColor: "#ffffff", particle: "spark",
         spread: 300, height: 70, lift: 24, count: 20, minSize: 16, maxSize: 30, bubbles: 18,
         sunHeight: 110, sunMinY: 34, sunRadius: 30, rays: 16, rayLength: 420, stars: 6
@@ -874,37 +876,37 @@
       // ウォークライ。とげとげの声の輪が広がり、体から炎のような闘気が立ちのぼり、矢じりが昇る
       //   shouts … 声の輪の数   radius … 輪の広がり   flames … 闘気の炎の数
       warCry: {
-        shape: "warCry", duration: 950, glow: 14, hitAt: 0.15,
+        shape: "warCry", duration: 950, glow: 14, glowOnce: true, hitAt: 0.15,
         shouts: 3, radius: 78, spikes: 14, flames: 7, flameHeight: 70, count: 6
       },
       // プロテクション。足元から六角の板が下から上へ組み上がって体を包み、光がなでてから体に吸い込まれる
       //   radius … 包む大きさ   rings / cells … 六角の段の数と1段の数
       protection: {
-        shape: "protection", duration: 1000, glow: 12, hitAt: 0.3,
+        shape: "protection", duration: 1000, glow: 12, glowOnce: true, hitAt: 0.3,
         radius: 54, rings: 4, cells: 8, cellSize: 13
       },
       // クイックル。足元に小さな翼が生えて羽ばたき、緑の風が体を巻いて昇り、羽根が舞う
       //   wing … 翼の大きさ   swirls … 昇る風の数   feathers … 舞う羽根の数
       quickle: {
-        shape: "quickle", duration: 950, glow: 10,
+        shape: "quickle", duration: 950, glow: 10, glowOnce: true,
         wing: 40, swirls: 3, radius: 40, rise: 80, feathers: 8
       },
       // オーバードライブ。足元が光って、太い闘気の柱が立ち、まわりで稲妻がはじけ、炎の闘気が体を包む（ウォークライの一段上）
       //   pillar … 柱の太さ   flames … 闘気の炎の数   arcs … はじける稲妻の数
       overdrive: {
-        shape: "overdrive", duration: 1150, glow: 20, hitAt: 0.25, accentColor: "#ffd75e",
+        shape: "overdrive", duration: 1150, glow: 20, glowOnce: true, hitAt: 0.25, accentColor: "#ffd75e",
         pillar: 52, pillarHeight: 150, flames: 10, flameHeight: 96, arcs: 5, count: 14
       },
       // アイギス。体の前に大きな丸い盾が現れて輝き、光がなでたあと、六角の殻になって体を包む（プロテクションの一段上）
       //   shield … 盾の大きさ   radius … 殻の大きさ
       aegis: {
-        shape: "aegis", duration: 1300, glow: 18, hitAt: 0.45, accentColor: "#fff3c4",
+        shape: "aegis", duration: 1300, glow: 18, glowOnce: true, hitAt: 0.45, accentColor: "#fff3c4",
         shield: 46, radius: 60, rings: 4, cells: 9, cellSize: 14
       },
       // アクセル。胸の前の時計の針がどんどん速く回り、緑の風が速く昇り、最後に速い筋が四方へはじける（クイックルの一段上）
       //   dial … 時計の大きさ   swirls … 昇る風の数   burst … はじける筋の数
       accel: {
-        shape: "accel", duration: 1100, glow: 14, hitAt: 0.55,
+        shape: "accel", duration: 1100, glow: 14, glowOnce: true, hitAt: 0.55,
         dial: 30, swirls: 5, radius: 42, rise: 96, burst: 12
       },
 
@@ -923,13 +925,13 @@
       },
       // コラプス。六角の殻が体を包んだあと、ひびが入り、板がばらばらに崩れ落ちる（全体）
       collapse: {
-        shape: "collapse", duration: 1200, glow: 12, hitAt: 0.4,
+        shape: "collapse", duration: 1200, glow: 12, glowOnce: true, hitAt: 0.4,
         radius: 54, rings: 4, cells: 8, cellSize: 13
       },
       // グラビティ。上から重い輪が何枚も降りて体を押しつぶし、足元の地面がへこみ、粒が下へ引かれる（全体）
       //   rings … 降りる輪の数   radius … 輪の大きさ   count … 引かれる粒の数
       gravity: {
-        shape: "gravity", duration: 1150, glow: 12, hitAt: 0.3, darkColor: "#0c1020",
+        shape: "gravity", duration: 1150, glow: 12, glowOnce: true, hitAt: 0.3, darkColor: "#0c1020",
         rings: 5, radius: 50, count: 14
       },
       // シャター。クラックの一段上。響きの輪が外から板へ集まり、ひびが走って、板がはじけ飛ぶ（防御の青）
@@ -941,7 +943,7 @@
       // バインド。スロウの一段上。足元に魔法の輪が描かれ、光の鎖が3本巻きついて締まり、前に錠の印が光る（素早さの緑）
       //   radius … 鎖の輪の大きさ   chains … 鎖の本数   links … 1本の鎖の輪の数
       bind: {
-        shape: "bind", duration: 1200, glow: 12, hitAt: 0.4,
+        shape: "bind", duration: 1200, glow: 12, glowOnce: true, hitAt: 0.4,
         radius: 48, chains: 3, links: 26
       },
 
@@ -949,18 +951,18 @@
       // キュアリス。足元に回る花の魔法陣 → 光の柱 → 体のまわりで光の花びらが開いて昇る → 頭の上に大きな十字が輝いてほどける
       //   radius … 魔法陣の大きさ   petals … 花びらの数   column … 光の柱を出すか   bigCross … 頭の上の十字を出すか
       curaris: {
-        shape: "fullHeal", duration: 1250, glow: 18, hitAt: 0.3, color: "#5fd18c", accentColor: "#e9ffe0",
+        shape: "fullHeal", duration: 1250, glow: 18, glowOnce: true, hitAt: 0.3, color: "#5fd18c", accentColor: "#e9ffe0",
         radius: 44, petals: 8, crosses: 10, rise: 96, column: true, bigCross: true
       },
       // キュアリスオール。キュアリスを全員へ。柱と大きな十字は出さず、魔法陣と花びらと十字の光
       curarisAll: {
-        shape: "fullHeal", duration: 1150, glow: 16, hitAt: 0.3, color: "#5fd18c", accentColor: "#e9ffe0",
+        shape: "fullHeal", duration: 1150, glow: 16, glowOnce: true, hitAt: 0.3, color: "#5fd18c", accentColor: "#e9ffe0",
         radius: 40, petals: 8, crosses: 8, rise: 86
       },
       // リザレクション。上から金の羽根が舞い降り、触れたところから金の柱が立ち、背に光の翼が開き、頭の上に光の輪が浮かぶ
       //   wing … 翼の大きさ   feathers … 1枚の翼の羽根の数
       resurrection: {
-        shape: "resurrection", duration: 1600, glow: 22, hitAt: 0.28, color: "#ffe08a", accentColor: "#fffbe8",
+        shape: "resurrection", duration: 1600, glow: 22, glowOnce: true, hitAt: 0.28, color: "#ffe08a", accentColor: "#fffbe8",
         radius: 44, wing: 90, feathers: 7, crosses: 12, rise: 110
       },
 
@@ -968,25 +970,25 @@
       // リフレッシュ。体のまわりに弱体の印（下向きの矢じり・暗い色）が浮かび、澄んだ光の渦が下から巻き上げて砕き、きらめきが昇る
       //   marks … 弱体の印の数   radius … 渦の大きさ   markColor … 弱体の印の色
       refresh: {
-        shape: "refresh", duration: 1100, glow: 14, hitAt: 0.45, color: "#8fe3d0", markColor: "#a58bd0",
+        shape: "refresh", duration: 1100, glow: 14, glowOnce: true, hitAt: 0.45, color: "#8fe3d0", markColor: "#a58bd0",
         marks: 6, radius: 46, stars: 12
       },
       // ハッシュ。相手の左右から音の波が出て、縮みながら平らな線になって消え（静寂）、頭の上に封印の輪が閉じる。色は封印の紫
       //   waves … 片側の音の波の数
       hush: {
-        shape: "hush", duration: 1100, glow: 12, hitAt: 0.5, color: "#a77bd6",
+        shape: "hush", duration: 1100, glow: 12, glowOnce: true, hitAt: 0.5, color: "#a77bd6",
         waves: 3, radius: 40
       },
       // かばう。横から大きな盾が滑りこんで体の前に立ち、ぶつかった輪が広がって、光がなでる
       //   shield … 盾の大きさ   from … 盾が来る横の距離
       guardAlly: {
-        shape: "guardAlly", duration: 900, glow: 12, hitAt: 0.28, color: "#ffcf6b",
+        shape: "guardAlly", duration: 900, glow: 12, glowOnce: true, hitAt: 0.28, color: "#ffcf6b",
         shield: 34, from: 120
       },
       // 分け与え。PPの紫の玉が上から弧を描いて降り、体に吸いこまれて、まわりの輪が半分まで満ちる
       //   orbs … 玉の数   radius … 満ちる輪の大きさ
       sharePp: {
-        shape: "sharePp", duration: 1100, glow: 14, hitAt: 0.35, color: "#8b6fd6", accentColor: "#d9ccff",
+        shape: "sharePp", duration: 1100, glow: 14, glowOnce: true, hitAt: 0.35, color: "#8b6fd6", accentColor: "#d9ccff",
         orbs: 7, radius: 46
       },
       // 先手打ち。速い筋が横から集まり、相手の上で鋭い星がはじけ、残像の矢じりが流れる
@@ -998,7 +1000,7 @@
       // 黄昏の風。夕焼け色の風の帯が並びを左から右へ吹き抜け、相手のまわりの強化の印（上向きの矢じり）を吹き飛ばす
       //   buffColor … 強化の印の色   marks … 相手ごとの印の数   streaks … 風の筋の数
       duskWind: {
-        shape: "duskWind", duration: 1200, glow: 12, hitAt: 0.25, color: "#f0a060", accentColor: "#b88ae0", buffColor: "#5fd18c",
+        shape: "duskWind", duration: 1200, glow: 12, glowOnce: true, hitAt: 0.25, color: "#f0a060", accentColor: "#b88ae0", buffColor: "#5fd18c",
         spread: 280, height: 90, marks: 4, streaks: 14
       },
 
@@ -1012,13 +1014,13 @@
       // トレント。左から太い水流がまっすぐ打ちこみ、しぶきが上がり、吸い取った水の粒が左へ流れ戻る
       //   width … 水流の太さ   drops … しぶきの数   drain … 流れ戻る粒の数
       torrentJet: {
-        shape: "torrentJet", duration: 1000, glow: 14, hitAt: 0.2, foamColor: "#e8fbff", deepColor: "#1d4f8a",
+        shape: "torrentJet", duration: 1000, glow: 14, glowOnce: true, hitAt: 0.2, foamColor: "#e8fbff", deepColor: "#1d4f8a",
         width: 34, length: 260, drops: 16, drain: 10
       },
       // サイクロン。相手ごとに足元から竜巻が立ち、上へ広がりながら回って、葉と粒が巻き上がる（全体）
       //   funnelHeight … 竜巻の高さ   rings … 輪の数   debris … 巻き上がる粒の数
       cycloneFunnel: {
-        shape: "cycloneFunnel", duration: 1000, glow: 12, hitAt: 0.2,
+        shape: "cycloneFunnel", duration: 1000, glow: 12, glowOnce: true, hitAt: 0.2,
         funnelHeight: 130, rings: 7, debris: 10
       },
       // ロックバースト。まわりから岩が集まって大岩になり、ひびが光って、四方へ炸裂する。足元に土煙の輪
@@ -1042,7 +1044,7 @@
       // プラズマ。相手ごとに電気の球がはじけ、球と球のあいだを稲妻がつなぎ、最後に球がはじける（全体）
       //   orb … 球の大きさ
       plasma: {
-        shape: "plasma", duration: 1250, glow: 20, hitAt: 0.25, orb: 34
+        shape: "plasma", duration: 1250, glow: 20, glowOnce: true, hitAt: 0.25, orb: 34
       },
 
       // 属性の共鳴の4段目（最上位。2026-11-26）。画面を属性の色に染めて、大きく派手に出す
@@ -1050,35 +1052,35 @@
       //   → 火の玉が四方へ降り、火の粉が舞う → 足元に炎の輪が燃え残る
       //   pillar / pillarHeight … 火柱の太さと高さ   meteors … 降る火の玉の数   ring … 燃え残る炎の数
       inferno: {
-        shape: "inferno", duration: 1750, glow: 26, hitAt: 0.28, accentColor: "#ffd75e", deepColor: "#5a0a02",
+        shape: "inferno", duration: 1750, glow: 26, glowOnce: true, hitAt: 0.28, accentColor: "#ffd75e", deepColor: "#5a0a02",
         radius: 80, pillar: 120, pillarHeight: 280, meteors: 8, embers: 40, ring: 14
       },
       // メイルシュトローム。画面が深い青に染まる → 足元に巨大な渦が開いて速く回る → 渦から水の壁がせり上がって相手を包む
       //   → 水の壁が崩れて大きなしぶき → 吸い取った水が3本の流れになって左へ戻る
       //   radius … 渦の大きさ   walls / wallHeight … 水の壁の数と高さ
       maelstrom: {
-        shape: "maelstrom", duration: 1750, glow: 18, hitAt: 0.4, foamColor: "#e8fbff", deepColor: "#0b2a55",
+        shape: "maelstrom", duration: 1750, glow: 18, glowOnce: true, hitAt: 0.4, foamColor: "#e8fbff", deepColor: "#0b2a55",
         radius: 120, arms: 5, walls: 16, wallHeight: 190, drops: 30
       },
       // テンペスト。画面が深い緑に染まる → 風の筋が何本も画面を駆け抜ける → 相手ひとりずつの足元から巨大な竜巻
       //   → 竜巻の中で風の刃が相手を斬り、足元に衝撃の輪 → 大きな突風が画面を薙いで、竜巻がほどけて広がる（全体）
       //   streaks … 風の筋の数   funnelHeight / levels … 竜巻の高さと段の数   debris … 巻き上がる木の葉の数
       tempest: {
-        shape: "tempest", duration: 1700, glow: 16, hitAt: 0.35, accentColor: "#effff6", deepColor: "#0b2a1d",
+        shape: "tempest", duration: 1700, glow: 16, glowOnce: true, hitAt: 0.35, accentColor: "#effff6", deepColor: "#0b2a1d",
         streaks: 28, funnelHeight: 210, levels: 14, debris: 12
       },
       // テラバースト。画面が土の色に染まる → 並びの真ん中から左右へ大地の割れ目が走り、マグマのような光が漏れる
       //   → 相手ひとりずつの足元から岩の柱が突き上がる → 破片・土煙・衝撃の輪 → 体に光るひびが残る（全体）
       //   spikes / spikeHeight … 岩の柱の数と高さ   rocks … 飛び散る破片の数
       terraBurst: {
-        shape: "terraBurst", duration: 1700, glow: 8, hitAt: 0.4, accentColor: "#ffb347", deepColor: "#2a1606",
+        shape: "terraBurst", duration: 1700, glow: 8, glowOnce: true, hitAt: 0.4, accentColor: "#ffb347", deepColor: "#2a1606",
         rockColor: "#5a4026", spikes: 7, spikeHeight: 150, rocks: 14
       },
       // セイントノヴァ。画面が暗い藍に沈む → 相手に重なって聖なる魔法陣（二重の輪と六芒星）が開き、光が集まる
       //   → 魔法陣が1点に縮んで大爆発。画面が白く光り、光芒と大きな十字の星、衝撃の輪 → 光の十字架と降る光の粒
       //   radius … 魔法陣の大きさ   rays / rayLength … 光芒の数と長さ
       saintNova: {
-        shape: "saintNova", duration: 1700, glow: 24, hitAt: 0.42, accentColor: "#ffe08a", deepColor: "#120e2a",
+        shape: "saintNova", duration: 1700, glow: 24, glowOnce: true, hitAt: 0.42, accentColor: "#ffe08a", deepColor: "#120e2a",
         radius: 78, rays: 18, rayLength: 380, motes: 28, sparkles: 26
       },
       // グランドネビュラ。ダークネビュラの超進化として、並び全体に1つの大きな星雲を出す（作者の指定 11-26）
@@ -1087,14 +1089,14 @@
       //   → 相手ひとりずつに闇が沈み、呪いの靄が昇る（全体）
       //   spread / flatten … 星雲の広さと平たさ   arms / puffs … 腕の数と腕ごとの雲の数   twinkles … 中で瞬く星   shards … 破片
       grandNebula: {
-        shape: "grandNebula", duration: 1750, glow: 18, hitAt: 0.45, accentColor: "#e07ad8", deepColor: "#06020e",
+        shape: "grandNebula", duration: 1750, glow: 18, glowOnce: true, hitAt: 0.45, accentColor: "#e07ad8", deepColor: "#06020e",
         starColor: "#e6dcff", stars: 40, spread: 400, flatten: 0.34, arms: 3, puffs: 22, twinkles: 26, shards: 28
       },
       // ジャッジメント。画面が夜空の色に沈む → 相手の上に雷の紋章が開いて回り、輪の上を稲妻が走る
       //   → 紋章から光の柱と巨大な稲妻が落ち、画面が白く光る → まわりに追いの雷・足元を這う稲妻・衝撃の輪 → 体のまわりで稲妻がはじける
       //   sigil / sigilMinY … 紋章の大きさと、画面の上で止める高さ   column … 光の柱の太さ   branches … 足元を這う稲妻の数
       judgment: {
-        shape: "judgment", duration: 1700, glow: 22, hitAt: 0.45, accentColor: "#fffbe0", deepColor: "#090b1c",
+        shape: "judgment", duration: 1700, glow: 22, glowOnce: true, hitAt: 0.45, accentColor: "#fffbe0", deepColor: "#090b1c",
         sigil: 96, sigilMinY: 22, column: 70, branches: 9
       },
 
@@ -1114,20 +1116,27 @@
       // 紅蓮斬り。炎の三日月が2本、× の字に走って炎の舌が立つ → 交わったところで爆炎が四方へ噴き出し、衝撃の輪 → 火の粉
       //   radius / width … 太刀筋の大きさと太さ   flameHeight … 炎の舌の高さ   burst … 噴き出す炎の数
       crimsonSlash: {
-        shape: "crimsonSlash", hitSe: "slash", duration: 950, glow: 18, hitAt: 0.3, accentColor: "#ffd75e", deepColor: "#b3150a",
+        shape: "crimsonSlash", hitSe: "slash", duration: 950, glow: 18, glowOnce: true, hitAt: 0.3, accentColor: "#ffd75e", deepColor: "#b3150a",
         radius: 96, width: 30, flameHeight: 70, burst: 12, embers: 18
       },
       // 雫断ち（ウルヴァーグの絆の技）。上から雫が落ちてくる → 左から速い水の筋が走り、雫が落ちきる前に一閃 →
       // 雫が二つに割れて左右へ落ち、切り口から細かいしぶきが散る
       //   length / width … 一閃の長さと太さ   drop … 雫の大きさ   streaks … 速い筋の数   drops … しぶきの数
       dropCleave: {
-        shape: "dropCleave", hitSe: "slash", duration: 720, glow: 14, hitAt: 0.34, accentColor: "#e8fbff", deepColor: "#1d5fa8",
+        shape: "dropCleave", hitSe: "slash", duration: 720, glow: 14, glowOnce: true, hitAt: 0.34, accentColor: "#e8fbff", deepColor: "#1d5fa8",
         length: 200, width: 9, drop: 16, streaks: 7, drops: 14, minSize: 2, maxSize: 4
+      },
+      // 水底の抱擁（ミドロモの絆の技。1.9.0）。足元に暗い淵 → 水の腕が巻きついて締まる → 沈む矢じり → 明るい粒が抜けて昇る
+      //   弱体の技は変わる能力の色（素早さ＝緑）になるので、水の色に固定した
+      //   radius … 淵と巻きつきの大きさ   arms … 腕の本数   drops … 抜ける粒の数
+      deepEmbrace: {
+        shape: "deepEmbrace", duration: 1250, glow: 12, glowOnce: true, hitAt: 0.45, color: "#3f9fe0", accentColor: "#c8f4ff", deepColor: "#0f3550",
+        radius: 46, arms: 5, drops: 12
       },
       // 激流斬り。水の刃が相手のまわりを回り込んで横一文字に薙ぐ → 切り口から水が噴き出し、泡の輪 → 吸い取った水が2本の流れで左へ戻る
       //   radius / width … 薙ぐ輪の大きさと刃の太さ   drops … しぶきの数
       torrentSlash: {
-        shape: "torrentSlash", hitSe: "slash", duration: 950, glow: 14, hitAt: 0.3, accentColor: "#e8fbff", deepColor: "#1d5fa8",
+        shape: "torrentSlash", hitSe: "slash", duration: 950, glow: 14, glowOnce: true, hitAt: 0.3, accentColor: "#e8fbff", deepColor: "#1d5fa8",
         radius: 96, width: 22, drops: 22, jets: 6
       },
       // 旋風斬り。風の刃が3枚、相手のまわりを回りながら輪を縮める → × の字に鋭い筋が2本 → 風の筋と木の葉がらせんで上へ抜ける
@@ -1145,19 +1154,19 @@
       // 雷神斬り。稲妻をまとった刃が走る → 切り口へ上から太い稲妻が落ちて大きく光る → 四方へ稲妻が走り火花が散る → 体のまわりで小さな稲妻がはじける
       //   topMinY … 稲妻が落ち始める高さ（画面の上の端で止める）   arcs … 四方へ走る稲妻の数
       raijinSlash: {
-        shape: "raijinSlash", duration: 900, glow: 18, hitAt: 0.3, accentColor: "#fffbe0",
+        shape: "raijinSlash", duration: 900, glow: 18, glowOnce: true, hitAt: 0.3, accentColor: "#fffbe0",
         length: 180, width: 14, topMinY: 8, arcs: 8
       },
       // 聖光斬り。縦に一閃、続けて横に一閃して光の十字が残る → 十字が強く光り、光の柱と輪 → 金の羽根が舞い落ちる
       //   length … 十字の大きさ   feathers … 羽根の数
       holySlash: {
-        shape: "holySlash", hitSe: "slash", duration: 950, glow: 18, hitAt: 0.32, accentColor: "#ffe08a",
+        shape: "holySlash", hitSe: "slash", duration: 950, glow: 18, glowOnce: true, hitAt: 0.32, accentColor: "#ffe08a",
         length: 170, feathers: 8
       },
       // 黒影斬り。切り上げる刃が黒い残像を4枚引き連れて走る → 切り口が黒い裂け目になって開き、ふちが紫に脈打つ
       //   → 裂け目から影の手が伸びて相手をつかみ、紫の粒が沈む
       darkShadowSlash: {
-        shape: "darkShadowSlash", hitSe: "slash", duration: 950, glow: 14, hitAt: 0.3, accentColor: "#1a0c30", pinkColor: "#e07ad8",
+        shape: "darkShadowSlash", hitSe: "slash", duration: 950, glow: 14, glowOnce: true, hitAt: 0.3, accentColor: "#1a0c30", pinkColor: "#e07ad8",
         length: 190
       },
       // 乱れ斬り。1回当たるごとに、毎回ちがう向きに鋭い筋が2本すばやく走り、交わったところで火花が散る（3〜4回）
@@ -1174,7 +1183,7 @@
       // 薙ぎ払い。並び全体に1回だけ出す。右から左へ、並びより広い三日月の刃が横に走り、通り過ぎた相手ごとに切り傷と火花
       //   spread / height … 刃が描く弧の横の広さと高さ
       sweepSlash: {
-        shape: "sweepSlash", hitSe: "slash", duration: 800, glow: 12, hitAt: 0.25, color: "#dfe6f0",
+        shape: "sweepSlash", hitSe: "slash", duration: 800, glow: 12, glowOnce: true, hitAt: 0.25, color: "#dfe6f0",
         spread: 400, height: 70
       },
       // 渾身斬り。橙の力の輪が何重にも縮み、空気が震える → とても太い刃が重く一気に走る → 白く光り、横に衝撃波が2つ。切り口が光って残る
@@ -1194,13 +1203,13 @@
       // 陽炎の舞。味方ひとりずつに、足元から揺れる熱の筋が立ち昇り、体の左右にうすい影の姿が2つずれて揺れる。金の粒が昇る
       //   waves / height … 熱の筋の数と高さ   shift … 影の姿がずれる幅   motes … 粒の数
       heatHaze: {
-        shape: "heatHaze", duration: 1100, glow: 12, hitAt: 0.35, color: "#ffb35e", accentColor: "#ffe08a",
+        shape: "heatHaze", duration: 1100, glow: 12, glowOnce: true, hitAt: 0.35, color: "#ffb35e", accentColor: "#ffe08a",
         waves: 10, height: 110, shift: 26, motes: 14
       },
       // ハッスルダンス。1回回復するごとに、音符が2つ跳ねて飛び出し、緑の十字がぽんと膨らんで紙吹雪が散る（3〜6回）
       //   confetti … 紙吹雪と音符の色   pieces … 紙吹雪の数
       hustleDance: {
-        shape: "hustleDance", duration: 640, glow: 10, hitAt: 0.3, color: "#5fd18c",
+        shape: "hustleDance", duration: 640, glow: 10, glowOnce: true, hitAt: 0.3, color: "#5fd18c",
         confetti: ["#ffd75e", "#ff8ad8", "#7fd9ff", "#5fd18c"], pieces: 14
       },
       // 彗星のサンバ。1回当たるごとに、上の左か右から光の尾を引いた彗星が飛んできて当たり、星がはじける（4回）

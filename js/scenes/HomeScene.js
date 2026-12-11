@@ -165,6 +165,8 @@
     if (!game.homeSeen) {
       game.homeSeen = { shop: this._shopKeysSeenNow(), dex: this._dexCount() };
     }
+    // 工房で見たレシピ（1.9.0。工房の「新しいレシピ」の枠）。持っていないセーブは、いまのレシピを全部見たことにして始める
+    if (!game.homeSeen.craft) game.homeSeen.craft = this._craftIdsSeenNow();
 
     var badges = {};
     if (this._canCraftSomething()) badges.craft = this.texts.badgeCraft || "!";
@@ -197,8 +199,11 @@
   HomeScene.prototype._shopListedKeys = function () {
     var data = this.game.data;
     var cleared = this.game.clearedDungeons;
-    var shops = (data.shop || {}).shops || [];
-    var system = NS.ShopSystem ? new NS.ShopSystem(data) : null;
+    // 店が開いているか（予選のあとの写本堂も）・写本堂の書が判明しているかは、お店の画面と同じ ShopSystem で決める
+    // （1.9.0。game を渡さないと、まだ並んでいない書まで「見た」ことになり、新商品の枠に出なかった）
+    var system = NS.ShopSystem ? new NS.ShopSystem(data, this.game) : null;
+    var shops = system ? system.getShops(cleared) : ((data.shop || {}).shops || []);
+    var game = this.game;
     var met = function (condition) {
       return !condition || !NS.DungeonCatalog || NS.DungeonCatalog.isConditionMet(condition, cleared, data);
     };
@@ -212,7 +217,9 @@
         var blessings = data.blessings || {};
         for (var id in blessings) {
           if (!Object.prototype.hasOwnProperty.call(blessings, id)) continue;
-          if (blessings[id].locked && met(blessings[id].unlockedBy)) keys.push("blessing:" + id);
+          var bl = blessings[id];
+          if (bl.afterEvent && !(game.isEventDone && game.isEventDone(bl.afterEvent))) continue;
+          if (bl.locked && met(bl.unlockedBy)) keys.push("blessing:" + id);
         }
       } else if (system) {
         var stock = system.getStock(cleared, shop);
@@ -246,11 +253,37 @@
     return count;
   };
 
-  /** 店・図鑑を開いたら、いまの分は見たことにする（札が消える） */
+  /** いま工房に並んでいるレシピを「見た」として { id: true } にする（1.9.0） */
+  HomeScene.prototype._craftIdsSeenNow = function () {
+    var seen = {};
+    if (!NS.CraftSystem) return seen;
+    var recipes = new NS.CraftSystem(this.game.data).getRecipes(this.game.clearedDungeons);
+    for (var i = 0; i < recipes.length; i++) seen[recipes[i].id] = true;
+    return seen;
+  };
+
+  /**
+   * 店・図鑑・工房を開いたら、いまの分は見たことにする（札が消える）。
+   * 店と工房は、見たことにする前に「前に開いたときから増えたもの」を game.shopNewKeys / game.craftNewIds に控える。
+   * 開いた店・工房はそれを一覧のいちばん上の枠（新商品・新しいレシピ）にまとめる（1.9.0 作者
+   * 「ショップや工房で新商品みたいな枠を一番上に作ってほしい、それぞれの中でね」）。セーブはしない（その回だけ）
+   */
   HomeScene.prototype._markSeen = function (value) {
     var game = this.game;
     if (!game.homeSeen) return;
-    if (value === "shop") game.homeSeen.shop = this._shopKeysSeenNow();
+    var i;
+    if (value === "shop") {
+      var before = game.homeSeen.shop || {}, keys = this._shopListedKeys();
+      game.shopNewKeys = {};
+      for (i = 0; i < keys.length; i++) if (!before[keys[i]]) game.shopNewKeys[keys[i]] = true;
+      game.homeSeen.shop = this._shopKeysSeenNow();
+    }
+    if (value === "craft") {
+      var seenCraft = game.homeSeen.craft || null, now = this._craftIdsSeenNow();
+      game.craftNewIds = {};
+      if (seenCraft) for (var id in now) if (now.hasOwnProperty(id) && !seenCraft[id]) game.craftNewIds[id] = true;
+      game.homeSeen.craft = now;
+    }
     if (value === "dex") game.homeSeen.dex = this._dexCount();
   };
 

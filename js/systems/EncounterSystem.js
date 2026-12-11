@@ -179,7 +179,10 @@
    *   supportWeights … 作戦の「補助」で、同じ種類の技どうしを重みで選ぶ { 技id: 重み }（ヌマボネ：サイレス・不吉な舞 0.5 ずつ）
    *   attackWeights  … 作戦で攻める番に技を使うときの、技ごとの選ばれやすさ { 技id: 重み }。
    *                    いちばんダメージの出る技ではなく、この重みで選ぶ（予選の2戦目のヒカリムシ。BattleSystem._tacticAttack）
-   *   rewardMultiplier … 倒したときの経験値・ゴールドの倍率（種族の値は変えずに、その場所だけ。回廊のカゲヅタ 1.5）
+   *   rewardMultiplier … 倒したときの経験値・ゴールドの倍率（種族の値は変えずに、その場所だけ。回廊のカゲヅタ 1.5）。
+   *                    { exp, gold } と分けても書ける（v1.9.0 沈んだ水路のスライム）
+   *   scoutRate      … その場所でだけの誘う確率（種族の scoutRate のかわり。v1.9.0 沈んだ水路のスライム 0.35）。
+   *                    HP・道具・持っている数・最低保証と上限は、ふだんどおり掛かる（ScoutSystem.calcRate）
    *   effects        … 敵のあいだだけ足す効果。特性・装備と同じ書き方（シニガミの耐性の上乗せ）
    *   （落とすものは表の1件ではなく、ダンジョンの dropOverrides に種族ごとに書く。DropSystem.dropsIn）
    *   ※ どれも仲間にすると外れる（スカウトした個体は覚える技の一覧で作り直す）
@@ -240,7 +243,10 @@
     // 敵のときだけの弱体への耐性（ジュエル。主と同じ setDebuffResist）
     if (typeof entry.debuffResist === "number" && enemy.setDebuffResist) enemy.setDebuffResist(entry.debuffResist);
     // その場所でだけ、倒したときの経験値・ゴールドに倍率を掛ける（蔦這う回廊のカゲヅタ。MonsterInstance.getExpReward）
-    if (typeof entry.rewardMultiplier === "number") enemy.rewardMultiplier = entry.rewardMultiplier;
+    if (typeof entry.rewardMultiplier === "number" ||
+        (entry.rewardMultiplier && typeof entry.rewardMultiplier === "object")) enemy.rewardMultiplier = entry.rewardMultiplier;
+    // その場所でだけの誘う確率（沈んだ水路のスライム。ScoutSystem.calcRate）
+    if (typeof entry.scoutRate === "number") enemy.scoutRateOverride = entry.scoutRate;
     // その区画でだけの落とすもの（data/dungeons.js の dropOverrides。回廊のヌマボネ。DropSystem.rollFor）
     var dropsHere = NS.DropSystem && NS.DropSystem.dropsIn(this.dungeon, entry.species, null);
     if (dropsHere) enemy.dropsOverride = dropsHere;

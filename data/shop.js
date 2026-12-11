@@ -179,6 +179,12 @@
           { item: "stalagmiteShard", unlockedBy: "drippingCave" },
           { item: "blueWolfClaw",    unlockedBy: "drippingCave" },
 
+          // 沈んだ水路の素材（1.9.0）。クリアしてから。4つとも落とす率 30%
+          { item: "crackedConch", unlockedBy: "sunkenWaterway" },
+          { item: "jellyCap",     unlockedBy: "sunkenWaterway" },
+          { item: "canalWeed",    unlockedBy: "sunkenWaterway" },
+          { item: "lanternFlame", unlockedBy: "sunkenWaterway" },
+
           // 大きく回復する薬。毒沼をクリアしてから並ぶ。
           //   毒沼までは回復薬（50G / 50回復）で足りる。
           //   ここで初めて「1ターンで100戻す」選択肢を出す

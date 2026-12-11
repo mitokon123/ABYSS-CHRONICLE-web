@@ -1160,6 +1160,128 @@
       },
 
       /**
+       * --- 場面22 水路から戻ったとき（1.9.0・作者の scenario_suiro.md 2026-12-08。沈んだ水路から、はじめて拠点に戻ったとき。クリアしていなくても） ---
+       * 「水の滴る音（あれば）」の効果音はまだ無いので鳴らさない（場面21と同じ）。
+       * はじめての挑戦で B4F の階段まで抜けたときは、このあとに場面23が続く（order・seenAny）
+       */
+      waterwayReturned: {
+        id: "waterwayReturned",
+        trigger: "homeReturn",
+        when: { returned: "sunkenWaterway", seenAny: ["dripCleared"] },
+        order: 130,
+        bgm: "home",
+        bg: "kanyouCamp",
+        style: "narration",
+        pages: [
+          { actors: [ PLAYER ], lines: [
+            "水路は、穴の脇腹を抜けるように続いていた。",
+            "壁は、岩ではなかった。",
+            "積まれた石だった。"
+          ] },
+          { lines: [
+            "石と石のあいだに、苔が詰まっていた。",
+            "誰かが、ここに道を通したのだ。"
+          ] },
+          { style: "dialogue", speaker: "{player}", actors: [ PLAYER, ORD ], lines: [
+            "オルドさん、あの水路……",
+            "石が、積んでありました。"
+          ] },
+          { style: "dialogue", speaker: "オルド", lines: [
+            "見たか。",
+            "穴の中に道を通すのは、獣じゃない。"
+          ] },
+          { style: "dialogue", speaker: "{player}", lines: [
+            "人が、住んでいたんですか？"
+          ] },
+          { style: "dialogue", speaker: "オルド", lines: [
+            "さあな。協会の記録にもない。",
+            "分からんものは、分からんと書いておけ。"
+          ] },
+          { lines: [
+            "水路の連中も、手を組んできた。",
+            "傘に稲光をまとったものが、触れるものを痺れさせる。",
+            "動けないうちに、水草が絡みつく。"
+          ] },
+          { lines: [
+            "倒しきる前に、傷がふさがっていく。",
+            "癒やしていたのは、スライムだった。"
+          ] },
+          { style: "dialogue", speaker: "{player}", lines: [
+            "スライムってどこにでもいるんですね……"
+          ] },
+          { style: "dialogue", speaker: "オルド", lines: [
+            "そうだ。どこにでもいる。"
+          ] },
+          { style: "dialogue", speaker: "オルド", lines: [
+            "スライムは、群れの面倒を見る。",
+            "どこの群れでもな。"
+          ] },
+          { actors: [ PLAYER, SLIME, ORD ], lines: [
+            "スライムが、{me}の足もとで小さく揺れた。",
+            "水路で会ったスライムたちのことを、",
+            "思い出しているようだった。"
+          ] },
+          { lines: [
+            "夜、また音がした。",
+            "とん、とん。",
+            "ゆうべより、少し近い。"
+          ] }
+        ]
+      },
+
+      /**
+       * --- 場面23 水路を抜けたとき（1.9.0・作者の scenario_suiro.md 2026-12-08。沈んだ水路の B4F の階段から出て、拠点に戻ったとき） ---
+       * 場面22を見たあとに流す（同じ帰りで両方そろったら 22 → 23。seenAny は見つけた時点で付くので続けて流れる）
+       */
+      waterwayCleared: {
+        id: "waterwayCleared",
+        trigger: "homeReturn",
+        when: { cleared: "sunkenWaterway", seenAny: ["waterwayReturned"] },
+        order: 140,
+        bgm: "home",
+        bg: "waterway",
+        letterbox: true,
+        style: "narration",
+        pages: [
+          { actors: [], lines: [
+            "音の主は、いちばん下の階にいた。"
+          ] },
+          { lines: [
+            "水に仰向けに浮かんだ獣が、",
+            "腹にのせた石に、巻貝を打ちつけていた。"
+          ] },
+          { lines: [
+            "殻が割れると、中身をつるりと食べた。",
+            "それから、また次の貝を拾った。"
+          ] },
+          { style: "dialogue", speaker: "{player}", transition: "black", bg: "kanyouCamp", actors: [ PLAYER, ORD ], lines: [
+            "……太鼓じゃ、ありませんでした。"
+          ] },
+          { style: "dialogue", speaker: "オルド", lines: [
+            "カイワリだな。",
+            "貝を割るから、カイワリ。"
+          ] },
+          { style: "dialogue", speaker: "{player}", lines: [
+            "太鼓だと、思っていました……"
+          ] },
+          { lines: [
+            "水路のいちばん奥には、下りの階段があった。",
+            "石を削った、人の足に合う段だった。",
+            "段の先で、水の音が深くなっていた。"
+          ] },
+          { style: "dialogue", speaker: "オルド", lines: [
+            "底の湖へ続いているんだろう。",
+            "誰が作ったにせよ、そいつらも下へ行きたかったわけだ。"
+          ] },
+          { lines: [
+            "{me}は記録に一行を足した。",
+            "「水路は、人の手で作られている。」",
+            "誰の手かは、まだ書けない。"
+          ] }
+        ]
+      },
+
+      /**
        * --- 場面7 報告が受理される ---
        * 場面4を「負け／逃げ／勝ち」で見たあと、ヨミリュウを仲間にして拠点に戻ったとき（一度だけ）。
        * 場面4-誘う を見た場合は流さない。場面6の前でも後でもよい

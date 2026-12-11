@@ -223,19 +223,17 @@
       //   from / to を書くと、そのレベルのあいだだけ例外にする（v1.8.0。書かなければどのレベルも）。
       //   作者の表で線を超えるところは、聞き直さずにここへ足す（作者 2026-11-26「線は無視したい箇所もある」）
       exceptions: [
-        { species: "batty",    stat: "speed",   note: "コウモリの素早さ" },
-        { species: "kodama",   stat: "pp",      note: "コダマのPP" },
-        { species: "glowBug",  stat: "pp",      note: "ヒカリムシのPP" },
-        { species: "kokeGame", stat: "defense", note: "コケガメの防御（Lv35〜55）" },
-        { species: "flamin",   stat: "attack",  note: "フレイミンの攻撃" },
         { species: "jewelOre", stat: "defense", note: "ジュエルの防御（Lv30 で200・Lv70 で832。作者の表）" },
-        { species: "ashWing",  stat: "speed",   note: "ハイバネの素早さ（Lv55〜70。Lv70 で349・作者の表。v1.4.2）" },
         // 滴る鍾乳洞（作者の表 2026-11-26）。作者が見た Lv30・40…の値は線の中で、あいだのレベルで少しだけ上に出る
         { species: "mizuMaimai",  stat: "pp",    from: 15, to: 35, note: "ミズマイマイのPP（Lv15〜35 で +1〜2）" },
         { species: "shizukuDori", stat: "speed", from: 25, to: 35, note: "シズクドリの素早さ（Lv25・35 で +1）" },
-        { species: "sekijun",     stat: "hp",    from: 45, to: 45, note: "セキジュンのHP（Lv45 で +1）" },
-        // 滴る鍾乳洞の主（作者の表 ハンザキ.md 2026-11-27）
-        { species: "hanzaki",     stat: "hp",    from: 50, to: 75, note: "ハンザキのHP（Lv50〜75。Lv50 387・線 380）" }
+        // 沈んだ水路（1.9.0。作者の Lv30・36・99 の値と伸び方の型から引いた 2026-12-08）。
+        //   早熟の型なので Lv55〜90 で線の上に出る。Lv25 までの差は、仲間になるのが Lv35 からなので遊びでは見えない
+        { species: "kaiwari",    stat: "attack", from: 55, to: 90, note: "カイワリの攻撃（攻 早熟。Lv55〜90 で +9〜25）" },
+        { species: "torowbi",    stat: "speed",  from: 55, to: 90, note: "トロウビの素早さ（速 早熟。Lv55〜90 で +7〜35）" },
+        { species: "kasabikari", stat: "pp",     from: 5,  to: 25, note: "カサビカリのPP（Lv5〜25 で +1〜7）" },
+        { species: "midoromo",   stat: "hp",     from: 5,  to: 25, note: "ミドロモのHP（Lv5〜25 で +1〜4）" },
+        { species: "torowbi",    stat: "pp",     from: 5,  to: 25, note: "トロウビのPP（Lv5〜25 で +1〜5）" }
       ]
     }
   };

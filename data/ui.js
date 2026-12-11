@@ -292,19 +292,21 @@
       allyRow:     { y: 250, spriteSize: 96, slotGap: 210, statusY: 350, statusW: 190, statusH: 64 },
 
       // 発動の札（強化・弱体・特性・加護が働いたとき、画面上部の真ん中に出る）
-      //   v1.0.0（作者の指定）：右から slideIn ミリ秒で素早く滑り込む。
-      //   同じ行動の中で続けて出た札は、同じ高さで前の札の右 overlap（幅の1/3）に重なって上に乗る。
-      //   並び全体を真ん中に寄せるので、札が増えるほど全体が左へ寄っていく（作者の指定）。
-      //   textX … 札の左端から言葉の真ん中まで（次の札に隠れない左の2/3に収める）
+      //   1.9.0（作者の指定「最大5つ・右の端・言葉の幅に依存」）：
+      //   札の幅は、持ち主の名前と言葉の幅に合わせる（左の色帯 barWidth＋padLeft＋名前＋ownerGap＋言葉＋padRight）。
+      //   出た順に左から右へ1行に並べ、並び全体を画面の真ん中に寄せる（作者 12-09）。収まるうちは重ねない（札の間は gap）。
+      //   margin … 重ねるときに画面の左右に空ける量
+      //   収まらなくなったら（作者の指定「1行のまま少し重ねる」）、新しい keepFull 枚（2枚）は全文が読めるように右端に置き、
+      //   それより古い札は左の残りに重ねて詰める（4枚目で1・2枚目が重なり、5枚目で1・2・3枚目が重なる）。
+      //   古い札どうしは少なくとも peekMin（px）ずつずらす。新しい札ほど上に乗る（BattleScene._popupLayoutX）。
+      //   新しい札は右から slideIn ミリ秒で素早く滑り込み、前の札は左へ滑ってずれる。
       //   時間では消えない。次の行動が始まったとき（別の者の技・眠りで動けない番）と、
       //   ターンの演出が終わったときに、出ている札がまとめて fadeOut ミリ秒で薄れて消える（BattleScene._dismissEffectPopups）。
       //   ただし出てから minShow ミリ秒たつまでは消さない（v1.2.1）
-      //   maxLife は消し忘れの保険。max 枚を超えたら古い札から消す
-      //   ★ v1.0.0 で 320 → 270 に狭め、v1.8.0 で 360 に広げた（札が「再生：HP自動回復」の形になったため。作者が案Cを選んだ）。
-      //     3枚では画面（800px）を越えるので、越えるぶんだけ重ねを深くする（margin … 画面の左右に空ける量）
+      //   maxLife は消し忘れの保険。max 枚を超えたら古い札から消す（1.9.0 で 3 → 5）
       //   colors … 左端の色帯と文字の色。buff 強化／debuff 弱体／ability 特性／blessing 加護／equipment 装備
       effectPopup: {
-        y: 6, w: 360, h: 24, max: 3, overlap: 1 / 3, textX: 110, margin: 8,
+        y: 6, h: 24, max: 5, margin: 8, gap: 4, keepFull: 2, peekMin: 40, padLeft: 8, padRight: 10, ownerGap: 8,
         // chainDelay … 1つの出来事から何枚も出るとき（王の号令の攻撃力上昇・防御力上昇）、2枚目以降を遅らせる量
         // slideIn は 80 → 180（作者の指定。0.08秒では速すぎた）
         slideIn: 180, fadeOut: 140, maxLife: 8000, chainDelay: 70,
@@ -438,7 +440,23 @@
           popScale: 1.5,        // 出た瞬間の大きさ（1.0で等倍）
           popTime: 0.18,        // 大きさが元に戻るまでの割合（0〜1）
           fadeStart: 0.65,      // 薄くなり始める割合（0〜1）
-          outlineColor: "#0b0f1a"
+          outlineColor: "#0b0f1a",
+          minRise: 12,          // うしろの絵が画面の上で切れそうなときも、これだけは昇る（px）
+          backdropScale: 0.88,  // うしろの絵の大きさ（1.0で見本のとおり。文字の大きさは変わらない。12-11 作者「本当に少しだけ小さく」）
+          // 数字のうしろに敷く絵（1.9.0・2026-12-10 作者が見本から選んだ）。種類ごとに型を書く。消すとその種類は文字だけ。
+          // 色は下の styles の backdropColor。描き方は js/ui/FloatingText.js の BACKDROPS。見本は number-viewer.html
+          backdrop: {
+            damage: "crack",          // ひび割れ
+            critical: "star",         // 輝く星
+            heal: "leafRing",         // 光と葉
+            miss: "gust",             // 風
+            immune: "shield",         // はじく盾
+            statusDamage: "bubbles",  // 昇る泡（毒など）
+            bleed: "gash",            // 切り傷（裂傷。ターンの終わり）
+            absorbed: "bubbles",      // 水底の抱擁で吸われたHP。毒と同じ形の、水の色
+            ppGain: "crystal",        // 水晶（PPが戻った）
+            ppLoss: "crystalBreak"    // 割れた水晶（PPが減った）
+          }
         },
 
         /**
@@ -451,7 +469,7 @@
          * ★ 演出を変えたいときは、ここの数値と色を触るだけでよい。
          */
         styles: {
-          damage:    { color: "#ffffff", font: "20px monospace", shake: 3 },
+          damage:    { color: "#ffffff", font: "20px monospace", shake: 3, backdropColor: "#d8563c" },
           critical:  { color: "#ffd75e", font: "30px monospace", shake: 12,
                        flash: "#ffd75e", flashAlpha: 0.28 },
           effective: { color: "#ff9c5e", font: "24px monospace", shake: 7,
@@ -459,10 +477,17 @@
           resisted:  { color: "#9aa4c0", font: "17px monospace", shake: 0 },
           heal:      { color: "#5fd18c", font: "20px monospace", shake: 0,
                        flash: "#5fd18c", flashAlpha: 0.12 },
-          miss:      { color: "#9aa4c0", font: "18px monospace", shake: 0 },
-          immune:    { color: "#8b6fd6", font: "18px monospace", shake: 0 },
+          miss:      { color: "#9aa4c0", font: "18px monospace", shake: 0, backdropColor: "#6f7c9c" },
+          // 紫の 0 は暗い地で見にくかったので、明るい紫にした（1.9.0・作者 12-10）
+          immune:    { color: "#d9ccff", font: "18px monospace", shake: 0, backdropColor: "#9a7dea" },
           // ターン終了時の毒ダメージ。殴られたわけではないので揺らさない
           statusDamage: { color: "#7fd06a", font: "18px monospace", shake: 0 },
+          // 裂傷。毒と同じく、殴られたわけではないので揺らさない（1.9.0）
+          bleed:     { color: "#ffc2c8", font: "18px monospace", shake: 0, backdropColor: "#d03a50" },
+          absorbed:  { color: "#a9dcf5", font: "18px monospace", shake: 0, backdropColor: "#4a9fd8" },
+          // 技を使って払う以外で PP が変わったとき（1.9.0）。色はPPバーに合わせる
+          ppGain:    { color: "#d2f3ff", font: "18px monospace", shake: 0, backdropColor: "#4fb0d1" },
+          ppLoss:    { color: "#c9d2ea", font: "18px monospace", shake: 0, backdropColor: "#6b7fb8" },
           faint:     { shake: 6 }
         },
 
@@ -765,7 +790,10 @@
                    particles: { count: 40, color: "#f0c45a", speed: 0.01, alpha: 0.75, minSize: 1, maxSize: 2.8 } },
         // 滴る鍾乳洞の中（v1.8.0）。青白い石灰と、漂う水の粒
         drip:    { kind: "cave", theme: "drip", depthAlpha: 0.7, top: "#081420", bottom: "#142a36",
-                   particles: { count: 34, color: "#a0e4f4", speed: 0.008, alpha: 0.5, minSize: 1, maxSize: 2.2 } }
+                   particles: { count: 34, color: "#a0e4f4", speed: 0.008, alpha: 0.5, minSize: 1, maxSize: 2.2 } },
+        // 沈んだ水路の中（1.9.0）。積んだ石と青緑の水の光
+        waterway: { kind: "cave", theme: "waterway", depthAlpha: 0.72, top: "#04100f", bottom: "#0f2a28",
+                   particles: { count: 30, color: "#8ee4d4", speed: 0.008, alpha: 0.5, minSize: 1, maxSize: 2.2 } }
       },
       dialogue: {
         box: { x: 40, y: 420, w: 720, h: 130 },

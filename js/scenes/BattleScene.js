@@ -120,6 +120,7 @@
     // 演出中に「今どの並びで表示していたか」を保つ（倒れた相手もその場に残す）
     this.viewAllies = null;
     this.viewEnemies = null;
+    this._enemySlots = null;   // 敵の枠の並び（倒れた敵も枠に残す。_enemySlotView。1.9.0）
 
     // ロジック
     var random = new NS.Random();
@@ -690,6 +691,16 @@
     list.push({ monster: monster, pp: pp });
   };
 
+  /**
+   * 技を使って払う以外で PP が変わった（戻す道具・毎ターンの回復・分け与え・PPを減らす技）。
+   * バーをその値にして、頭の上に「PP +5」「PP -4」を出す（1.9.0）。0 なら数字は出さない
+   */
+  BattleScene.prototype._showPpChange = function (monster, pp, amount) {
+    this._revealPp(monster, pp);
+    if (!amount) return;
+    this._applyStyle(amount > 0 ? "ppGain" : "ppLoss", monster, "PP " + (amount > 0 ? "+" : "-") + Math.abs(amount));
+  };
+
   /** 戦っている全員の現在HPを控える */
   BattleScene.prototype._captureHp = function () {
     var list = [];
@@ -854,9 +865,9 @@
     }
     // PPも同じ。技を使った（払った）瞬間と、PPを戻す道具を使った瞬間
     if (event.type === "useSkill" && event.actor) this._revealPp(event.actor, event.ppAfter);
-    if (event.ppTarget) this._revealPp(event.ppTarget, event.ppValue);
+    if (event.ppTarget) this._showPpChange(event.ppTarget, event.ppValue, event.type === "ppDamage" ? -event.amount : event.amount);
     // 分け与え（v1.8.0）は渡した側の PP も減る
-    if (event.ppSource) this._revealPp(event.ppSource, event.ppSourceValue);
+    if (event.ppSource) this._showPpChange(event.ppSource, event.ppSourceValue, -event.amount);
     // 状態異常の印も、この瞬間に増やす・消す（_shownStatusesFor）
     if (event.type === "status" || event.type === "statusEnd" || event.statusIds) {
       this._revealStatusMark(event);
@@ -927,6 +938,8 @@
         wait = Math.max(wait, this.animator.drainTime(event.amount));
         break;
       case "faint":
+        // 倒れた者の HP バーは 0 にしておく（見た目の HP が残っていると、倒れる動きのあとに立った姿へ戻る。v1.9.0）
+        if (event.target && this.animator.getHp(event.target) > 0) this.animator.revealTo(event.target, 0);
         this._applyStyle("faint", event.target, null);
         // 即死で倒れたときは、直前の即死の音が倒れる音を兼ねる（音を持つ状態異常が原因なら鳴らさない）
         if (!this._statusSeOf(event.statusId)) this.game.audio.playSe("faint");
@@ -945,6 +958,13 @@
       // 状態異常に掛かった瞬間。音は data/statuses.js の se（無ければ無音）
       case "status":
         this._playStatusSe(event.statusId);
+        // 即死（デス・デスラ・死の踊り・死神の鎌）は、掛かった瞬間に HP が 0 になる。HP バーもここで 0 へ（v1.9.0）
+        var statusDef = event.target && this.game.data.getStatus ? this.game.data.getStatus(event.statusId) : null;
+        if (statusDef && statusDef.instantKill) {
+          var lostHp = this.animator.getHp(event.target);
+          this.animator.revealTo(event.target, 0);
+          wait = Math.max(wait, this.animator.drainTime(lostHp));
+        }
         break;
       // ターン終了時の毒ダメージ。攻撃のダメージと同じく、見せた瞬間にHPバーを減らす
       case "statusDamage":
@@ -953,10 +973,10 @@
         this._playStatusSe(event.statusId);
         wait = Math.max(wait, this.animator.drainTime(event.amount));
         break;
-      // 裂傷（v1.8.0）。毒と同じ見せ方
+      // 裂傷・水底の抱擁（v1.8.0）。バーの減り方は毒と同じで、数字の絵だけ別（1.9.0）
       case "slipDamage":
         this.animator.revealTo(event.target, event.currentHp);
-        this._applyStyle("statusDamage", event.target, String(event.amount));
+        this._applyStyle(event.absorbed ? "absorbed" : "bleed", event.target, String(event.amount));
         this.game.audio.playSe("hit");
         wait = Math.max(wait, this.animator.drainTime(event.amount));
         break;
@@ -1105,6 +1125,8 @@
     var text = null;
     var kind = null;
     if (event.type === "modifier") {
+      // 特性の札がまとめて知らせるもの（恨み抱き：攻・防・速低下）は、能力ごとの札を出さない
+      if (event.noPopup) return;
       kind = event.raised ? "buff" : "debuff";
       // 技に札の言葉が書いてあればそれ（立ち塞がる）。
       // 無ければ変わる能力ごとに1枚ずつ（「攻撃力上昇」に「防御力上昇」が重なる。v1.0.0・作者の指定）
@@ -1130,8 +1152,10 @@
       // かばう（v1.8.0）。札の持ち主はかばう本人
       text = t.popupGuard; kind = "buff";
     } else if (event.type === "reflect") {
-      // はね返した（反射。v1.8.0）。札の持ち主は返した側
-      text = t.popupReflect; kind = "buff";
+      // はね返した（反射。v1.8.0）。札の持ち主は返した側。
+      // 「出どころ：何を返したか」（1.9.0。リフレクト：共鳴技反射／リバーサル：通攻・斬撃反射）。特性は特性の色、技で張った壁は強化の色
+      text = this._popupAbilityText(event) || t.popupReflect;
+      kind = (event.sourceKind && event.sourceKind !== "buff") ? event.sourceKind : "buff";
     } else if (event.type === "ability" || event.type === "undying" || event.type === "endure" || event.type === "partyFirstStrike" ||
                event.type === "tailwind" || event.type === "wardGiven" || event.type === "abilityPopup" || event.type === "growStat" ||
                ((event.type === "regen" || event.type === "drain" || event.type === "ppRegen") && event.abilityName)) {
@@ -1258,10 +1282,14 @@
   };
 
   /**
-   * 札を描く（v1.0.0 で作り直した。作者の指定）。
-   *   出る … 画面の右端から slideIn ミリ秒で、定位置へ素早く滑り込む（終わりぎわに減速）
-   *   並び … 同じ高さで横に並べ、後から出た札が前の札の右 overlap（1/3）に重なって上に乗る。
-   *          並び全体を真ん中に寄せるので、札が増えるほど前の札は左へ滑ってずれる
+   * 札を描く（1.9.0 で並びを作り直した。作者の指定「最大5つ・言葉の幅に依存」「1行のまま少し重ねる」）。
+   *   幅 … 札ごとに、持ち主の名前と言葉の幅に合わせる（_popupWidth）
+   *   並び … 出た順に左から右へ1行に並べ、並び全体を画面の真ん中に寄せる（作者 12-09「真ん中から出てこない」）。
+   *          全部が収まるうちは重ねない（3枚まではたいてい収まる）。
+   *          収まらなくなったら、新しい2枚は全文が読めるように右側に置き、それより古い札は左の残りに重ねて詰める
+   *          （4枚目が来ると1・2枚目が重なり、5枚目が来ると1・2・3枚目が重なる。新しい札ほど上に乗る）
+   *   出る … 画面の右端から slideIn ミリ秒で、定位置へ素早く滑り込む（終わりぎわに減速）。
+   *          札が増えて並びが変わったら、今の位置から新しい位置へ滑って移る
    *   消える … _dismissEffectPopups で消す印（dismissAt）が付いたら、fadeOut ミリ秒で薄れて消える
    */
   BattleScene.prototype._renderEffectPopups = function (ctx, canvasWidth) {
@@ -1291,62 +1319,133 @@
     for (var s = 0; s < alive.length; s++) {
       if (now - alive[s].start >= 0) shown.push(alive[s]);
     }
-    // 並び：同じ高さで横に並べ、幅の overlap ぶん前の札に重ねる。全体を真ん中に寄せるので、増えるほど左へずれる
-    var step = P.w * (1 - (P.overlap === undefined ? 1 / 3 : P.overlap));
-    // 札の幅を広げた（v1.8.0 で 270 → 360）ので、3枚では画面を越える。越えるぶんだけ重ねを深くする
-    if (shown.length > 1) {
-      var room = canvasWidth - 2 * (P.margin || 0) - P.w;
-      step = Math.min(step, room / (shown.length - 1));
-    }
-    var groupW = P.w + Math.max(0, shown.length - 1) * step;
-    var startX = (canvasWidth - groupW) / 2;
+    var widths = [];
+    for (var w = 0; w < shown.length; w++) widths.push(this._popupWidth(ctx, shown[w]));
+    var xs = this._popupLayoutX(widths, canvasWidth);
 
+    // 古い札から描くので、新しい札ほど上に乗る
     for (var k = 0; k < shown.length; k++) {
       var p = shown[k];
-      var targetX = startX + k * step;
-      // 出たばかりの札は右端から。並びが変わったら（札が増えて左へ寄る）、今の位置から滑って移る
+      var targetX = xs[k];
+      // 出たばかりの札は右端から。並びが変わったら（札が増えて左へ寄る・重なる）、今の位置から滑って移る
       if (p.toX === undefined) {
         p.fromX = canvasWidth; p.toX = targetX; p.moveStart = p.start;
       } else if (p.toX !== targetX) {
         p.fromX = this._popupX(p, now, slideIn); p.toX = targetX; p.moveStart = now;
       }
-      var x = this._popupX(p, now, slideIn);
-      // 消す合図のあとも、薄れ始める時刻（dismissAt）まではそのまま出す
-      var alpha = p.dismissAt ? Math.min(1, Math.max(0, 1 - (now - p.dismissAt) / fadeOut)) : 1;
-      var y = P.y;
-      var color = colors[p.kind] || t.cursorColor || "#ffd75e";
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = P.background || "rgba(10,15,28,0.88)";
-      ctx.fillRect(x, y, P.w, P.h);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x + 0.5, y + 0.5, P.w - 1, P.h - 1);
-      // 左端の色帯で種類（強化・弱体・特性・加護）を見分ける
-      ctx.fillRect(x, y, P.barWidth || 5, P.h);
-      ctx.restore();
-
-      var baseY = y + P.h / 2 + 5;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      if (p.owner) {
-        this.panel.drawText(p.owner, x + (P.barWidth || 5) + 8, baseY,
-          { font: t.smallFont, color: t.subTextColor });
-      }
-      // 札の言葉は、次の札に隠れない左の2/3に収める（textX … 札の左端から言葉の真ん中まで）。
-      // 持ち主の名前が長い（「敵のユラツボミ」）ときは、名前に重ならないところまで右へ逃がす
-      var textX = P.textX || 118;
-      if (p.owner) {
-        ctx.font = t.smallFont;
-        var ownerRight = (P.barWidth || 5) + 8 + ctx.measureText(p.owner).width;
-        ctx.font = P.font || t.font;
-        textX = Math.max(textX, ownerRight + 8 + ctx.measureText(p.text).width / 2);
-      }
-      this.panel.drawText(p.text, x + textX, baseY,
-        { align: "center", font: P.font || t.font, color: color });
-      ctx.restore();
+      this._drawEffectPopup(ctx, p, this._popupX(p, now, slideIn), P.y, widths[k],
+        colors[p.kind] || t.cursorColor || "#ffd75e",
+        p.dismissAt ? Math.min(1, Math.max(0, 1 - (now - p.dismissAt) / fadeOut)) : 1);
     }
+  };
+
+  /**
+   * 札の並び（左端の x を古い順に返す）。1.9.0 作者の指定。
+   *   全部が1行に収まれば、間を gap あけて並べる。
+   *   収まらなければ、新しい keepFull 枚（2枚）を全文が読めるように右端に寄せ、
+   *   それより古い札を左の残り（画面の左の margin から、全文の札の手前まで）に、同じ間隔で重ねて並べる。
+   *   残りが狭いときも、古い札どうしは peekMin ずつはずらす（はみ出すぶんは全文の札の下に隠れる）
+   */
+  BattleScene.prototype._popupLayoutX = function (widths, canvasWidth) {
+    var P = this.layout.effectPopup;
+    var margin = P.margin || 0;
+    var gap = P.gap === undefined ? 4 : P.gap;
+    var n = widths.length;
+    var xs = [];
+    if (n === 0) return xs;
+    var right = canvasWidth - margin;
+
+    function packRight(from, to, edge) {
+      // from〜to-1 番の札を、右の端 edge に寄せて重ねずに並べる。いちばん左の x を返す
+      var x = edge;
+      for (var i = to - 1; i >= from; i--) {
+        x -= widths[i];
+        xs[i] = x;
+        x -= gap;
+      }
+      return xs[from];
+    }
+
+    // 並び全体を画面の真ん中へずらす（重ねるときは左右の margin いっぱいに広がるので、ずれは 0）
+    function center() {
+      var left = Infinity, rightEdge = -Infinity;
+      for (var c = 0; c < n; c++) { left = Math.min(left, xs[c]); rightEdge = Math.max(rightEdge, xs[c] + widths[c]); }
+      var shift = Math.round((canvasWidth - left - rightEdge) / 2);
+      for (var d = 0; d < n; d++) xs[d] += shift;
+      return xs;
+    }
+
+    if (packRight(0, n, right) >= margin) return center();
+
+    var keep = Math.min(n, P.keepFull || 2);
+    var fullLeft = packRight(n - keep, n, right);
+    var older = n - keep;
+    if (older === 0) return center();
+    var edge = fullLeft - gap;                 // 古い札を置ける右の端
+    var last = older - 1;
+    var peekMin = P.peekMin || 40;
+    if (older === 1) {
+      xs[0] = Math.max(margin, edge - widths[0]);
+      return center();
+    }
+    // いちばん新しい古い札（last）は、できれば全文の札の手前にちょうど収める。古い札は左から同じ間隔
+    var lastX = Math.max(margin + last * peekMin, edge - widths[last]);
+    var step = (lastX - margin) / last;
+    for (var j = 0; j < older; j++) xs[j] = Math.round(margin + j * step);
+    return center();
+  };
+
+  /**
+   * 札1枚の幅。左の色帯＋余白＋持ち主の名前（小さい字）＋間＋言葉＋右の余白（1.9.0）。
+   * 言葉の幅は札ごとに違うので、毎回測る（測った値は札に持たせて使い回す）
+   */
+  BattleScene.prototype._popupWidth = function (ctx, p) {
+    if (p.width) return p.width;
+    var P = this.layout.effectPopup;
+    var t = this.theme;
+    var padL = P.padLeft === undefined ? 8 : P.padLeft;
+    var padR = P.padRight === undefined ? 10 : P.padRight;
+    var ownerGap = P.ownerGap === undefined ? 8 : P.ownerGap;
+    ctx.save();
+    var ownerW = 0;
+    if (p.owner) {
+      ctx.font = t.smallFont;
+      ownerW = ctx.measureText(p.owner).width + ownerGap;
+    }
+    ctx.font = P.font || t.font;
+    var textW = ctx.measureText(p.text).width;
+    ctx.restore();
+    p.ownerWidth = ownerW;
+    p.width = Math.ceil((P.barWidth || 5) + padL + ownerW + textW + padR);
+    return p.width;
+  };
+
+  /** 札1枚を描く。枠・左の色帯・持ち主の名前（小さい字）・言葉 */
+  BattleScene.prototype._drawEffectPopup = function (ctx, p, x, y, w, color, alpha) {
+    var P = this.layout.effectPopup;
+    var t = this.theme;
+    var bar = P.barWidth || 5;
+    var padL = P.padLeft === undefined ? 8 : P.padLeft;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = P.background || "rgba(10,15,28,0.88)";
+    ctx.fillRect(x, y, w, P.h);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, P.h - 1);
+    // 左端の色帯で種類（強化・弱体・特性・加護）を見分ける
+    ctx.fillRect(x, y, bar, P.h);
+    ctx.restore();
+
+    var baseY = y + P.h / 2 + 5;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    if (p.owner) {
+      this.panel.drawText(p.owner, x + bar + padL, baseY, { font: t.smallFont, color: t.subTextColor });
+    }
+    this.panel.drawText(p.text, x + bar + padL + (p.ownerWidth || 0), baseY, { font: P.font || t.font, color: color });
+    ctx.restore();
   };
 
   /** 札の今の横位置。fromX から toX へ slideIn ミリ秒で滑る（終わりぎわに減速） */
@@ -1952,7 +2051,7 @@
       var pos = this._monsterScreenPos(monster);
       if (pos) {
         this.floatingText.spawn(pos.x, pos.y, text,
-          { color: style.color, font: style.font });
+          { color: style.color, font: style.font, kind: styleId, backdropColor: style.backdropColor });
       }
     }
 
@@ -2288,7 +2387,8 @@
 
   /** カーソルが乗っている盤面の者（敵・味方のどちらでも。乗っていなければ null） */
   BattleScene.prototype._hoveredFieldMember = function (input) {
-    var enemies = this.system.getFieldEnemies();
+    // 画面の並び（倒れた敵の枠も入る。1.9.0）で位置を合わせる
+    var enemies = this._viewEnemies();
     var e = this._hoveredMember(input, "enemy", enemies.length, enemies);
     if (e >= 0) return enemies[e];
     var allies = this.system.getFieldSlots();
@@ -2788,8 +2888,9 @@
    * 生きている者だけにすると、絵の位置と番号がずれてしまう
    */
   BattleScene.prototype._targetCandidates = function () {
+    // 敵も枠ごと（倒れた敵の枠も並ぶ。1.9.0）。倒れた相手は _canTarget で選べない
     return (this.targetSide === "enemy")
-      ? this.system.getFieldEnemies()
+      ? this._enemySlotView()
       : this.system.getFieldSlots();
   };
 
@@ -2910,7 +3011,7 @@
     // 計算前の並びを控えておく（倒れた相手も演出中はその場に残すため）。
     // 味方は枠を写す。交代を見せた瞬間に、この写しの中身を入れ替える（_showSwap）
     this.snapshotAllies = this.system.getFieldSlots().slice();
-    this.snapshotEnemies = this.system.getFieldEnemies();
+    this.snapshotEnemies = this._enemySlotView().slice();
 
     // 計算前のHPも控えておく。計算はここで一気に終わるので、
     // これが無いと攻撃を見せる前にHPバーが減ってしまう
@@ -3052,6 +3153,12 @@
     events.push({ type: "custom", text: fill(this.texts.itemUsed,
       { actor: step.actor.getName(), item: action.itemName }) });
 
+    // 亡者の魂で踏みとどまっている者（HP0）には効かない。道具は減らない（1.9.0）
+    if (target._undying) {
+      events.push({ type: "custom", text: this.texts.itemNoEffect });
+      return;
+    }
+
     var result = this.itemUsage.use(action.itemId, target, this.game.inventory);
     if (!result.success) {
       // 選んだあと、使う番までに相手が倒された（道具は減らない）
@@ -3083,6 +3190,7 @@
     if (result.effectType === "healPp") {
       event.ppTarget = target;
       event.ppValue = target.currentPp;
+      event.amount = result.amount;   // 「PP +20」の数字
     }
     // 状態異常を治す道具は、この文を見せた瞬間に印を消す（治ったあとの中身をまるごと渡す）
     if (result.effectType === "cureStatus" && target.getStatusDefs) {
@@ -3190,8 +3298,10 @@
   BattleScene.prototype._resolveScoutAction = function (step, events) {
     var action = step.action;
     var texts = (this.game.data.messages || {}).scout || {};
-    var target = this.system.getFieldEnemies()[action.targetIndex]
-              || this.system.getFieldEnemies()[0];
+    // 選んだ個体そのものを優先する（番号は画面の枠の番号で、倒れた敵の枠が混ざる。1.9.0）
+    var field = this.system.getFieldEnemies();
+    var target = (action.target && field.indexOf(action.target) >= 0) ? action.target
+              : (field[action.targetIndex] || field[0]);
     if (!target) return;
 
     var party = this.allySource;
@@ -3482,7 +3592,31 @@
     return this.viewAllies || this.system.getFieldSlots();
   };
   BattleScene.prototype._viewEnemies = function () {
-    return this.viewEnemies || this.system.getFieldEnemies();
+    return this.viewEnemies || this._enemySlotView();
+  };
+
+  /**
+   * 敵の枠の並び（1.9.0 作者「戦闘で敵のモンスターが倒れたときに枠が消えないように」）。
+   * 倒れた敵も、その枠に名前とHP0のバーを残す（味方の倒れた枠と同じ。絵は倒れる動きのあと消える）。
+   *   ・後ろに控えている敵が出てくるときは、倒れた敵の枠に入る
+   *   ・仲間になった・逃げた敵（盤面から外れた者）は、今までどおり枠ごと消える
+   *   ・倒れた敵が起き上がれば（リザレクション）、同じ枠に戻る
+   * 戦いの計算（BattleSystem.getFieldEnemies）は変えない。画面の並びだけ
+   */
+  BattleScene.prototype._enemySlotView = function () {
+    var field = this.system.getFieldEnemies();
+    var slots = this._enemySlots || [];
+    var waiting = field.filter(function (m) { return slots.indexOf(m) < 0; });
+    var next = [];
+    for (var i = 0; i < slots.length; i++) {
+      var occ = slots[i];
+      if (field.indexOf(occ) >= 0) next.push(occ);
+      else if (waiting.length) next.push(waiting.shift());
+      else if (occ.isFainted() && !occ._removed && this._fled.indexOf(occ) < 0) next.push(occ);
+    }
+    next = next.concat(waiting);
+    this._enemySlots = next;
+    return next;
   };
 
   /**
@@ -3602,7 +3736,8 @@
 
     var origin = this.panel.innerOrigin(rect);
     // 倒れて枠に残っている仲間は、名前を薄くして「いま戦えない」と分かるようにする
-    var fallen = (side === "ally") && shownHp <= 0 && monster.isFainted();
+    // 敵も同じ（1.9.0 から倒れた敵も枠に残る）
+    var fallen = shownHp <= 0 && monster.isFainted();
     this.panel.drawText(monster.getName(), origin.x, origin.y + 10,
       { font: this._nameFont(monster), color: fallen ? t.hintColor : undefined });
 
@@ -4170,7 +4305,7 @@
       var desc = [];
       var effects = mods[i].effects || [];
       for (var e = 0; e < effects.length; e++) {
-        var text = NS.EffectSystem.describeEffect(effects[e], data);
+        var text = NS.EffectSystem.describeEffect(effects[e], data, { multiply: true });
         if (text) desc.push(text);
       }
       lines.push({

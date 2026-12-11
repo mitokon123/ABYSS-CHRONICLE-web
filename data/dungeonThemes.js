@@ -402,6 +402,52 @@
           minDriftX: 0, maxDriftX: 0
         }
       }
+    },
+
+    /**
+     * 沈んだ水路（涵養の穴の2区画目。1.9.0）。見た目は私の案（作者の見ての返事待ち）。
+     * 積んだ石の壁と、半ば水に沈んだ石の床。床を水の溝が横切り、壁の下の縁には苔。
+     * 鍾乳洞（drip）より暗く、青緑寄り。戦いでは水の粒がゆっくり横へ流れる
+     */
+    waterway: {
+      name: "沈んだ石の水路",
+      background: "#020807",
+      tiles: {
+        wall:   "#2c4a48",
+        floor:  "#091614",
+        stairs: "#16383a"
+      },
+      stairsMark: { color: "#7fe0c8" },
+      tilePatterns: {
+        wall: [
+          { type: "speckle", colors: ["#36585a", "#223c3a"], count: 5, size: 2 },
+          { type: "bricks", height: 8, width: 16, color: "#152a28", light: "#3c6260" },     // 積んだ石
+          { type: "edge", side: "bottom", color: "#2e5a3a", tipColor: "#5fa070", width: 4 }  // 苔
+        ],
+        floor: [
+          { type: "speckle", colors: ["#0e1e1c", "#050d0c"], count: 6, size: 2 },
+          { type: "channel", chance: 0.22, width: 6, color: "#12404a", edge: "#04100f", shine: "#5cc4c8" }  // 水の溝
+        ]
+      },
+      decorations: {
+        count: { min: 10, max: 16 },
+        table: [
+          { sprite: "decoPuddle", weight: 0.8 },
+          { sprite: "decoMoss",   weight: 0.6 },
+          { sprite: "decoPebble", weight: 0.5 }
+        ]
+      },
+      // 戦闘の背景：暗い青緑。水の粒がゆっくり横へ流れる
+      battle: {
+        gradientTop: "#0c2a2a",
+        gradientBottom: "#020807",
+        groundY: 346, groundColor: "#051412", edgeColor: "#2f7a70",
+        particles: {
+          count: 26, color: "#8ee4d4", minSize: 1, maxSize: 2,
+          minSpeed: -3, maxSpeed: 3, minAlpha: 0.08, maxAlpha: 0.36,
+          minDriftX: 6, maxDriftX: 16
+        }
+      }
     }
   };
 })(window.MyGame);

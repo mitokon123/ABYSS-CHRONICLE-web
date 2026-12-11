@@ -161,6 +161,75 @@
     return result;
   };
 
+  /**
+   * 装備を替えたときの、その仲間の耐性（属性・状態異常）の変わり方（1.9.0 作者「耐性の上がる量が見れるように」）。
+   * 装備を一時的に差し替えて計算し、必ず元へ戻す。上限で止まるぶんも、実際の値の差で出す。
+   * 1つの種類（属性 or 状態異常）で3つ以上が同じだけ変わり、それ以外より多いときは、そこを1つにまとめる：
+   *   全部同じなら「全属性」。違うものがあれば、違うもの（変わらないものも ±0 で）を先に1つずつ出し、残りを「ほかの属性」（others）。
+   *   上限（10）で止まる耐性や、外す装備の耐性があると、同じだけ変わらないものが出るため。
+   *
+   * @param {object} monster
+   * @param {string[]} equipment 着け替えたあとの装備id
+   * @param {object} gameData
+   * @returns {Array<{kind:string, id:string|null, name:string, icon:string|null, before:number|null, after:number|null, delta:number, all:boolean, others:boolean}>}
+   *   変わるものだけ。all / others のときは before/after は null（値は1つずつ違うので、差だけ）
+   */
+  EffectSystem.resistChanges = function (monster, equipment, gameData) {
+    if (!monster || !monster.getResistance || !monster.getStatusResist) return [];
+    var party = (gameData.messages || {}).party || {};
+    var elements = gameData.elements || {};
+    var statuses = gameData.statuses || {};
+    var elementIds = Object.keys(elements).filter(function (id) { return id !== "none"; });
+    elementIds.sort(function (a, b) { return (elements[a].order || 0) - (elements[b].order || 0); });
+    var statusIds = Object.keys(statuses);
+
+    function read() {
+      return {
+        element: elementIds.map(function (id) { return monster.getResistance(id) || 0; }),
+        status: statusIds.map(function (id) { return monster.getStatusResist(id) || 0; })
+      };
+    }
+    var before = read();
+    var original = monster.equipment;
+    var after;
+    monster.equipment = equipment;
+    try { after = read(); } finally { monster.equipment = original; }
+
+    var result = [];
+    var kinds = [
+      { kind: "element", ids: elementIds, defs: elements, allName: party.allElements || "全属性",
+        othersName: party.otherElements || "ほかの属性" },
+      { kind: "status", ids: statusIds, defs: statuses, allName: party.allStatuses || "全状態異常",
+        othersName: party.otherStatuses || "ほかの状態異常" }
+    ];
+    for (var k = 0; k < kinds.length; k++) {
+      var K = kinds[k];
+      var all = [];
+      for (var i = 0; i < K.ids.length; i++) {
+        var b = before[K.kind][i], a = after[K.kind][i];
+        var def = K.defs[K.ids[i]] || {};
+        all.push({ kind: K.kind, id: K.ids[i], name: def.name || K.ids[i], icon: def.icon || null,
+                   before: b, after: a, delta: a - b, all: false, others: false });
+      }
+      var changed = all.filter(function (r) { return r.delta !== 0; });
+      // いちばん多い変わり方（同じ数なら先に出たほう。変わらないものは数えない）
+      var counts = {}, top = null;
+      changed.forEach(function (r) {
+        counts[r.delta] = (counts[r.delta] || 0) + 1;
+        if (top === null || counts[r.delta] > counts[top]) top = r.delta;
+      });
+      var rest = all.filter(function (r) { return r.delta !== top; });
+      if (top !== null && counts[top] >= 3 && rest.length < counts[top]) {
+        result = result.concat(rest);
+        result.push({ kind: K.kind, id: null, name: rest.length ? K.othersName : K.allName, icon: null,
+                      before: null, after: null, delta: top, all: !rest.length, others: !!rest.length });
+      } else {
+        result = result.concat(changed);
+      }
+    }
+    return result;
+  };
+
   /** その装備の枠id。書いていない装備はアクセサリー扱い */
   EffectSystem.slotOf = function (item) {
     return (item && item.equip && item.equip.slot) || "accessory";
@@ -213,19 +282,56 @@
   };
 
   /**
+   * 技で掛かった強化・弱体のうち、ダメージを増やす側（与える ×1.15・受ける ×1.2 など）は、共鳴とブレスには効かない
+   * （1.9.0 作者 2026-12-07。鼓舞の舞・ハウリング・ロックスパイク・大地崩落・ロックバースト・テラバースト）。
+   * 減らす側（立ち塞がる・堅守の陣）と、特性・装備・加護・状態異常（呪い）の倍率は今までどおりどの技にも効く
+   */
+  var UNBOOSTED_KINDS = ["resonance", "breath"];
+  function boostFromModifierSkipped(monster, effect, skill) {
+    if (!skill || UNBOOSTED_KINDS.indexOf(skill.kind) < 0 || !(effect.value > 1)) return false;
+    var mods = monster.modifiers || [];
+    for (var i = 0; i < mods.length; i++) {
+      if ((mods[i].effects || []).indexOf(effect) >= 0) return true;
+    }
+    return false;
+  }
+
+  /** その効果が、技で掛かった強化・弱体（modifiers）か、敵として出ているあいだの補正（encounterEffects）から来たか */
+  function fromBattleOnly(monster, effect) {
+    var mods = monster.modifiers || [];
+    for (var i = 0; i < mods.length; i++) {
+      if ((mods[i].effects || []).indexOf(effect) >= 0) return true;
+    }
+    return (monster.encounterEffects || []).indexOf(effect) >= 0;
+  }
+
+  /**
    * 自分が与えるダメージに掛かる倍率。
    * skillKind を書いた効果は、その種類の技を使ったときだけ効く（特性「剣豪」の斬撃。通常攻撃は種類を持たないので入らない）
+   *
+   * 1.9.0（2026-12-09 作者の指定）：特性・装備・加護の倍率は**足し算**でまとめる（×1.2 と ×1.15 → 1 + 0.2 + 0.15 = ×1.35。
+   * ×0.9 は −0.1）。extraBonus は呼ぶ側が足す同じ組のぶん（相手のHPで上がる 狩人の牙飾り・万全狩り。BattleSystem._targetHpBonus）。
+   * 技の強化（鼓舞の舞・ハウリング）と、敵として出ているあいだの補正は、今までどおりそのあとに掛け算
    */
-  EffectSystem.prototype.getDamageDealtMultiplier = function (monster, elementId, skill) {
+  EffectSystem.prototype.getDamageDealtMultiplier = function (monster, elementId, skill, extraBonus) {
     var self = this;
-    return this._multiply(monster, function (effect) {
-      if (effect.type !== "damageDealt") return null;
-      if (effect.element && effect.element !== elementId) return null;
-      if (effect.skillKind && (!skill || skill.kind !== effect.skillKind)) return null;
-      if (!self._matchCondition(monster, effect.condition)) return null;
-      return effect.value;
-    });
+    var bonus = numberOrZero(extraBonus), product = 1;
+    var effects = this.collectEffects(monster);
+    for (var i = 0; i < effects.length; i++) {
+      var effect = effects[i];
+      if (effect.type !== "damageDealt") continue;
+      if (effect.element && effect.element !== elementId) continue;
+      if (effect.skillKind && (!skill || skill.kind !== effect.skillKind)) continue;
+      if (boostFromModifierSkipped(monster, effect, skill)) continue;
+      if (!self._matchCondition(monster, effect.condition)) continue;
+      if (typeof effect.value !== "number") continue;
+      if (fromBattleOnly(monster, effect)) product *= effect.value;
+      else bonus += effect.value - 1;
+    }
+    return Math.max(0, 1 + bonus) * product;
   };
+
+  function numberOrZero(v) { return (typeof v === "number" && isFinite(v)) ? v : 0; }
 
   /**
    * 耐性そのものへの加算（何も無ければ 0）。
@@ -259,6 +365,8 @@
 
       // "all" は、その種類すべて（status: "all" … 全状態異常。属性には効かない。芽吹きの加護）
       var key = wantStatus ? effect.status : effect.element;
+      // 弱体への耐性（id "debuff"。1.9.0 鉄の意志）には、全状態異常（"all"）の耐性は入れない
+      if (id === "debuff" && key === "all") return null;
       if (key && key !== "all" && key !== id) return null;
 
       if (!self._matchCondition(monster, effect.condition)) return null;
@@ -318,6 +426,19 @@
   };
 
   /**
+   * クリティカル率への足し算（何も無ければ 0）。{ type:"criticalBonus", value:0.05 }（1.9.0 見切り）。
+   * 共通の率・技と種族の criticalBonus に足す（BattleSystem._criticalChance）。クリティカルの出ない技には効かない
+   */
+  EffectSystem.prototype.getCriticalBonus = function (monster) {
+    var effects = this.collectEffects(monster);
+    var total = 0;
+    for (var i = 0; i < effects.length; i++) {
+      if (effects[i] && effects[i].type === "criticalBonus" && this._matchCondition(monster, effects[i].condition)) total += effects[i].value || 0;
+    }
+    return total;
+  };
+
+  /**
    * 攻撃のほかのダメージ（毒・反動・罠）に掛かる倍率（何も無ければ 1）。
    * damageTaken のうち allDamage: true のものだけを見る。ふつうの軽減（厚い皮膚など）は攻撃にしか効かない
    */
@@ -337,12 +458,15 @@
     });
   };
 
-  /** 自分が受けるダメージに掛かる倍率 */
-  EffectSystem.prototype.getDamageTakenMultiplier = function (monster, elementId) {
+  /** 自分が受けるダメージに掛かる倍率（skill は受ける技。共鳴とブレスなら、技の弱体で増えるぶんは掛けない）。
+   * exceptAllDamage を true にすると、特性「カチカチ」（allDamage）のぶんを除く（0.3 倍の下限に含めないため。1.9.0） */
+  EffectSystem.prototype.getDamageTakenMultiplier = function (monster, elementId, skill, exceptAllDamage) {
     var self = this;
     return this._multiply(monster, function (effect) {
       if (effect.type !== "damageTaken") return null;
+      if (exceptAllDamage && effect.allDamage) return null;
       if (effect.element && effect.element !== elementId) return null;
+      if (boostFromModifierSkipped(monster, effect, skill)) return null;
       if (!self._matchCondition(monster, effect.condition)) return null;
       return effect.value;
     });
@@ -382,7 +506,7 @@
    * 条件つき（condition）のものは組にしない（いまは技に無い）。組にしないものは null
    */
   function statGroupOf(effect) {
-    if (!effect || effect.condition || !(effect.value > 0) || effect.value === 1) return null;
+    if (!effect || effect.condition || effect.stackAlways || !(effect.value > 0) || effect.value === 1) return null;
     var dir = effect.value > 1 ? "up" : "down";
     if (effect.type === "statMultiplier") return "stat:" + effect.stat + ":" + dir;
     if (effect.type === "accuracyMultiplier") return "accuracy:" + dir;
@@ -426,10 +550,14 @@
    * 文章の組み立てはここ1か所にまとめてある。
    *
    * @param {object} effect 効果1件
+   * 与えるダメージは「+20%」（1.9.0。特性・装備・加護・絆の報酬は足し算でまとめるため）。
+   * 技の強化（鼓舞の舞・ハウリング）は掛け算のままなので、呼ぶ側が multiply: true を渡して「×1.15」と出す。
+   *
    * @param {MyGame.GameData} gameData 属性名やラベルを引くために使う
+   * @param {{multiply:boolean}} [options] 技で掛かる強化・弱体の効果なら multiply: true
    * @returns {string} 表せない種類なら空文字
    */
-  EffectSystem.describeEffect = function (effect, gameData) {
+  EffectSystem.describeEffect = function (effect, gameData, options) {
     if (!effect) return "";
 
     var party = ((gameData.messages || {}).party) || {};
@@ -452,13 +580,16 @@
       // 属性を書いたものだけ「火の与ダメージ」。書いていなければ全部に効くので、属性は付けない。
       // 技の種類を書いたものは「斬撃の与ダメージ」
       var skillKind = effect.skillKind ? ((gameData.categories || {}).skillKind || {})[effect.skillKind] : null;
-      text = (element ? element.name + "の" : "") + (skillKind ? skillKind.name + "の" : "") + kind + " ×" + effect.value;
+      text = (element ? element.name + "の" : "") + (skillKind ? skillKind.name + "の" : "") + kind + " " +
+        ((effect.type === "damageDealt" && !(options && options.multiply)) ? bonusPercent(effect.value) : "×" + effect.value);
     } else if (effect.type === "resistBonus") {
       // 属性の耐性（炎よけの札）と、状態異常の耐性（毒よけの護符）の両方。
       // ここが無かったころは、工房や仲間画面の効果欄に**空の行**が出ていた
       var target;
       if (effect.status === "all") {
         target = party.allStatuses || "全状態異常";
+      } else if (effect.status === "debuff") {
+        target = party.debuffResistName || "弱体";
       } else if (effect.element === "all") {
         target = party.allElements || "全";
       } else if (effect.status) {
@@ -476,12 +607,16 @@
         ? fillText(party.effectRegenMax, { percent: percentOf(effect.value), max: effect.max })
         : fillText(party.effectRegen || "HP{percent}%", { percent: percentOf(effect.value) });
     } else if (effect.type === "ppRegen") {
-      text = fillText(party.effectPpRegen || "毎ターン PP{value}回復", { value: effect.value || 0 });
+      text = effect.ratio
+        ? fillText(effect.max ? (party.effectPpRegenRatio || "毎ターン PP{percent}%回復（上限{max}）")
+                              : (effect.min ? (party.effectPpRegenMin || "毎ターン PP{percent}%回復（最低{min}）") : "毎ターン PP{percent}%回復"),
+                   { percent: percentOf(effect.ratio), max: effect.max || "-", min: effect.min || 0 })
+        : fillText(party.effectPpRegen || "毎ターン PP{value}回復", { value: effect.value || 0 });
     } else if (effect.type === "damageByTargetHp") {
-      // 「相手HP100%以上 ×1.2・75%以上 ×1.1・50%以下 ×0.9」のように並べる
+      // 「相手HP100%以上 +20%・75%以上 +10%・50%以下 -10%」のように並べる
       text = (party.effectByTargetHp || "") + (effect.tiers || []).map(function (tier) {
         var pct = Math.round(((tier.atLeast !== undefined) ? tier.atLeast : tier.atMost) * 100);
-        return pct + "%" + ((tier.atLeast !== undefined) ? "以上" : "以下") + " ×" + tier.value;
+        return pct + "%" + ((tier.atLeast !== undefined) ? "以上" : "以下") + " " + bonusPercent(tier.value);
       }).join("・");
     } else if (effect.type === "onHitStatus") {
       var hitDef = (gameData.statuses || {})[effect.status];
@@ -499,7 +634,7 @@
       var counterMod = ((effect.modifier || {}).effects || [])[0];
       text = fillText(party.effectCounterModifier || "被弾時 {percent}%で相手の{what}",
         { percent: percentOf(effect.chance === undefined ? 1 : effect.chance),
-          what: counterMod ? EffectSystem.describeEffect(counterMod, gameData) : "" });
+          what: counterMod ? EffectSystem.describeEffect(counterMod, gameData, { multiply: true }) : "" });
     } else if (effect.type === "regenOverTime") {
       text = fillText(party.effectRegenOverTime || "毎ターン HP{min}〜{max}%回復",
         { min: percentOf(effect.min), max: percentOf(effect.max || effect.min) });
@@ -524,8 +659,14 @@
       text = (party.healReceivedLabel || "受ける回復") + " ×" + effect.value;
     } else if (effect.type === "evasionBonus") {
       text = (party.evasionLabel || "回避率") + " +" + percentOf(effect.value) + "%";
+    } else if (effect.type === "criticalBonus") {
+      text = (party.criticalLabel || "クリティカル率") + " +" + percentOf(effect.value) + "%";
     } else if (effect.type === "slipDamage") {
-      text = fillText(party.effectSlipDamage || "毎ターン {min}〜{max} のダメージ", { min: effect.min, max: effect.max || effect.min });
+      if (typeof effect.ratio === "number") {
+        text = fillText(party.effectSlipRatio || "毎ターン 最大HPの{percent}%のダメージ", { percent: percentOf(effect.ratio) });
+      } else {
+        text = fillText(party.effectSlipDamage || "毎ターン {min}〜{max} のダメージ", { min: effect.min, max: effect.max || effect.min });
+      }
     }
 
     if (text && effect.condition) text += describeCondition(effect.condition);
@@ -535,6 +676,12 @@
   /** 0.06 → 6（割合を%の整数に） */
   function percentOf(value) {
     return Math.round((value || 0) * 100);
+  }
+
+  /** 倍率を足す割合の書き方に（1.2 → "+20%"・0.9 → "-10%"） */
+  function bonusPercent(value) {
+    var p = percentOf(value) - 100;
+    return (p >= 0 ? "+" : "") + p + "%";
   }
 
   /** 文言の {key} を埋める。文言が無ければ空文字 */

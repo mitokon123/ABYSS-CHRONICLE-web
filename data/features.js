@@ -73,6 +73,9 @@
       effect: { type: "heal", hpRatio: 1.0, ppRatio: 1.0, cureStatus: true }
     },
 
+    // 罠は v1.9.0 で置かなくなった（作者の指定 2026-12-07「必要がない・割合ダメージが痛い・ストレス」）。
+    // data/dungeon.js と data/dungeons.js の features に trap を書かなければ置かれない。
+    // 定義を残しているのは、罠のある階で中断したセーブを開いたときに踏めるようにするため
     trap: {
       id: "trap",
       name: "罠",

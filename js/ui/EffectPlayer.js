@@ -103,17 +103,28 @@
     if (intensity <= 0) return;
 
     var core = this.config.coreColor;
+    var sheet = null, sheetKey = null;   // 光をまとめて付ける紙（glowOnce）。色と強さが同じ演出が続く間は同じ紙に描く
     for (var i = 0; i < this.entries.length; i++) {
       var entry = this.entries[i];
       // 奥の層は、奥と手前を描き分ける型（data/effects.js の layered）だけ
       if (layer === "back" && !entry.definition.layered) continue;
-      NS.SkillEffect.draw(ctx, entry.definition, this._progress(entry, clock), {
+      var progress = this._progress(entry, clock);
+      if (progress < 0 || progress >= 1) continue;
+      var def = entry.definition;
+      var key = (def.glowOnce && def.glow) ? entry.color + "/" + def.glow : null;
+      if (key !== sheetKey) {
+        if (sheet) NS.SkillEffect.closeGlow();
+        sheet = key ? NS.SkillEffect.openGlow(ctx, entry.color, def.glow * intensity) : null;
+        sheetKey = key;
+      }
+      NS.SkillEffect.draw(sheet || ctx, def, progress, {
         x: entry.x, y: entry.y,
         color: entry.color, coreColor: core, phase: entry.phase,
         direction: entry.direction, intensity: intensity, points: entry.points,
         layer: entry.definition.layered ? (layer || "front") : null
       });
     }
+    if (sheet) NS.SkillEffect.closeGlow();
   };
 
   EffectPlayer.prototype._progress = function (entry, clock) {

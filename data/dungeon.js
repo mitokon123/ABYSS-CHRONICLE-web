@@ -29,8 +29,7 @@
      */
     featureCounts: {
       chest:  { min: 1, max: 2 },
-      spring: { min: 0, max: 1 },
-      trap:   { min: 1, max: 2 }
+      spring: { min: 0, max: 1 }
     },
 
     tiles: {

@@ -108,7 +108,9 @@
       // 判明している技・特性の書だけ並べる（v1.6.2。作者の指定。図鑑で名前が見えているもの）
       if (!this._isBookKnown(items[id])) continue;
       // 特性の書（v1.6.0）は「特性」の小見出しにまとめる（属性の後ろ）
-      result.push({ item: id, from: items[id].book.ability ? "bookAbility" : "element:" + (items[id].book.element || "none") });
+      // 並ぶ条件がある書（1.9.0。つねにリフレクトの書は沈んだ水路のクリアから）は、ほかの品と同じ unlockedBy で見る（_isStocked）
+      result.push({ item: id, from: items[id].book.ability ? "bookAbility" : "element:" + (items[id].book.element || "none"),
+                    unlockedBy: items[id].book.unlockedBy || null });
     }
     return result;
   };
@@ -156,6 +158,8 @@
     var book = item && item.book;
     if (!book || !game || !game.discovery) return true;
     if (book.skill) return game.discovery.isSkillLearned(book.skill);
+    // 書でしか手に入らない特性（1.9.0。bookOnly）は持つ種族がいないので、並ぶ条件（unlockedBy）だけで決める
+    if (book.ability && ((game.data.abilities || {})[book.ability] || {}).bookOnly) return true;
     if (book.ability) return NS.DexScene ? NS.DexScene.isAbilityKnown(game, book.ability) : true;
     return true;
   };

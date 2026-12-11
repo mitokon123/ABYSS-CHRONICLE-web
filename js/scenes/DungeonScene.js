@@ -1257,6 +1257,48 @@
       }
     },
 
+    // 積んだ石（沈んだ水路。1.9.0）。高さ height の段ごとに目地を引き、段ごとに継ぎ目を半分ずらす。
+    //   height … 段の高さ   width … 石の幅   color … 目地の色   light … 石の上の縁の明るい色（書かなければ無し）
+    //   段と継ぎ目は画面の位置から決めるので、隣の壁のマスとつながって見える
+    bricks: function (ctx, spec, x, y, ts, col, row) {
+      var h = spec.height || 8, w = spec.width || 16;
+      var gy = row * ts, gx = col * ts;
+      for (var by = Math.floor(gy / h) * h; by < gy + ts; by += h) {
+        var top = by - gy;
+        if (top >= 0) {
+          ctx.fillStyle = spec.color || "#000000";
+          ctx.fillRect(x, y + top, ts, 1);
+          if (spec.light && top + 1 < ts) { ctx.fillStyle = spec.light; ctx.fillRect(x, y + top + 1, ts, 1); }
+        }
+        var shift = (Math.floor(by / h) % 2) ? Math.floor(w / 2) : 0;
+        ctx.fillStyle = spec.color || "#000000";
+        for (var bx = Math.floor((gx - shift) / w) * w + shift; bx < gx + ts; bx += w) {
+          var left = bx - gx;
+          if (left < 0) continue;
+          var y0 = Math.max(0, top), y1 = Math.min(ts, top + h);
+          if (y1 > y0) ctx.fillRect(x + left, y + y0, 1, y1 - y0);
+        }
+      }
+    },
+
+    // 床を横切る水の溝（沈んだ水路。1.9.0）。行ごとに chance の確率で、その行の床ぜんぶに横一本の溝を引く
+    //   （行で決めるので、となりの床のマスと途切れずにつながる）
+    //   color … 水   edge … 溝のふち（暗い）   shine … 水の光（マスごとに短い線）   width … 溝の太さ
+    channel: function (ctx, spec, x, y, ts, col, row, index) {
+      if (hash(0, row, index * 13 + 5) > (spec.chance || 0.2)) return;
+      var w = spec.width || 6;
+      var top = Math.floor((ts - w) / 2) + Math.floor((hash(0, row, index * 13 + 9) - 0.5) * 6);
+      ctx.fillStyle = spec.edge || "#000000";
+      ctx.fillRect(x, y + top - 1, ts, w + 2);
+      ctx.fillStyle = spec.color || "#1c4a5a";
+      ctx.fillRect(x, y + top, ts, w);
+      if (spec.shine) {
+        ctx.fillStyle = spec.shine;
+        var sx = Math.floor(hash(col, row, index * 13 + 11) * (ts - 6));
+        ctx.fillRect(x + sx, y + top + 1 + Math.floor(hash(col, row, index * 13 + 12) * Math.max(1, w - 2)), 4, 1);
+      }
+    },
+
     // 小さな芽（茎と二枚の葉）を chance の確率で1つ置く
     sprout: function (ctx, spec, x, y, ts, col, row, index) {
       if (hash(col, row, index * 97) > (spec.chance || 0.1)) return;

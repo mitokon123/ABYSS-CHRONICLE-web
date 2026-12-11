@@ -3221,7 +3221,7 @@
       poses: { legL: "amberBeetleLegL", legR: "amberBeetleLegR", rear: "amberBeetleRear",
                hit: "amberBeetleHit", sleep: "amberBeetleSleep" },
       motions: {
-        attack: "beetleRam", technique: "beetleRam", buff: "beetleBrace", resonance: "beetleBrace", breath: "beetleBrace",
+        attack: "beetleRam", technique: "beetleRam", buff: "beetleBrace", resonance: "beetleBrace", breath: "beetleBrace", dodge: "beetleDodge",
         hit: "beetleHit", levelUp: "beetleCheer", sleeping: "beetleSleeping"
       }
     },
@@ -3294,7 +3294,7 @@
       poses: { up: "sapSlimeUp", wide: "sapSlimeWide", hit: "sapSlimeHit", sleep: "sapSlimeSleep" },
       motions: {
         attack: "sapBump", technique: "sapBump", resonance: "sapCast", breath: "sapCast", buff: "sapCast",
-        hit: "sapHit", levelUp: "sapCheer", sleeping: "sapSleeping"
+        dodge: "sapDodge", hit: "sapHit", levelUp: "sapCheer", sleeping: "sapSleeping"
       }
     },
 
@@ -3371,7 +3371,7 @@
       poses: { up: "mizuMaimaiUp", wide: "mizuMaimaiWide", hit: "mizuMaimaiHit", sleep: "mizuMaimaiSleep" },
       motions: {
         attack: "snailBump", technique: "snailBump", resonance: "snailCast", breath: "snailCast", buff: "snailCast",
-        hit: "snailHit", levelUp: "snailCheer", sleeping: "snailSleeping"
+        dodge: "snailDodge", hit: "snailHit", levelUp: "snailCheer", sleeping: "snailSleeping"
       }
     },
 
@@ -3505,7 +3505,7 @@
       motion: "beetleIdle",
       poses: { rear: "sekijunArmsUp", legL: "sekijunArmL", legR: "sekijunArmR", hit: "sekijunHit", sleep: "sekijunSleep" },
       motions: {
-        attack: "beetleRam", technique: "beetleRam", buff: "beetleBrace", resonance: "beetleBrace", breath: "beetleBrace",
+        attack: "beetleRam", technique: "beetleRam", buff: "beetleBrace", resonance: "beetleBrace", breath: "beetleBrace", dodge: "beetleDodge",
         hit: "beetleHit", levelUp: "beetleCheer", sleeping: "beetleSleeping"
       }
     },
@@ -3687,6 +3687,271 @@
       motions: {
         attack: "hanzakiBite", technique: "hanzakiSlam", resonance: "hanzakiCast", breath: "hanzakiCast", buff: "hanzakiCast",
         hit: "hanzakiHurt", dodge: "hanzakiDodge", faint: "fall", levelUp: "hanzakiCheer", sleeping: "hanzakiSleeping"
+      }
+    },
+
+    // カイワリ（沈んだ水路。1.9.0）：守りを崩す打撃役。水路に響く「とん、とん」の音の主。
+    // 名前・Lv30/36/99 の値（Lv30 150/70/52/62/34・Lv36 205/94/68/82/46・Lv99 1100/540/300/400/180）・耐性・覚える技・絆の報酬は作者が決めたもの（2026-12-07）。
+    // 伸び方の型 HP 普通・攻 早熟・防 普通・速 普通・PP 普通（Lv30・36・99 でちょうどなるよう逆算。間は型の形）
+    kaiwari: {
+      id: "kaiwari",
+      name: "カイワリ",
+      family: "beastKind",
+      element: "water",
+      resistances: { water: 5, earth: 1, thunder: -2 },
+      immunities: [],
+      statusResist: { poison: 0, paralysis: 0, sleep: 5, seal: 0,
+                      blind: 5, curse: 3, instantDeath: 0 },
+      maxLevel: 99,
+      growthRate: {
+        hp:       [{ from: 1, rate: 0.1857 }, { from: 25, rate: 0.2579 }, { from: 31, rate: 0.4167 }, { from: 37, rate: 0.5226 }, { from: 41, rate: 0.5364 }, { from: 46, rate: 0.5546 }, { from: 51, rate: 0.5818 }, { from: 56, rate: 0.6 }, { from: 61, rate: 0.6272 }, { from: 66, rate: 0.6455 }, { from: 71, rate: 0.6636 }, { from: 76, rate: 0.6909 }, { from: 81, rate: 0.7091 }, { from: 86, rate: 0.7364 }, { from: 91, rate: 0.7545 }, { from: 96, rate: 0.7728 }],
+        attack:   [{ from: 1, rate: 0.1705 }, { from: 25, rate: 0.2404 }, { from: 31, rate: 0.3636 }, { from: 37, rate: 0.7955 }, { from: 41, rate: 0.8182 }, { from: 46, rate: 0.8 }, { from: 51, rate: 0.7818 }, { from: 56, rate: 0.7273 }, { from: 61, rate: 0.6727 }, { from: 66, rate: 0.6364 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.5636 }, { from: 81, rate: 0.5455 }, { from: 86, rate: 0.5091 }, { from: 91, rate: 0.4727 }, { from: 96, rate: 0.4318 }],
+        defense:  [{ from: 1, rate: 0.1771 }, { from: 25, rate: 0.2378 }, { from: 31, rate: 0.3334 }, { from: 37, rate: 0.3749 }, { from: 41, rate: 0.375 }, { from: 46, rate: 0.4 }, { from: 51, rate: 0.425 }, { from: 56, rate: 0.425 }, { from: 61, rate: 0.45 }, { from: 66, rate: 0.45 }, { from: 71, rate: 0.475 }, { from: 76, rate: 0.5 }, { from: 81, rate: 0.5 }, { from: 86, rate: 0.525 }, { from: 91, rate: 0.525 }, { from: 96, rate: 0.5625 }],
+        speed:    [{ from: 1, rate: 0.1667 }, { from: 25, rate: 0.2277 }, { from: 31, rate: 0.3333 }, { from: 37, rate: 0.4 }, { from: 41, rate: 0.42 }, { from: 46, rate: 0.44 }, { from: 51, rate: 0.46 }, { from: 56, rate: 0.46 }, { from: 61, rate: 0.5 }, { from: 66, rate: 0.5 }, { from: 71, rate: 0.52 }, { from: 76, rate: 0.54 }, { from: 81, rate: 0.56 }, { from: 86, rate: 0.56 }, { from: 91, rate: 0.6 }, { from: 96, rate: 0.6 }],
+        pp:       [{ from: 1, rate: 0.1834 }, { from: 25, rate: 0.2637 }, { from: 31, rate: 0.4 }, { from: 37, rate: 0.3499 }, { from: 41, rate: 0.3601 }, { from: 46, rate: 0.3599 }, { from: 51, rate: 0.36 }, { from: 56, rate: 0.4 }, { from: 61, rate: 0.44 }, { from: 66, rate: 0.4 }, { from: 71, rate: 0.44 }, { from: 76, rate: 0.48 }, { from: 81, rate: 0.4401 }, { from: 86, rate: 0.48 }, { from: 91, rate: 0.52 }, { from: 96, rate: 0.4999 }]
+      },
+      // 図鑑と記録は作者が確定（2026-12-07）
+      description: "水属性。腹の上で、拾った巻貝を石で叩き割る川獣。水路に響く「とん、とん」という音は、この獣のもの。殻ごと砕く重い体当たりで、守りを崩してくる。雷に弱い。",
+      records: {
+        used:  "とん、とんと音がすると思ったら、腹の上で貝を割っていた。割れた身を半分、こちらに寄こしてくる。",
+        trust: "気に入りの石を、なくさないよう預けてくるようになった。返すと、またすぐに叩きはじめる。",
+        bond:  "あの日、水路の奥から聞こえた音を、いまは焚き火のそばで聞いている。"
+      },
+      baseHp: 22,
+      baseAttack: 11,
+      baseDefense: 8,
+      baseSpeed: 10,
+      basePp: 5,
+      scoutRate: 0.18,
+      spawnRate: 0.35,
+      learnset: [
+        { level: 1,  skill: "tackle" },
+        { level: 5,  skill: "aqua" },
+        { level: 22, skill: "bodyPress" },
+        { level: 23, skill: "armorBreak" },
+        { level: 26, skill: "wave" },
+        { level: 26, skill: "recklessTackle" },
+        { level: 32, skill: "chargeUp" },
+        { level: 42, skill: "burstFist" },
+        { level: 48, skill: "torrentSlash" }
+      ],
+      // 絆の報酬（作者が決めたもの 2026-12-07）：体技の与ダメージ ×1.15・雷への耐性 +2
+      bondReward: { effects: [
+        { type: "damageDealt", value: 1.15, skillKind: "body" },
+        { type: "resistBonus", element: "thunder", value: 2 }
+      ] },
+      abilities: ["wildInstinct"],
+      expReward: 50,
+      goldReward: 20,
+      drops: [
+        { item: "crackedConch", rate: 0.30, min: 1, max: 1 }
+      ],
+      // 絵と動きは私が描いた（2026-12-08。作者の見ての返事待ち）。ふだんは貝を石で2回叩いて、ひと休みして尻尾を振る
+      sprite: ["kaiwari", "kaiwari", "kaiwariMid", "kaiwariKnock", "kaiwariMid", "kaiwariKnock",
+               "kaiwari", "kaiwari", "kaiwariTail", "kaiwariTail", "kaiwari", "kaiwari"],
+      motion: "kaiwariIdle",
+      poses: { rear: "kaiwariRaise", mid: "kaiwariMid", knock: "kaiwariKnock", curl: "kaiwariCurl", breath: "kaiwariBreath",
+               hit: "kaiwariHit", sleep: "kaiwariSleep" },
+      motions: {
+        attack: "kaiwariBash", technique: "kaiwariRoll", resonance: "kaiwariKnockRes", breath: "kaiwariBreathe", buff: "kaiwariCast",
+        dodge: "kaiwariDodge", hit: "kaiwariHurt", levelUp: "kaiwariCheer", sleeping: "kaiwariSleeping"
+      }
+    },
+
+    // カサビカリ（沈んだ水路。1.9.0）：麻痺をまくクラゲ。PP が高く脆い。
+    // 名前・Lv30/36/99 の値（Lv30 135/52/46/58/52・Lv36 180/70/60/76/72・Lv99 950/350/250/420/580）・耐性・覚える技・絆の報酬は作者が決めたもの（2026-12-07）。
+    // 伸び方の型 HP 普通・攻 普通・防 普通・速 普通・PP 晩成
+    kasabikari: {
+      id: "kasabikari",
+      name: "カサビカリ",
+      family: "slimeKind",
+      element: "thunder",
+      resistances: { thunder: 4, water: 2, earth: -3 },
+      immunities: [],
+      statusResist: { poison: 0, paralysis: 10, sleep: 0, seal: 5,
+                      blind: 0, curse: 0, instantDeath: 0 },
+      maxLevel: 99,
+      growthRate: {
+        hp:       [{ from: 1, rate: 0.1834 }, { from: 25, rate: 0.2553 }, { from: 31, rate: 0.375 }, { from: 37, rate: 0.4875 }, { from: 41, rate: 0.51 }, { from: 46, rate: 0.53 }, { from: 51, rate: 0.55 }, { from: 56, rate: 0.57 }, { from: 61, rate: 0.59 }, { from: 66, rate: 0.61 }, { from: 71, rate: 0.63 }, { from: 76, rate: 0.65 }, { from: 81, rate: 0.68 }, { from: 86, rate: 0.69 }, { from: 91, rate: 0.71 }, { from: 96, rate: 0.7375 }],
+        attack:   [{ from: 1, rate: 0.1771 }, { from: 25, rate: 0.2378 }, { from: 31, rate: 0.375 }, { from: 37, rate: 0.4375 }, { from: 41, rate: 0.475 }, { from: 46, rate: 0.475 }, { from: 51, rate: 0.5 }, { from: 56, rate: 0.525 }, { from: 61, rate: 0.525 }, { from: 66, rate: 0.55 }, { from: 71, rate: 0.575 }, { from: 76, rate: 0.6 }, { from: 81, rate: 0.625 }, { from: 86, rate: 0.625 }, { from: 91, rate: 0.65 }, { from: 96, rate: 0.6563 }],
+        defense:  [{ from: 1, rate: 0.1786 }, { from: 25, rate: 0.244 }, { from: 31, rate: 0.3333 }, { from: 37, rate: 0.3571 }, { from: 41, rate: 0.3429 }, { from: 46, rate: 0.3714 }, { from: 51, rate: 0.4 }, { from: 56, rate: 0.4 }, { from: 61, rate: 0.4 }, { from: 66, rate: 0.4572 }, { from: 71, rate: 0.4285 }, { from: 76, rate: 0.4572 }, { from: 81, rate: 0.4857 }, { from: 86, rate: 0.4857 }, { from: 91, rate: 0.5143 }, { from: 96, rate: 0.5 }],
+        speed:    [{ from: 1, rate: 0.1713 }, { from: 25, rate: 0.2508 }, { from: 31, rate: 0.3333 }, { from: 37, rate: 0.4723 }, { from: 41, rate: 0.5111 }, { from: 46, rate: 0.5333 }, { from: 51, rate: 0.5334 }, { from: 56, rate: 0.5777 }, { from: 61, rate: 0.5778 }, { from: 66, rate: 0.6222 }, { from: 71, rate: 0.6223 }, { from: 76, rate: 0.6444 }, { from: 81, rate: 0.6667 }, { from: 86, rate: 0.6889 }, { from: 91, rate: 0.7111 }, { from: 96, rate: 0.7222 }],
+        pp:       [{ from: 1, rate: 0.1771 }, { from: 25, rate: 0.2378 }, { from: 31, rate: 0.4167 }, { from: 37, rate: 0.5312 }, { from: 41, rate: 0.575 }, { from: 46, rate: 0.65 }, { from: 51, rate: 0.7 }, { from: 56, rate: 0.775 }, { from: 61, rate: 0.85 }, { from: 66, rate: 0.95 }, { from: 71, rate: 1.075 }, { from: 76, rate: 1.175 }, { from: 81, rate: 1.3 }, { from: 86, rate: 1.4 }, { from: 91, rate: 1.525 }, { from: 96, rate: 1.625 }]
+      },
+      // 図鑑と記録は作者が確定（2026-12-07）
+      description: "雷属性。傘のふちに小さな稲光を走らせて漂うクラゲ。触れたものをしびれさせ、水の中へ雷を流す。叩くと、放電することがある。地に弱い。",
+      records: {
+        used:  "暗い水路でも、傘のふちの光で足元が見える。近づきすぎると、指先がぴりっとする。",
+        trust: "触っても、しびれなくなった。光を弱めてくれているらしい。",
+        bond:  "灯りを忘れた夜も、困らなくなった。ふわふわと前を漂って、道を照らしてくれる。"
+      },
+      baseHp: 20,
+      baseAttack: 8,
+      baseDefense: 7,
+      baseSpeed: 9,
+      basePp: 8,
+      evasion: 0.05,
+      scoutRate: 0.18,
+      spawnRate: 0.35,
+      learnset: [
+        { level: 1,  skill: "tackle" },
+        { level: 4,  skill: "thunderBolt" },
+        { level: 18, skill: "volt" },
+        { level: 22, skill: "numbNeedle" },
+        { level: 28, skill: "lightning" },
+        { level: 39, skill: "plasma" },
+        { level: 40, skill: "reflect" },
+        { level: 55, skill: "judgment" }
+      ],
+      // 絆の報酬（作者が決めたもの 2026-12-07）：雷の与ダメージ ×1.1・地への耐性 +2
+      bondReward: { effects: [
+        { type: "damageDealt", value: 1.1, element: "thunder" },
+        { type: "resistBonus", element: "earth", value: 2 }
+      ] },
+      abilities: ["discharge"],
+      expReward: 48,
+      goldReward: 20,
+      drops: [
+        { item: "jellyCap", rate: 0.30, min: 1, max: 1 }
+      ],
+      // 絵と動きは私が描いた（2026-12-08。作者の見ての返事待ち）
+      sprite: ["kasabikari", "kasabikariB", "kasabikariC", "kasabikariD"],
+      motion: "jellyIdle",
+      poses: { up: "kasabikariUp", wide: "kasabikariWide", zap: "kasabikariZap", hit: "kasabikariHit", sleep: "kasabikariSleep" },
+      motions: {
+        attack: "jellyBump", technique: "jellyLash", resonance: "jellyZap", breath: "jellyBreathe", buff: "jellyRise",
+        dodge: "jellyDodge", hit: "jellyHit", levelUp: "jellyCheer", sleeping: "jellySleeping"
+      }
+    },
+
+    // ミドロモ（沈んだ水路。1.9.0）：足止めと眠りの水草。HP が厚く遅い。
+    // 名前・Lv30/36/99 の値（Lv30 172/44/60/34/44・Lv36 230/60/80/45/60・Lv99 1300/280/470/130/480）・耐性・覚える技・絆の報酬は作者が決めたもの（2026-12-07）。
+    // 伸び方の型 HP 晩成・攻 普通・防 晩成・速 普通・PP 普通
+    midoromo: {
+      id: "midoromo",
+      name: "ミドロモ",
+      family: "plantKind",
+      element: "water",
+      resistances: { water: 5, earth: 3, fire: -1, light: -1 },
+      immunities: [],
+      statusResist: { poison: 4, paralysis: 0, sleep: 0, seal: 0,
+                      blind: 0, curse: 4, instantDeath: 3 },
+      maxLevel: 99,
+      growthRate: {
+        hp:       [{ from: 1, rate: 0.1795 }, { from: 25, rate: 0.2479 }, { from: 31, rate: 0.3718 }, { from: 37, rate: 0.3461 }, { from: 41, rate: 0.3769 }, { from: 46, rate: 0.4231 }, { from: 51, rate: 0.4538 }, { from: 56, rate: 0.4923 }, { from: 61, rate: 0.5462 }, { from: 66, rate: 0.6231 }, { from: 71, rate: 0.7 }, { from: 76, rate: 0.7615 }, { from: 81, rate: 0.8385 }, { from: 86, rate: 0.9154 }, { from: 91, rate: 0.9846 }, { from: 96, rate: 1.048 }],
+        attack:   [{ from: 1, rate: 0.1667 }, { from: 25, rate: 0.242 }, { from: 31, rate: 0.3809 }, { from: 37, rate: 0.3929 }, { from: 41, rate: 0.4286 }, { from: 46, rate: 0.4285 }, { from: 51, rate: 0.4572 }, { from: 56, rate: 0.4571 }, { from: 61, rate: 0.4857 }, { from: 66, rate: 0.4858 }, { from: 71, rate: 0.5142 }, { from: 76, rate: 0.5429 }, { from: 81, rate: 0.5429 }, { from: 86, rate: 0.5714 }, { from: 91, rate: 0.5714 }, { from: 96, rate: 0.6071 }],
+        defense:  [{ from: 1, rate: 0.1806 }, { from: 25, rate: 0.2522 }, { from: 31, rate: 0.3704 }, { from: 37, rate: 0.361 }, { from: 41, rate: 0.4 }, { from: 46, rate: 0.4445 }, { from: 51, rate: 0.4666 }, { from: 56, rate: 0.5334 }, { from: 61, rate: 0.5778 }, { from: 66, rate: 0.6444 }, { from: 71, rate: 0.7333 }, { from: 76, rate: 0.8223 }, { from: 81, rate: 0.8666 }, { from: 86, rate: 0.9778 }, { from: 91, rate: 1.0222 }, { from: 96, rate: 1.1111 }],
+        speed:    [{ from: 1, rate: 0.1834 }, { from: 25, rate: 0.2637 }, { from: 31, rate: 0.3666 }, { from: 37, rate: 0.2 }, { from: 41, rate: 0.24 }, { from: 46, rate: 0.24 }, { from: 51, rate: 0.24 }, { from: 56, rate: 0.2401 }, { from: 61, rate: 0.28 }, { from: 66, rate: 0.2399 }, { from: 71, rate: 0.2801 }, { from: 76, rate: 0.3199 }, { from: 81, rate: 0.2801 }, { from: 86, rate: 0.3199 }, { from: 91, rate: 0.32 }, { from: 96, rate: 0.3 }],
+        pp:       [{ from: 1, rate: 0.1667 }, { from: 25, rate: 0.242 }, { from: 31, rate: 0.3809 }, { from: 37, rate: 0.75 }, { from: 41, rate: 0.8 }, { from: 46, rate: 0.8286 }, { from: 51, rate: 0.8571 }, { from: 56, rate: 0.8858 }, { from: 61, rate: 0.9142 }, { from: 66, rate: 0.9715 }, { from: 71, rate: 0.9714 }, { from: 76, rate: 1.0286 }, { from: 81, rate: 1.0285 }, { from: 86, rate: 1.0858 }, { from: 91, rate: 1.1142 }, { from: 96, rate: 1.1429 }]
+      },
+      // 図鑑と記録は作者が確定（2026-12-07）
+      description: "水属性。沈んだ水路の底に根を張る水草。長い葉をゆらして眠りを誘い、通るものの足に絡みつく。ちぎれても、すぐに伸びてくる。火に弱い。",
+      records: {
+        used:  "歩くたびに、足首に葉が絡んでくる。ほどいても、また絡んでくる。",
+        trust: "乾いた場所では元気がないので、水筒の水を分けた。葉の先が、少しだけ持ち上がった。",
+        bond:  "絡みついてくるのは、引き止めたいときだけらしい。いまは隣で、ゆらゆらと揺れている。"
+      },
+      baseHp: 26,
+      baseAttack: 7,
+      baseDefense: 9,
+      baseSpeed: 5,
+      basePp: 7,
+      scoutRate: 0.2,
+      spawnRate: 0.35,
+      learnset: [
+        { level: 1,  skill: "tackle" },
+        { level: 8,  skill: "aqua" },
+        { level: 18, skill: "wave" },
+        { level: 19, skill: "lullaby" },
+        { level: 22, skill: "slowDance" },
+        { level: 27, skill: "sleepBreath" },
+        { level: 32, skill: "purifyLight" },
+        { level: 35, skill: "gravity" },
+        { level: 38, skill: "torrent" },
+        { level: 42, skill: "curaris" },
+        { level: 52, skill: "bind" }
+      ],
+      // 絆の報酬（作者が決めたもの 2026-12-07）：専用技「水底の抱擁」（data/skills.js の deepEmbrace）
+      bondReward: { skill: "deepEmbrace" },
+      abilities: ["regen"],
+      expReward: 50,
+      goldReward: 20,
+      drops: [
+        { item: "canalWeed", rate: 0.30, min: 1, max: 1 }
+      ],
+      // 絵と動きは私が描いた（2026-12-08。作者の見ての返事待ち）
+      sprite: ["midoromo", "midoromoB", "midoromoC", "midoromoD"],
+      motion: "weedIdle",
+      poses: { up: "midoromoUp", reach: "midoromoReach", bend: "midoromoBend", hit: "midoromoHit", sleep: "midoromoSleep" },
+      motions: {
+        attack: "weedLash", technique: "weedSwing", resonance: "weedResonate", breath: "weedBreathe", buff: "weedGrow",
+        dodge: "weedDodge", hit: "weedHit", levelUp: "weedCheer", sleeping: "weedSleeping"
+      }
+    },
+
+    // トロウビ（沈んだ水路。1.9.0）：沈んだ灯籠に宿る青い火。とても速く、ほかは中くらい。鍾乳洞のウルヴァーグにあたる強めの1体。
+    // 名前・Lv30/36/99 の値（Lv30 128/70/46/72/50・Lv36 175/95/60/100/70・Lv99 890/520/300/610/360）・耐性・特性・覚える技・絆の報酬は作者が決めたもの（2026-12-07）。
+    // 伸び方の型 HP 普通・攻 二段型・防 普通・速 早熟・PP 普通。HP は特性つねにリフレクトで ×0.85
+    torowbi: {
+      id: "torowbi",
+      name: "トロウビ",
+      family: "demonKind",
+      element: "dark",
+      resistances: { dark: 7, water: 2, light: -2 },
+      immunities: [],
+      statusResist: { poison: 0, paralysis: 0, sleep: 0, seal: 0,
+                      blind: 3, curse: 3, instantDeath: 7 },
+      maxLevel: 99,
+      growthRate: {
+        hp:       [{ from: 1, rate: 0.1821 }, { from: 25, rate: 0.2581 }, { from: 31, rate: 0.4123 }, { from: 37, rate: 0.4737 }, { from: 41, rate: 0.5053 }, { from: 46, rate: 0.5158 }, { from: 51, rate: 0.5368 }, { from: 56, rate: 0.5579 }, { from: 61, rate: 0.5684 }, { from: 66, rate: 0.6 }, { from: 71, rate: 0.6211 }, { from: 76, rate: 0.6315 }, { from: 81, rate: 0.6632 }, { from: 86, rate: 0.6737 }, { from: 91, rate: 0.7052 }, { from: 96, rate: 0.7106 }],
+        attack:   [{ from: 1, rate: 0.1705 }, { from: 25, rate: 0.2404 }, { from: 31, rate: 0.3788 }, { from: 37, rate: 0.7272 }, { from: 41, rate: 0.8 }, { from: 46, rate: 0.8 }, { from: 51, rate: 0.6364 }, { from: 56, rate: 0.3818 }, { from: 61, rate: 0.3455 }, { from: 66, rate: 0.3454 }, { from: 71, rate: 0.5273 }, { from: 76, rate: 0.7636 }, { from: 81, rate: 0.8 }, { from: 86, rate: 0.7637 }, { from: 91, rate: 0.6182 }, { from: 96, rate: 0.4545 }],
+        defense:  [{ from: 1, rate: 0.1786 }, { from: 25, rate: 0.244 }, { from: 31, rate: 0.3333 }, { from: 37, rate: 0.4286 }, { from: 41, rate: 0.4571 }, { from: 46, rate: 0.4857 }, { from: 51, rate: 0.4858 }, { from: 56, rate: 0.4857 }, { from: 61, rate: 0.5428 }, { from: 66, rate: 0.5429 }, { from: 71, rate: 0.5714 }, { from: 76, rate: 0.5714 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.6 }, { from: 91, rate: 0.6572 }, { from: 96, rate: 0.6428 }],
+        speed:    [{ from: 1, rate: 0.1781 }, { from: 25, rate: 0.2416 }, { from: 31, rate: 0.4242 }, { from: 37, rate: 0.9091 }, { from: 41, rate: 0.9273 }, { from: 46, rate: 0.9272 }, { from: 51, rate: 0.8728 }, { from: 56, rate: 0.8363 }, { from: 61, rate: 0.7819 }, { from: 66, rate: 0.7272 }, { from: 71, rate: 0.6909 }, { from: 76, rate: 0.6546 }, { from: 81, rate: 0.6 }, { from: 86, rate: 0.5818 }, { from: 91, rate: 0.5455 }, { from: 96, rate: 0.4999 }],
+        pp:       [{ from: 1, rate: 0.1667 }, { from: 25, rate: 0.236 }, { from: 31, rate: 0.4167 }, { from: 37, rate: 0.4687 }, { from: 41, rate: 0.475 }, { from: 46, rate: 0.5 }, { from: 51, rate: 0.5 }, { from: 56, rate: 0.55 }, { from: 61, rate: 0.55 }, { from: 66, rate: 0.575 }, { from: 71, rate: 0.6 }, { from: 76, rate: 0.625 }, { from: 81, rate: 0.625 }, { from: 86, rate: 0.65 }, { from: 91, rate: 0.675 }, { from: 96, rate: 0.6875 }]
+      },
+      // 図鑑と記録は作者が確定（2026-12-07）
+      description: "闇属性。水に沈んだ古い灯籠に宿る青い火。水の中でも消えず、近づいたものに不吉な影を落とす。光に弱い。",
+      records: {
+        used:  "水に浸けても、火は消えなかった。冷たい青い火で、手をかざしても熱くない。",
+        trust: "灯籠の中をのぞくと、火が小さく揺れて隠れる。のぞかれるのは苦手らしい。",
+        bond:  "誰が灯した火なのかは、今も分からない。それでも、消えないように見守っている。"
+      },
+      baseHp: 19,
+      baseAttack: 11,
+      baseDefense: 7,
+      baseSpeed: 11,
+      basePp: 8,
+      evasion: 0.12,
+      scoutRate: 0.14,
+      spawnRate: 0.35,
+      learnset: [
+        { level: 1,  skill: "tackle" },
+        { level: 4,  skill: "darkSpore" },
+        { level: 18, skill: "darkNebula" },
+        { level: 24, skill: "dazzleMist" },
+        { level: 27, skill: "shadowSlash" },
+        { level: 30, skill: "deepBreath" },
+        { level: 36, skill: "abyss" },
+        { level: 44, skill: "darkShadowSlash" },
+        { level: 50, skill: "grandNebula" }
+      ],
+      // 絆の報酬（作者が決めたもの 2026-12-07）：HP ×1.15
+      bondReward: { effects: [
+        { type: "statMultiplier", stat: "hp", value: 1.15 }
+      ] },
+      abilities: ["alwaysReflect"],
+      expReward: 58,
+      goldReward: 24,
+      drops: [
+        { item: "lanternFlame", rate: 0.30, min: 1, max: 1 }
+      ],
+      // 絵と動きは私が描いた（2026-12-08。作者の見ての返事待ち）
+      sprite: ["torowbi", "torowbiB", "torowbiC", "torowbiD"],
+      motion: "lanternIdle",
+      poses: { flare: "torowbiFlare", reach: "torowbiReach", hit: "torowbiHit", sleep: "torowbiSleep" },
+      motions: {
+        attack: "lanternReach", technique: "lanternSlam", resonance: "lanternFlare", breath: "lanternBlow", buff: "lanternKindle",
+        dodge: "lanternDodge", hit: "lanternHit", levelUp: "lanternCheer", sleeping: "lanternSleeping"
       }
     }
   };

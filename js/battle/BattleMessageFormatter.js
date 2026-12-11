@@ -392,6 +392,8 @@
         var damageLine = fill(t.damage, { target: this._targetName(event), amount: event.amount });
         return (event.critical && t.critical) ? t.critical + " " + damageLine : damageLine;
       case "faint":
+        // 即死で倒れたときは、直前の「死んでしまった」で言い切っているので「倒れた」は出さない（v1.9.0 作者の指定）
+        if (event.statusId && (this.statuses[event.statusId] || {}).instantKill) return null;
         return fill(t.faint, { target: this._targetName(event) });
       case "modifier":
         // 技ごとの言い回し＋変わった能力（_modifierText）

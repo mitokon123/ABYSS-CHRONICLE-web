@@ -236,7 +236,9 @@
         firstStrike: "先制行動", regen: "HP自動回復", ppRegen: "PP自動回復", drain: "HP吸収",
         counterStatus: "状態異常付与", onHitStatus: "状態異常付与", counterModifier: "弱体付与",
         shedStatus: "状態異常回復", tailwind: "素早さ上昇", wardAlly: "状態異常1度無効", undying: "亡者",
-        growingStat: "防御力上昇", endure: "HP1で耐えた"
+        growingStat: "防御力上昇", growingStat_attack: "攻撃力上昇", endure: "HP1で耐えた",
+        grudgeDebuff: "攻・防・速低下", grudgePoison: "毒付与", autoCharge: "ちからため",
+        reflectResonance: "共鳴技反射", reflectPhysical: "通攻・斬撃反射"
       },
       popupPartyAll: "仲間全員",
       popupEnemyAll: "敵全員",
@@ -714,6 +716,7 @@
       compareLabel: "仲間がつけると",                        // 装備の、連れている仲間ごとの変わり方
       compareWorn:  "装備中",
       compareNone:  "能力は変わらない",
+      compareResist:"{name}耐性{delta}",                    // 耐性の変わり方（1.9.0）。name・delta（+3 など）
       compareNoSlot:"つけられない",
       compareSwap:  "{name} と入れ替え",                     // name（いまの装備）
       usedInLabel:  "使い道（工房）",                        // 素材などを使うレシピ（いま並んでいるものだけ）
@@ -752,6 +755,8 @@
       blessingActive:   "選択肢に入っている",
       blessingInactive: "外している（拠点で入れ替える）",
       noBlessings:    "売り物がない",
+      // 前に店を開いたときから新しく並んだ品の枠（一覧のいちばん上。1.9.0）
+      newHeader:      "新商品",
       confirmBlessing:"{name} を {price}Gで買いますか?",   // name, price
       blessingBought: "{name} を {price}Gで手に入れた",   // name, price
       // 選択肢に入れておける数がいっぱいのとき、続けて出す
@@ -789,6 +794,8 @@
       sourcesLabel: "手に入る場所",
       sourceNone:   "まだ分かっていない",
       empty:        "まだ作れるものがない",
+      // 前に工房を開いたときから増えたレシピの枠（一覧のいちばん上。1.9.0）
+      newHeader:    "新しいレシピ",
       emptyFiltered:"当てはまるものがない",
       // 絞り込み（←→ か F で切り替え。2026-11-09）
       filterLabel:  "絞り込み：{name}  F",
@@ -909,6 +916,7 @@
       abook_known:   "{name} は もう {ability} を身につけている",    // name, ability
       abook_level:   "{name} が次の特性を付けられるのは Lv{lv} から",  // name, lv
       abook_full:    "{name} は 特性を もう{max}つ持っている",   // name, max
+      abook_conflict: "{name} は {ability} と一緒に持てない特性を持っている",   // name, ability（excludes。1.9.0 スピードスターとスロースターター）
       /**
        * 技の書の説明（v1.6.0）。持ち物・お店・図鑑で同じ（DexScene.bookLines / bookStatus）。
        *   ok … 読める（{n} はいま書で覚えている数・{max} は上限） / natural … もともと覚える技 /
@@ -936,6 +944,7 @@
         known:        "持っている",
         level:        "Lv{lv} から",
         full:         "特性が{max}つある",
+        conflict:     "一緒に持てない特性がある",
         unknown:      ""
       },
       cannotUse:   "ここでは使えない",
@@ -1020,6 +1029,7 @@
       healReceivedLabel: "受ける回復",                         // 焦熱（v1.8.0）
       evasionLabel: "回避率",                                  // 陽炎の舞（v1.8.0）
       effectSlipDamage: "毎ターン {min}〜{max} のダメージ",      // 裂傷（v1.8.0）
+      effectSlipRatio: "毎ターン 最大HPの{percent}%のダメージ",   // 水底の抱擁（1.9.0）
       criticalLabel:"クリティカル",
       knownLabel:   "判明",
       unknownName:  "???",
@@ -1362,7 +1372,7 @@
       bookStatusSwap:    "入れ替えられる",
       bookCompareNext:   "読ませたら",
       bookCompareHintSkill:   "決定で書を選ぶ。読ませると書は1冊なくなる。書の技は3つまで",
-      bookCompareHintAbility: "決定で書を選ぶ。読ませると書は1冊なくなる。特性の枠は Lv32・Lv45 で開く。上の枠は効き目70%、下の枠は50%",
+      bookCompareHintAbility: "決定で書を選ぶ。読ませると書は1冊なくなる。特性の枠は Lv32・Lv45 で開く",
       bookReplaceTitle:  "{old} を {new} に入れ替えますか?",   // old, new
       bookReplaceNote:   "{item} を1冊使う",                     // item
       bookReplaceYes:    "入れ替える",
@@ -1433,6 +1443,9 @@
       effectRegen:        "毎ターン HP{percent}%回復",          // percent
       effectRegenMax:     "毎ターン HP{percent}%回復（上限{max}）", // percent, max
       effectPpRegen:      "毎ターン PP{value}回復",              // value（ppRegen。2026-11-10）
+      effectPpRegenRatio: "毎ターン PP{percent}%回復（上限{max}）", // percent, max（ppRegen の ratio。1.9.0 湧く気力）
+      effectPpRegenMin:  "毎ターン PP{percent}%回復（最低{min}）", // percent, min（最低保証のある ratio。1.9.0 湧き出る泉）
+      debuffResistName:   "弱体",                                 // resistBonus の status "debuff"（1.9.0 鉄の意志）
       // 相手の残りHPで与ダメージが変わる（万全狩り。v1.0.0）。後ろに「100%以上 ×1.2・…」が続く
       effectByTargetHp:   "相手HP ",
       // 攻撃を当てたときに相手を状態異常にする（v1.0.0 眠花の杖）
@@ -1497,6 +1510,13 @@
       stackFull:    "これ以上は持てないので外せない",
       // 全属性の耐性の書き方（宝珠の首飾り「全属性への耐性 +2」）
       allElements:  "全属性",
+      allStatuses:  "全状態異常",
+      otherElements: "ほかの属性",                 // 装備の見比べで、1つずつ出した残り（1.9.0）
+      otherStatuses: "ほかの状態異常",
+      // 装備の見比べの耐性の行（1.9.0）。name は属性・状態異常の名前（全部同じだけ変わるときは「全属性」）
+      resistChangeLabel: "{name}耐性",
+      resistChangeMore:  "ほか {n} つの耐性も変わる",
+      resistChangeEach:  "各 {delta}",                // 全属性・ほかの属性のように、まとめた行の値
 
       // {extra} には、右の欄が入りきらないとき hintScroll が入る（v1.4.0）
       hintNormal:  "↑↓: 選択   ←→: 預かり所   決定: この仲間を選ぶ{extra}   Esc: 閉じる",

@@ -397,48 +397,49 @@
     welling: {
       id: "welling",
       name: "湧き出る泉",
-      description: "毎ターンの終わりに、PPが1戻る。",
+      // 1.9.0（作者 2026-12-10「湧き出る泉 1→3％（割合に変更）」「3％と最低保証の＋3を追加」）。端数は切り捨て、3 より少なければ 3
+      description: "毎ターンの終わりに、最大PPの3%が戻る（最低3）。",
       weight: 0.5,
       locked: true,
       afterEvent: "chronicleQualifier",
       price: 2500,
-      effects: [ { type: "ppRegen", value: 1 } ]
+      effects: [ { type: "ppRegen", ratio: 0.03, min: 3 } ]
     },
 
     hazeMantle: {
       id: "hazeMantle",
       name: "陽炎の外套",
-      description: "回避率が5%上がる。",
+      description: "回避率が12%上がる。",   // 1.9.0 で 5% → 12%（作者 12-10）
       weight: 0.5,
       locked: true,
       afterEvent: "chronicleQualifier",
       price: 2500,
-      effects: [ { type: "evasionBonus", value: 0.05 } ]
+      effects: [ { type: "evasionBonus", value: 0.12 } ]
     },
 
     allWard: {
       id: "allWard",
       name: "万象の守り",
-      description: "すべての状態異常への耐性が2上がる。",
+      description: "すべての状態異常への耐性が4上がる。",   // 1.9.0 で +2 → +4（作者 12-10）
       weight: 0.5,
       locked: true,
       afterEvent: "chronicleQualifier",
       price: 2200,
-      effects: [ { type: "resistBonus", status: "all", value: 2 } ]
+      effects: [ { type: "resistBonus", status: "all", value: 4 } ]
     },
 
     kingsBearing: {
       id: "kingsBearing",
       name: "王者の風格",
-      description: "攻撃・防御・素早さが5%ずつ上がる。",
+      description: "攻撃・防御・素早さが10%ずつ上がる。",   // 1.9.0 で 5% → 10%（作者 12-10）
       weight: 0.35,
       locked: true,
       afterEvent: "chronicleQualifier",
       price: 3500,
       effects: [
-        { type: "statMultiplier", stat: "attack", value: 1.05 },
-        { type: "statMultiplier", stat: "defense", value: 1.05 },
-        { type: "statMultiplier", stat: "speed", value: 1.05 }
+        { type: "statMultiplier", stat: "attack", value: 1.1 },
+        { type: "statMultiplier", stat: "defense", value: 1.1 },
+        { type: "statMultiplier", stat: "speed", value: 1.1 }
       ]
     }
   };

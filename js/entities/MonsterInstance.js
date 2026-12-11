@@ -199,6 +199,7 @@
     this.fleeRate = undefined;
     this.actionsPerTurn = undefined;
     this.rewardMultiplier = undefined;
+    this.scoutRateOverride = undefined;
     this.dropsOverride = undefined;
     this._bossImmuneToStatus = [];
     this._bossStatusResist = null;
@@ -340,6 +341,12 @@
     if (this.getSpeciesAbilityIds().indexOf(abilityId) >= 0) return "natural";
     var books = this.bookAbilities || [];
     if (books.indexOf(abilityId) >= 0) return "known";
+    // 一緒に持てない特性（excludes。1.9.0 スピードスターとスロースターター）。どちらの側に書いてあっても止める
+    var all = this.getSpeciesAbilityIds().concat(books), defs = this._data.abilities || {};
+    var mine = defs[abilityId].excludes || [];
+    for (var x = 0; x < all.length; x++) {
+      if (mine.indexOf(all[x]) >= 0 || ((defs[all[x]] || {}).excludes || []).indexOf(abilityId) >= 0) return "conflict";
+    }
     if (books.length >= this.getAbilitySlotLevels().length) return "full";
     if (books.length >= this.getOpenAbilitySlots()) return "level";
     return "ok";
@@ -408,9 +415,14 @@
     var spec = skill && skill.modifier;
     if (!spec || !spec.effects || spec.effects.length === 0) return null;
 
+    // 掛かったターンは数えない（1.9.0 作者「1ターン目にブレイブをしたとき実質2ターンしか効果がなかった。
+    //   減るのは受けてから次のターンになるように」）。fresh の間は、そのターンの終わりに減らさない。
+    //   立ち塞がるのように「そのターンだけ」の効果は thisTurnOnly を書き、今までどおり掛けたターンで切れる
+    var fresh = !spec.thisTurnOnly;
     var existing = this.getModifier(skill.id);
     if (existing) {
       existing.remaining = spec.duration || 1;
+      existing.fresh = fresh;
       return { mod: existing, renewed: true };
     }
 
@@ -419,7 +431,8 @@
       // 弱体の名前（印と「切れた」の文に出る）。ふつうは技の名前。焦熱・裂傷のように別の名前を書いた技はそれ（v1.8.0）
       name: spec.name || skill.name,
       effects: spec.effects,
-      remaining: spec.duration || 1
+      remaining: spec.duration || 1,
+      fresh: fresh
     };
     // 切れたときの文（焦熱が おさまった。v1.8.0）。書かなければ「効果が切れた」
     if (spec.endMessage) mod.endMessage = spec.endMessage;
@@ -463,7 +476,8 @@
   };
 
   function isStatEffect(e) {
-    return e && !e.condition && (e.type === "statMultiplier" || e.type === "accuracyMultiplier") && e.value > 0 && e.value !== 1;
+    // stackAlways（恨み抱きの弱体。1.9.0）は、ほかの弱体と比べない（どちらも残る）
+    return e && !e.condition && !e.stackAlways && (e.type === "statMultiplier" || e.type === "accuracyMultiplier") && e.value > 0 && e.value !== 1;
   }
   function sameStatDir(a, b) {
     return isStatEffect(a) && isStatEffect(b) && a.type === b.type && a.stat === b.stat && (a.value > 1) === (b.value > 1);
@@ -504,6 +518,8 @@
 
     for (var i = 0; i < this.modifiers.length; i++) {
       var mod = this.modifiers[i];
+      // 掛かったターンの終わりは減らさない（1.9.0）
+      if (mod.fresh) { mod.fresh = false; alive.push(mod); continue; }
       mod.remaining--;
       if (mod.remaining > 0) alive.push(mod);
       else expired.push(mod);
@@ -542,13 +558,16 @@
       remaining = random ? random.nextInt(min, max) : max;
     }
 
+    // 掛かったターンは数えない（1.9.0 作者「状態異常も」。強化・弱体と同じ）。fresh の間は、そのターンの終わりに減らさない
+    var fresh = remaining !== null;
     var existing = this.getStatus(statusId);
     if (existing) {
       existing.remaining = remaining;
+      existing.fresh = fresh;
       return { status: existing, renewed: true };
     }
 
-    var entry = { id: statusId, remaining: remaining, steps: 0 };
+    var entry = { id: statusId, remaining: remaining, steps: 0, fresh: fresh };
     this.statusEffects.push(entry);
     return { status: entry, renewed: false };
   };
@@ -599,6 +618,8 @@
         alive.push(entry);
         continue;
       }
+      // 掛かったターンの終わりは減らさない（1.9.0）
+      if (entry.fresh) { entry.fresh = false; alive.push(entry); continue; }
       entry.remaining--;
       if (entry.remaining > 0) alive.push(entry);
       else {
@@ -729,6 +750,9 @@
     var value = (typeof this._debuffResistOverride === "number")
       ? this._debuffResistOverride
       : ((typeof own === "number") ? own : (baseValue || 0));
+    // 特性・装備で足す分（1.9.0 鉄の意志。resistBonus の status "debuff"）
+    var effects = this._getEffects();
+    if (effects) value += effects.getResistBonus(this, "debuff", "status");
     return Math.max(-5, Math.min(10, value));
   };
 
@@ -885,11 +909,12 @@
     var value = this._species && this._species.evasion;
     value = (typeof value === "number") ? value : 0;
     // 陽炎の舞などの回避の強化（evasionBonus。v1.8.0）は足し算。加護「陽炎の外套」（runEffects）も同じ
-    if ((this.modifiers && this.modifiers.length > 0) || (this.runEffects && this.runEffects.length > 0)) {
-      var effects = this._getEffects();
-      if (effects && effects.getEvasionBonus) value += effects.getEvasionBonus(this);
-    }
-    return Math.max(0, Math.min(1, value));
+    // 特性（見切り・スピードスター。1.9.0）も同じく足す
+    var effects = this._getEffects();
+    if (effects && effects.getEvasionBonus) value += effects.getEvasionBonus(this);
+    // 上限は data/battle.js の evasionMax（60%。1.9.0 作者の指定）。画面に出る回避率もここを通る
+    var max = ((this._data && this._data.battle) || {}).evasionMax;
+    return Math.max(0, Math.min((typeof max === "number") ? max : 1, value));
   };
 
   /**
@@ -1234,8 +1259,9 @@
   MonsterInstance.prototype.heal = function (amount) {
     // 亡者の魂で踏みとどまっている者は、回復を受け付けない（そのターンの終わりに倒れる）
     if (this._undying) return this.currentHp;
-    // 焦熱（受ける回復の倍率。v1.8.0）。回復の技・再生・吸収・持ち物のどれも、ここを通るので半分になる
-    if (amount > 0 && this.modifiers && this.modifiers.length > 0) {
+    // 受ける回復の倍率（焦熱 ×0.5。v1.8.0／特性 恵みの器 ×1.5。1.9.0）。回復の技・再生・吸収・持ち物のどれも、ここを通る。
+    // 恵みの器は特性なので、強化・弱体が無くても見る
+    if (amount > 0) {
       var effects = this._getEffects();
       var rate = (effects && effects.getHealReceivedMultiplier) ? effects.getHealReceivedMultiplier(this) : 1;
       if (rate !== 1) amount = Math.max(1, Math.floor(amount * rate));
@@ -1263,7 +1289,7 @@
 
     // rewardMultiplier … 出る場所の表で決めた倍率（EncounterSystem。蔦這う回廊のカゲヅタ）
     // 0 も倍率として効かせる（予選は 0。v1.5.0）。書いていなければ 1
-    var base = (this._species.expReward || 0) * rewardRate(this);
+    var base = (this._species.expReward || 0) * rewardRate(this, "exp");
     var perLevel = (this._data.growth || {}).expRewardPerLevel;
     if (!perLevel || this._species.expFixed) return floorReward(base);
 
@@ -1275,8 +1301,12 @@
    * 160 × (1 + 31 × 0.15) が 904 ではなく 903.999… になり、1 足りなくなっていた。
    * 小数第6位で丸めてから切り捨てる
    */
-  function rewardRate(monster) {
-    return (typeof monster.rewardMultiplier === "number") ? monster.rewardMultiplier : 1;
+  // 数なら経験値とゴールドの両方に掛かる。{ exp, gold } と分けても書ける（v1.9.0 沈んだ水路のスライム）
+  function rewardRate(monster, kind) {
+    var rate = monster.rewardMultiplier;
+    if (typeof rate === "number") return rate;
+    if (rate && typeof rate[kind] === "number") return rate[kind];
+    return 1;
   }
 
   function floorReward(value) {
@@ -1290,7 +1320,7 @@
   MonsterInstance.prototype.getGoldReward = function () {
     if (!this._species) return 0;
 
-    var base = (this._species.goldReward || 0) * rewardRate(this);
+    var base = (this._species.goldReward || 0) * rewardRate(this, "gold");
     var perLevel = (this._data.growth || {}).goldRewardPerLevel;
     if (!perLevel) return floorReward(base);
 

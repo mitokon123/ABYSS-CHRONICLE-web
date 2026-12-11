@@ -4429,18 +4429,19 @@
       if (cl > 0) {
         var clouds = 9;
         // 雲は暗く見せたいので、属性の色の光（glow）を消して塗る
-        ctx.save();
-        ctx.shadowBlur = 0;
+        var dim = unlit(ctx);
+        dim.save();
+        dim.shadowBlur = 0;
         for (i = 0; i < clouds; i++) {
           var cx = p.x + (i / (clouds - 1) - 0.5) * spread * 1.8 + Math.sin(t * 3 + i) * 6;
           var r = 34 + wobble(i + 620) * 22;
-          setAlpha(ctx, 0.8 * cl);
-          ctx.fillStyle = d.cloudColor || "#262a40";
-          ctx.beginPath();
-          ctx.ellipse(cx, cloudY + (wobble(i + 630) - 0.5) * 14, r * 1.4 * cl, r * 0.55 * cl, 0, 0, Math.PI * 2);
-          ctx.fill();
+          setAlpha(dim, 0.8 * cl);
+          dim.fillStyle = d.cloudColor || "#262a40";
+          dim.beginPath();
+          dim.ellipse(cx, cloudY + (wobble(i + 630) - 0.5) * 14, r * 1.4 * cl, r * 0.55 * cl, 0, 0, Math.PI * 2);
+          dim.fill();
         }
-        ctx.restore();
+        dim.restore();
         // 雲の中のちらつき
         if (flick % 3 === 0) {
           // ふちの柔らかい光（雲の中で稲光が走る）
@@ -5384,6 +5385,105 @@
         ctx.strokeRect(lx0 - lsz * 0.8, ly0 - lsz * 0.6, lsz * 1.6, lsz * 1.2);
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(lx0 - 1.5, ly0 - 3, 3, 7);
+      }
+    },
+
+    /**
+     * 水底の抱擁（ミドロモの絆の技。1.9.0）。ひとりに出す
+     *   1. 水底の淵 … 足元に暗い水の淵が広がり、波紋が回る
+     *   2. 水の腕 … 淵から水の腕が何本も伸び、体に巻きついて締まる（奥の腕は薄い）
+     *   3. 沈む印 … 締まったところで下向きの矢じりが沈む（素早さが下がる）
+     *   4. 吸い上げ … 体から明るい水の粒が抜けて、上へ昇って消える（HPを吸い取る）
+     *   arms … 腕の本数   radius … 淵と巻きつきの大きさ   drops … 抜ける粒の数
+     */
+    deepEmbrace: function (ctx, d, t, p) {
+      var i, k;
+      var R = d.radius || 46;
+      var deep = d.deepColor || "#123c5a", core = d.accentColor || p.coreColor;
+      var footY = p.y + 38;
+      var end = (t > 0.82) ? (1 - t) / 0.18 : 1;
+      // 1. 水底の淵
+      var ps = span(t, 0, 0.22);
+      if (ps > 0) {
+        var pr = R * 1.25 * easeOut(ps);
+        setAlpha(ctx, 0.75 * end);
+        ctx.fillStyle = deep;
+        ctx.beginPath();
+        ctx.ellipse(p.x, footY, pr, pr * 0.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 2;
+        for (k = 0; k < 3; k++) {
+          var rp = (t * 1.6 + k / 3) % 1;
+          setAlpha(ctx, 0.6 * (1 - rp) * end);
+          ctx.beginPath();
+          ctx.ellipse(p.x, footY, pr * (0.35 + 0.65 * rp), pr * (0.35 + 0.65 * rp) * 0.3, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      // 2. 水の腕（淵から伸びて、体のまわりを回りながら昇り、締まる）
+      var arms = d.arms || 5;
+      var grow = easeOut(span(t, 0.1, 0.3));
+      var tight = easeOut(span(t, 0.36, 0.14));
+      ctx.lineCap = "round";
+      if (grow > 0) {
+        for (k = 0; k < arms; k++) {
+          var a0 = turns(k / arms + 0.05);
+          var steps = 18, shown = Math.max(2, Math.floor(steps * grow));
+          var prevX = null, prevY = null;
+          for (i = 0; i <= shown; i++) {
+            var u = i / steps;
+            var ang = a0 + turns(0.75 * u) + t * 1.2;
+            var rr = R * (1.15 - 0.25 * u) * (1 - 0.22 * tight);
+            var x = p.x + Math.cos(ang) * rr;
+            var y = footY - u * 92 + Math.sin(ang) * rr * 0.28;
+            if (prevX !== null) {
+              var back = Math.sin(ang) < 0;
+              setAlpha(ctx, (back ? 0.3 : 0.9) * end);
+              ctx.strokeStyle = (i > shown - 2) ? core : p.color;
+              ctx.lineWidth = Math.max(1.5, 7 * (1 - u * 0.8));
+              ctx.beginPath();
+              ctx.moveTo(prevX, prevY);
+              ctx.lineTo(x, y);
+              ctx.stroke();
+            }
+            prevX = x; prevY = y;
+          }
+        }
+      }
+      ctx.lineCap = "butt";
+      // 泡（淵から昇る）
+      var bs = span(t, 0.08, 0.8);
+      if (bs > 0 && bs < 1) {
+        ctx.strokeStyle = core;
+        ctx.lineWidth = 1.5;
+        for (i = 0; i < 10; i++) {
+          var bt = (bs * 1.4 + wobble(i + 2210)) % 1;
+          var bx = p.x + (wobble(i + 2230) - 0.5) * R * 1.8 + Math.sin(bt * 9 + i) * 4;
+          var by = footY - bt * 110;
+          setAlpha(ctx, 0.7 * (1 - bt) * end);
+          ctx.beginPath();
+          ctx.arc(bx, by, 2 + wobble(i + 2250) * 3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+      // 3. 沈む印
+      downChevrons(ctx, p, span(t, 0.42, 0.4), 3, 0);
+      // 4. 吸い上げ（体から明るい粒が抜けて昇る）
+      var ds = span(t, 0.48, 0.45);
+      if (ds > 0 && ds < 1) {
+        var drops = d.drops || 12;
+        ctx.fillStyle = core;
+        for (i = 0; i < drops; i++) {
+          var dt = span(ds, (i / drops) * 0.5, 0.5);
+          if (dt <= 0 || dt >= 1) continue;
+          var dx = p.x + (wobble(i + 2270) - 0.5) * 40 + Math.sin(dt * 6 + i) * 6;
+          var dy = p.y + 10 - easeOut(dt) * 100;
+          setAlpha(ctx, (1 - dt) * end);
+          ctx.beginPath();
+          ctx.arc(dx, dy, 2.5 + wobble(i + 2290) * 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     },
 
@@ -9195,7 +9295,76 @@
     }
   };
 
+  // ---- 光をまとめて付ける（glowOnce。1.9.0） ----
+  // にじみ（shadowBlur）は図形を1つ描くたびに計算するので、図形が何百個もある全体技では1コマに収まらなかった。
+  // 図形を別の紙（layer）に光なしで全部描き、最後に1回だけ光を付けて画面へ写す。
+  //   光は GLOW_SCALE に縮めた紙でぼかして引き伸ばす（ぼけたものなので、縮めても見た目は変わらない）
+  var GLOW_SCALE = 1 / 3;
+  var GLOW_AGAIN = 0.6;
+  var sheets = null;   // { layer, small } 使い回す2枚の紙
+  var open = null;     // いま描いている紙 { target, ctx, color, blur }
+
+  function sheet(old, w, h) {
+    var c = old || document.createElement("canvas").getContext("2d");
+    if (c.canvas.width !== w || c.canvas.height !== h) { c.canvas.width = w; c.canvas.height = h; }
+    return c;
+  }
+  function wipe(ctx) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  }
+
+  /** ここまで紙に描いたものを、光を付けて画面へ写し、紙を白紙に戻す */
+  function flushGlow() {
+    var layer = open.ctx, small = sheets.small, target = open.target;
+    var w = layer.canvas.width, h = layer.canvas.height, sw = small.canvas.width, sh = small.canvas.height;
+    wipe(small);
+    // 影だけを残すため、絵は紙の外へ描いて影を中へずらす
+    small.shadowColor = open.color;
+    small.shadowBlur = open.blur * GLOW_SCALE;
+    small.shadowOffsetX = sw * 2;
+    small.globalAlpha = 1;
+    small.drawImage(layer.canvas, -sw * 2, 0, sw, sh);
+    // 図形が重なる所は元から光が濃いので、もう1度だけ薄く重ねる
+    small.globalAlpha = GLOW_AGAIN;
+    small.drawImage(layer.canvas, -sw * 2, 0, sw, sh);
+    target.save();
+    target.setTransform(1, 0, 0, 1, 0, 0);
+    target.globalAlpha = 1;
+    target.shadowBlur = 0;
+    target.drawImage(small.canvas, 0, 0, w, h);
+    target.drawImage(layer.canvas, 0, 0);
+    target.restore();
+    layer.save(); wipe(layer); layer.restore();
+  }
+  /**
+   * 光らせたくないもの（画面を染める色・雷雲）を描く ctx。
+   * 光をまとめている途中なら、ここまでを先に写して、画面の ctx を返す（重なる順が変わらないように）
+   */
+  function unlit(ctx) {
+    if (!open || ctx !== open.ctx) return ctx;
+    flushGlow();
+    return open.target;
+  }
+
   var SkillEffect = {
+    /** 光をまとめて付ける紙を開く。返ってきた ctx に draw し、最後に closeGlow する */
+    openGlow: function (target, color, blur) {
+      var w = target.canvas.width, h = target.canvas.height;
+      sheets = sheets || {};
+      sheets.layer = sheet(sheets.layer, w, h);
+      sheets.small = sheet(sheets.small, Math.ceil(w * GLOW_SCALE), Math.ceil(h * GLOW_SCALE));
+      wipe(sheets.layer);
+      sheets.layer.setTransform(target.getTransform());
+      open = { target: target, ctx: sheets.layer, color: color, blur: blur };
+      return sheets.layer;
+    },
+    closeGlow: function () {
+      if (!open) return;
+      flushGlow();
+      open = null;
+    },
+
     /**
      * 演出を1つ描く。
      * @param {CanvasRenderingContext2D} ctx
@@ -9213,11 +9382,14 @@
       intensity = (params.intensity === undefined) ? 1 : params.intensity;
       if (intensity <= 0) return;
 
+      // 図形の多い演出は、光を最後に1回だけ付ける（EffectPlayer がまとめて開いていなければ、ここで開く）
+      var mine = definition.glowOnce && definition.glow && !open;
+      if (mine) ctx = SkillEffect.openGlow(ctx, params.color || "#ffffff", definition.glow * intensity);
       ctx.save();
 
       // にじみ。暗い背景では、これが無いと色つきの粒が沈んで見えない。
       // 色は演出の色そのものなので、属性ごとにその色で光る
-      if (definition.glow) {
+      if (definition.glow && !open) {
         ctx.shadowColor = params.color || "#ffffff";
         ctx.shadowBlur = definition.glow * intensity;
       }
@@ -9236,6 +9408,7 @@
         points: params.points || null
       });
       ctx.restore();
+      if (mine) SkillEffect.closeGlow();
     },
 
     /** その形が描けるか（データの書き間違いを早く気づけるように） */
@@ -9378,6 +9551,7 @@
    */
   function screenTint(ctx, p, color, alpha) {
     if (alpha <= 0) return;
+    ctx = unlit(ctx);
     ctx.save();
     ctx.shadowBlur = 0;
     setAlpha(ctx, alpha);

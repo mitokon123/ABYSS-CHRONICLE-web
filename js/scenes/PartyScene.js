@@ -1559,7 +1559,7 @@
       lines.push({ text: ability.name, color: t.textColor, font: t.font });
       var category = (((data.categories || {}).ability) || {})[ability.category];
       if (category) lines.push({ text: category.name, color: category.color || t.subTextColor });
-      // この枠での効き目（v1.8.0。書の2つ目は 70%・3つ目は 50%。補正しない特性は出さない）
+      // この枠での効き目（config.abilityBooks.slotScales が 1 より小さいときだけ出す。いまは出ない）
       if (typeof slotN === "number") {
         var scale = this._abilitySys().bookScale(id, slotN);
         if (scale < 1) lines.push({ text: fill(this.texts.bookAbilityScale || "", { percent: Math.round(scale * 100) }), color: t.cursorColor });
@@ -2629,6 +2629,31 @@
       this.panel.drawText(row ? c.before + " → " + c.after : String(c.before), right, y,
         { align: "right", color: row ? color : t.textColor });
     }
+
+    // その下に、耐性の変わり方（候補を選んでいるときだけ。1.9.0 作者「耐性の上がる量が見れるように」）。
+    // 1つずつは「火耐性  +1 → +4」、まとめた行は「全属性耐性  各 +2」「ほかの属性耐性  各 +2」。入りきらなければ最後の行を「ほか N つ」に
+    if (!row || !row.value) return;
+    if (!row.resistChanges) {
+      row.resistChanges = NS.EffectSystem.resistChanges(monster, this._equipmentAfter(monster, slotRow, row.value), data);
+    }
+    var resist = row.resistChanges;
+    var signed = function (v) { return (v > 0 ? "+" : "") + v; };
+    var slots = Math.max(0, Math.floor((bottom - firstY) / lh) + 1 - changes.length);
+    for (var r = 0; r < resist.length && r < slots; r++) {
+      var ry = firstY + lh * (changes.length + r);
+      if (r === slots - 1 && resist.length > slots) {
+        this.panel.drawText(fill(this.texts.resistChangeMore, { n: resist.length - r }), colS, ry,
+          { font: t.smallFont, color: t.hintColor });
+        break;
+      }
+      var rc = resist[r];
+      var rx = colS;
+      if (rc.icon) { NS.StatusMarks.drawIcon(this.sprites, rc.icon, rx, ry, 14); rx += 18; }
+      this.panel.drawText(fill(this.texts.resistChangeLabel, { name: rc.name }), rx, ry, { font: t.smallFont, color: t.hintColor });
+      this.panel.drawText((rc.all || rc.others) ? fill(this.texts.resistChangeEach, { delta: signed(rc.delta) })
+        : signed(rc.before) + " → " + signed(rc.after), right, ry,
+        { align: "right", color: rc.delta > 0 ? (t.hpBarHigh || "#5fd18c") : rc.delta < 0 ? (t.hpBarLow || "#e8542a") : t.hintColor });
+    }
   };
 
   /**
@@ -3151,6 +3176,8 @@
     stat(texts.attackLabel || "攻撃", String(monster.getAttack()), monster.getAttack(), bare.attack);
     stat(texts.defenseLabel || "防御", String(monster.getDefense()), monster.getDefense(), bare.defense);
     stat(texts.speedLabel || "素早さ", String(monster.getSpeed()), monster.getSpeed(), bare.speed);
+    // 回避率（1.9.0 作者「ステータス画面に回避率を表示してください」）。種族・特性・装備・強化を足したいまの値
+    lines.push({ text: texts.evasionLabel || "回避率", right: evasionPercent(monster) + "%", rightColor: t.textColor });
     lines.push({ text: this._nextExpText(monster), dim: true });
     var speed = this._growthSpeedOf(monster);
     if (speed) lines.push({ text: texts.growthSpeedLabel || "", right: speed.name, rightColor: speed.color });
@@ -3386,6 +3413,12 @@
   };
 
   /** 3桁ごとに「,」を入れる（累計経験値は100万を超える） */
+  /** 回避率を % の整数で（1.9.0。小数は四捨五入） */
+  function evasionPercent(monster) {
+    var v = (monster && monster.getEvasion) ? monster.getEvasion() : 0;
+    return Math.round(v * 100);
+  }
+
   function formatNumber(n) {
     return String(Math.floor(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
@@ -3787,6 +3820,8 @@
     statLine((this.texts.attackLabel || "攻撃") + " " + monster.getAttack(), monster.getAttack(), bare.attack);
     statLine((this.texts.defenseLabel || "防御") + " " + monster.getDefense(), monster.getDefense(), bare.defense);
     statLine((this.texts.speedLabel || "素早さ") + " " + monster.getSpeed(), monster.getSpeed(), bare.speed);
+    // 回避率（1.9.0）
+    statLine((this.texts.evasionLabel || "回避率") + " " + evasionPercent(monster) + "%", 0, 0);
     this.panel.drawText(this._nextExpText(monster), x, y, { font: font, color: t.subTextColor });
     y += lh;
     // これまでに得た経験値の合計。レベル上限まで育てたあとも増え続ける
