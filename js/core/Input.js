@@ -84,6 +84,18 @@
       if (!action) return;
       self._down[action] = false;
     });
+
+    // キーを押したまま別の窓やタブへ移ると、離したこと（keyup）が届かず、押しっぱなしのままになっていた。
+    // 戻ってきたとき、そのキーの最初の1回が効かない・勝手に歩き続ける。離れたときに全部離したことにする（v1.9.1）
+    window.addEventListener("blur", function () { self.releaseAll(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) self.releaseAll(); });
+  };
+
+  /** 押しているものを全部離したことにする（v1.9.1） */
+  Input.prototype.releaseAll = function () {
+    this._down = {};
+    this._pressedBuffer = {};
+    this.pointer.down = false;
   };
 
   Input.prototype._bindPointer = function () {

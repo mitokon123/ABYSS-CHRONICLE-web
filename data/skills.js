@@ -1812,18 +1812,18 @@
     cometSamba: {
       id: "cometSamba", name: "彗星のサンバ", kind: "dance", power: 1, pp: 20, accuracy: 1.0,
       target: "enemy", evadable: false, element: "none", effect: "cometSamba",
-      damageFormula: { stat: "speed", factor: 0.15, defenseFactor: 0.1 }, powerText: "素早さ",
+      damageFormula: { stat: "speed", factor: 0.20, defenseFactor: 0 }, powerText: "素早さ",   // 1.9.1：0.15 − 相手の防御×0.1 → 0.20・防御貫通（作者 2026-12-11）
       canCritical: false,
       hits: 4, randomTargets: true, maxDamage: 200,   // 1.9.0 で上限 150 → 200（作者 2026-12-09）
-      description: "彗星のような速さで踊り、4回、ランダムな対象を攻撃する。自分の素早さが高いほど強い。"
+      description: "彗星のような速さで踊り、相手の防御を無視して、4回、ランダムな対象を攻撃する。自分の素早さが高いほど強い。"
     },
     steadyBolero: {
       id: "steadyBolero", name: "不動のボレロ", kind: "dance", power: 1, pp: 20, accuracy: 1.0,
       target: "enemy", evadable: false, element: "none", effect: "steadyBolero",
-      damageFormula: { stat: "defense", factor: 0.15, defenseFactor: 0.1 }, powerText: "防御",
+      damageFormula: { stat: "defense", factor: 0.20, defenseFactor: 0 }, powerText: "防御",   // 1.9.1：0.15 − 相手の防御×0.1 → 0.20・防御貫通（作者 2026-12-11）
       canCritical: false,
       hits: 4, randomTargets: true, maxDamage: 200,   // 1.9.0 で上限 150 → 200（作者 2026-12-09）
-      description: "どっしりと構えて踊り、4回、ランダムな対象を攻撃する。自分の防御が高いほど強い。"
+      description: "どっしりと構えて踊り、相手の防御を無視して、4回、ランダムな対象を攻撃する。自分の防御が高いほど強い。"
     },
 
     // 主が頭の葉から薬草を取って、自分に使う（道具の薬草と同じ20回復）。
